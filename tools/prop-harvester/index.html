@@ -35,7 +35,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body)
 /* Header */
 header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px 20px;margin-bottom:14px}
 .eyebrow{font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-h1{font:800 clamp(38px,8vw,54px)/1 var(--f-display);letter-spacing:-.02em;margin:10px 0 0}
+h1{font:800 clamp(38px,8vw,54px)/1 var(--f-display);letter-spacing:-.02em;margin:0}
 .combine{width:170px;height:auto;display:block;overflow:visible}
 @media (max-width:520px){header{grid-template-columns:minmax(0,1fr)}.combine{width:150px}}
 .lede{color:var(--muted);margin:0 0 22px;font-size:16px;max-width:52ch}
@@ -44,8 +44,6 @@ h1{font:800 clamp(38px,8vw,54px)/1 var(--f-display);letter-spacing:-.02em;margin
 
 /* Slip */
 .slip{background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:22px;position:relative}
-.slip::before{content:"";position:absolute;inset:-1px -1px auto;height:5px;border-radius:14px 14px 0 0;
-  background:repeating-linear-gradient(90deg,var(--accent) 0 14px,transparent 14px 20px)}
 label.field{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
 textarea,input{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line-strong);border-radius:10px;padding:12px 14px;transition:border-color .15s,background .15s}
 textarea{min-height:104px;resize:vertical;font-size:17px;line-height:1.45}
@@ -122,6 +120,7 @@ mark{background:var(--hl);color:inherit;border-radius:2px;padding:0 1px}
 .send{margin-top:18px;border-top:1px solid var(--line);padding-top:18px;display:flex;flex-direction:column;gap:12px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 @media (max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
+.opt{font-weight:400;opacity:.8}
 .two label{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-bottom:5px}
 .two input{padding:10px 12px;font-size:15px}
 .err{color:var(--no);font-size:14px}
@@ -189,7 +188,6 @@ footer a{color:var(--muted)}
 
 <header>
   <div>
-    <div class="eyebrow">Narcissist Forecasting Contest · 2027</div>
     <h1>Prop Harvester</h1>
     <span class="status">Nominations open</span>
   </div>
@@ -207,7 +205,7 @@ footer a{color:var(--muted)}
 <g class="chaff" transform="translate(47 54)"><circle class="grain" r="1.2"/><circle class="grain" r="1"/><circle class="grain" r="1.3"/><circle class="grain" r="1"/><circle class="grain" r="1.1"/><circle class="grain" r="1.2"/></g>
 </svg>
 </header>
-<p class="lede">Suggest a prop for next year’s contest. The bookie picks the final 25 and credits whoever suggested each one.</p>
+<p class="lede">Suggest a prop for the 2027 Narcissist Forecasting Contest. The bookie picks the final 25 and credits whoever suggested each one.</p>
 
 <main class="slip">
   <div id="compose">
@@ -240,13 +238,10 @@ footer a{color:var(--muted)}
     </section>
 
     <form class="send" id="sendForm" hidden>
-      <details class="inline">
-        <summary>Add your name for credit <span class="count">optional</span></summary>
-        <div class="body two">
-          <div><label for="name">Name</label><input id="name" autocomplete="name"></div>
-          <div><label for="email">Email</label><input id="email" type="email" autocomplete="email"></div>
-        </div>
-      </details>
+      <div class="two">
+        <div><label for="name">Your name <span class="opt">optional</span></label><input id="name" autocomplete="name"></div>
+        <div><label for="email">Email <span class="opt">optional, for credit</span></label><input id="email" type="email" autocomplete="email"></div>
+      </div>
       <div class="actions" style="margin-top:0">
         <button class="btn" type="submit">Send to the bookie</button>
         <span class="err" id="err" role="alert"></span>
@@ -315,7 +310,6 @@ footer a{color:var(--muted)}
 
 <footer>
   <span>Adam Braff · <a href="https://braff.co/advice" target="_blank" rel="noopener">Blog</a> · <a href="https://adambraff.github.io/" target="_blank" rel="noopener">More tools</a></span>
-  <span id="engine">Suggestions from simple rules</span>
 </footer>
 </div>
 
@@ -408,7 +402,7 @@ const PROXY_URL = 'https://prop-harvester-coach.braff.workers.dev';
 let sampleFn = null;
 (async () => { try { if (window.claude && window.claude.use){ sampleFn = await window.claude.use('sample'); } } catch(e){} setEngine(); })();
 function engineName(){ return sampleFn ? 'claude' : PROXY_URL ? 'proxy' : 'rules'; }
-function setEngine(){ $('engine').textContent = {claude:'Suggestions from Claude', proxy:'Suggestions from an AI model', rules:'Suggestions from simple rules'}[engineName()]; }
+function setEngine(){}
 setEngine();
 
 const catCounts = {}; PROPS.forEach(p => catCounts[p.k] = (catCounts[p.k]||0) + 1);
