@@ -545,7 +545,7 @@ $('checkBtn').addEventListener('click', runCheck);
 $('simLine').addEventListener('click', async e => { if (e.target.id !== 'peek') return; await runCheck(); $('simBox').open = true; $('simBox').scrollIntoView({behavior:'smooth', block:'nearest'}); });
 
 // ---------- submissions (Google Sheet via Apps Script) ----------
-const SUBMIT_URL = '';
+const SUBMIT_URL = 'https://script.google.com/macros/s/AKfycbzV8AeWjXjTi-WYDKjLa5j071oFqkGmw7x-F8UeXtq0uI-hR2Hs6EO0F19C-dwGzfV3Lg/exec';
 const mine = [];
 $('sendForm').addEventListener('submit', async e => {
   e.preventDefault();
