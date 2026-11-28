@@ -4,248 +4,353 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Prop Harvester</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: a bookie's bet slip. Left: write your prop + coach; right: the 10-year ledger of past props. Stacks on phones. */
 :root{
-  --bg:#F3F5F4; --paper:#FFFFFF; --ink:#16202E; --muted:#5B6672; --line:#D9DFDC;
-  --accent:#1D6B57; --accent-ink:#FFFFFF; --accent-soft:#E2EFEA;
+  --bg:#F3F5F4; --paper:#FFFFFF; --ink:#16202E; --muted:#5B6672; --line:#DDE3E0; --line-strong:#C6CFCB;
+  --accent:#1D6B57; --accent-hover:#175747; --accent-ink:#FFFFFF; --accent-soft:#E2EFEA;
   --yes:#1D6B57; --no:#9A3B2E; --pending:#8A6A12; --yes-bg:#E2EFEA; --no-bg:#F6E5E1; --pending-bg:#F5EDD6;
-  --warn:#8A6A12; --hl:#FFF1B8;
-  --f-display:"Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
-  --f-body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --hl:#FFF1B8; --shadow:0 1px 2px rgba(22,32,46,.05),0 8px 24px rgba(22,32,46,.06);
+  --wheat:#C9971F; --soil:#8C6B4A; --soil-dark:#6E5238; --steel:#3A4652; --glass:#BFE3F2;
+  --f-display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0F1519; --paper:#172027; --ink:#E6ECE9; --muted:#9AA6AE; --line:#2A353C;
-  --accent:#4FB394; --accent-ink:#0B1A15; --accent-soft:#1B3029;
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0F1519; --paper:#172027; --ink:#E6ECE9; --muted:#9AA6AE; --line:#26323A; --line-strong:#34424B;
+  --accent:#4FB394; --accent-hover:#63C4A5; --accent-ink:#0B1A15; --accent-soft:#1B3029;
   --yes:#6FC8A8; --no:#E58D7E; --pending:#D9B456; --yes-bg:#1B3029; --no-bg:#3A221E; --pending-bg:#352C14;
-  --warn:#D9B456; --hl:#4A3F12; color-scheme:dark }}
-:root[data-theme="dark"]{
-  --bg:#0F1519; --paper:#172027; --ink:#E6ECE9; --muted:#9AA6AE; --line:#2A353C;
-  --accent:#4FB394; --accent-ink:#0B1A15; --accent-soft:#1B3029;
-  --yes:#6FC8A8; --no:#E58D7E; --pending:#D9B456; --yes-bg:#1B3029; --no-bg:#3A221E; --pending-bg:#352C14;
-  --warn:#D9B456; --hl:#4A3F12; color-scheme:dark }
+  --hl:#4A3F12; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+  --wheat:#E2B64A; --soil:#5E4A36; --soil-dark:#47382A; --steel:#B7C2CB; --glass:#2F5566;
+  color-scheme:dark }}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 40px}
-.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
-header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;border-bottom:2px solid var(--ink);padding-bottom:16px}
-.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-h1{font-family:var(--f-display);font-weight:800;font-size:clamp(34px,6vw,56px);line-height:1;margin:6px 0 0;letter-spacing:-.02em}
-.status{display:flex;gap:8px;align-items:center;font-family:var(--f-mono);font-size:13px}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
-.proto{font-family:var(--f-mono);font-size:12px;background:var(--pending-bg);color:var(--pending);padding:3px 8px;border-radius:4px}
-.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.how div{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-width:0}
-.how b{font-family:var(--f-display);font-size:17px;display:block}
-.how span{color:var(--muted);font-size:14px}
-.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;align-items:start}
-@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.how{grid-template-columns:minmax(0,1fr)}}
-.slip{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:16px;min-width:0;position:relative}
-.slip::before{content:"";position:absolute;left:0;right:0;top:-1px;height:6px;border-radius:10px 10px 0 0;
+html{interpolate-size:allow-keywords}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body);
+  padding:32px max(18px,env(safe-area-inset-right)) 48px max(18px,env(safe-area-inset-left))}
+.wrap{max-width:640px;margin:0 auto}
+[hidden]{display:none!important}
+
+/* Header */
+header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px 20px;margin-bottom:14px}
+.eyebrow{font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font:800 clamp(38px,8vw,54px)/1 var(--f-display);letter-spacing:-.02em;margin:10px 0 0}
+.combine{width:170px;height:auto;display:block;overflow:visible}
+@media (max-width:520px){header{grid-template-columns:minmax(0,1fr)}.combine{width:150px}}
+.lede{color:var(--muted);margin:0 0 22px;font-size:16px;max-width:52ch}
+.status{display:inline-flex;align-items:center;gap:7px;font:500 12px/1 var(--f-mono);color:var(--accent);background:var(--accent-soft);padding:6px 10px;border-radius:999px;margin-top:14px}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+
+/* Slip */
+.slip{background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:22px;position:relative}
+.slip::before{content:"";position:absolute;inset:-1px -1px auto;height:5px;border-radius:14px 14px 0 0;
   background:repeating-linear-gradient(90deg,var(--accent) 0 14px,transparent 14px 20px)}
-h2{font-family:var(--f-display);font-weight:700;font-size:24px;margin:0;text-wrap:balance}
-label{font-weight:600;font-size:14px;display:block;margin-bottom:6px}
-.hint{color:var(--muted);font-size:13px;font-weight:400}
-textarea,input[type=text],input[type=email],input[type=search]{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
-textarea{min-height:92px;resize:vertical;font-size:16px}
-textarea:focus,input:focus,button:focus-visible,.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.counter{font-family:var(--f-mono);font-size:12px;color:var(--muted);text-align:right;margin-top:4px}
-.counter.over{color:var(--no)}
-button{font:inherit;cursor:pointer;border-radius:6px;border:1px solid var(--accent);padding:10px 16px;font-weight:600}
-.btn{background:var(--accent);color:var(--accent-ink)}
-.btn-ghost{background:transparent;color:var(--accent)}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.sub{font-family:var(--f-mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 8px}
-.sim{display:flex;flex-direction:column;gap:8px}
-.simrow{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:start;font-size:14px}
-.yr{font-family:var(--f-mono);font-weight:500;font-size:13px;color:var(--muted);padding-top:1px}
-.pill{display:inline-block;font-family:var(--f-mono);font-size:11px;font-weight:500;padding:1px 7px;border-radius:999px;margin-left:6px;white-space:nowrap;vertical-align:1px}
+label.field{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+textarea,input{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line-strong);border-radius:10px;padding:12px 14px;transition:border-color .15s,background .15s}
+textarea{min-height:104px;resize:vertical;font-size:17px;line-height:1.45}
+textarea:focus,input:focus{outline:none;border-color:var(--accent);background:var(--paper);box-shadow:0 0 0 3px var(--accent-soft)}
+::placeholder{color:var(--muted);opacity:.75}
+.meta{display:flex;justify-content:space-between;gap:12px;min-height:22px;margin-top:8px;font-size:13px;color:var(--muted)}
+.meta button{all:unset;cursor:pointer;color:var(--accent);font-weight:500}
+.meta button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.chars{font-family:var(--f-mono);font-size:12px;white-space:nowrap}
+.chars.over{color:var(--no)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.btn{font:600 15px/1 var(--f-body);cursor:pointer;border-radius:10px;padding:13px 18px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);transition:background .15s,opacity .15s,transform .05s}
+.btn:hover{background:var(--accent-hover)}
+.btn:active{transform:translateY(1px)}
+.btn.secondary{background:transparent;color:var(--accent)}
+.btn.secondary:hover{background:var(--accent-soft)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn.loading{position:relative;color:transparent!important}
+.btn.loading::after{content:"";position:absolute;inset:0;margin:auto;width:16px;height:16px;border-radius:50%;border:2px solid var(--accent-ink);border-right-color:transparent;animation:spin .7s linear infinite}
+.alt{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.alt .lbl{margin-bottom:6px}
+.src{font:11px var(--f-mono);color:var(--muted)}
+.kbd{font:12px var(--f-mono);color:var(--muted)}
+@media (hover:none){.kbd{display:none}}
+
+/* Review */
+.review{margin-top:18px;border-top:1px solid var(--line);padding-top:18px;display:flex;flex-direction:column;gap:14px}
+@media (prefers-reduced-motion:no-preference){.review,.done{animation:rise .25s ease-out}}
+@keyframes rise{from{opacity:0;transform:translateY(4px)}}
+.verdict{display:flex;gap:12px;align-items:flex-start}
+.badge{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 15px/1 var(--f-mono)}
+.badge.ok{background:var(--yes-bg);color:var(--yes)} .badge.fix{background:var(--pending-bg);color:var(--pending)} .badge.dup{background:var(--no-bg);color:var(--no)}
+.verdict b{display:block;font:600 17px/1.3 var(--f-display)}
+.verdict span{color:var(--muted);font-size:14px}
+.rewrite{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:12px 14px;background:var(--bg)}
+.rewrite .lbl{font:500 11px/1 var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px}
+.rewrite p{margin:0 0 10px;font-size:16px}
+.rewrite .btn{padding:9px 14px;font-size:14px}
+
+/* Accordions */
+details{border-bottom:1px solid var(--line)}
+details.inline{border:1px solid var(--line);border-radius:10px}
+details.inline > .body{padding:0 14px 14px}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 2px;font-weight:600;font-size:15px;border-radius:8px}
+details.inline > summary{padding:12px 14px;font-size:14px}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+summary .count{font:500 12px/1 var(--f-mono);color:var(--muted);background:var(--bg);border:1px solid var(--line);padding:3px 7px;border-radius:999px}
+summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+details[open] > summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+details::details-content{block-size:0;overflow:hidden;transition:block-size .25s ease,content-visibility .25s allow-discrete}
+details[open]::details-content{block-size:auto}
+@media (prefers-reduced-motion:reduce){details::details-content{transition:none}}
+.more{margin-top:28px;border-top:1px solid var(--line)}
+.more > details > .body{padding:2px 2px 18px;color:var(--ink)}
+.more summary{font-family:var(--f-display);font-size:18px;font-weight:600}
+
+.notes{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.notes li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-size:14px}
+.notes i{font:500 12px/22px var(--f-mono);font-style:normal;text-align:center;border-radius:6px;height:22px}
+.notes i.tip{background:var(--bg);color:var(--muted);border:1px solid var(--line)} .notes i.ok{background:var(--yes-bg);color:var(--yes)} .notes i.fix{background:var(--pending-bg);color:var(--pending)} .notes i.dup{background:var(--no-bg);color:var(--no)}
+
+.prop{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.prop:first-child{border-top:0}
+.yr{font:500 12px/1.9 var(--f-mono);color:var(--muted)}
+.pill{display:inline-block;font:500 11px/1 var(--f-mono);padding:3px 7px;border-radius:999px;margin-left:6px;white-space:nowrap;vertical-align:1px}
 .pill.y{background:var(--yes-bg);color:var(--yes)} .pill.n{background:var(--no-bg);color:var(--no)} .pill.p{background:var(--pending-bg);color:var(--pending)}
-.crowd{font-family:var(--f-mono);font-size:11px;color:var(--muted);margin-left:6px;white-space:nowrap}
+.crowd{font:11px var(--f-mono);color:var(--muted);margin-left:6px;white-space:nowrap}
 mark{background:var(--hl);color:inherit;border-radius:2px;padding:0 1px}
-.empty{color:var(--muted);font-size:14px}
-.coach{border:1px dashed var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
-.note{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:14px}
-.note i{font-style:normal;font-family:var(--f-mono);font-weight:500;text-align:center;border-radius:4px;height:22px;line-height:22px;font-size:12px}
-.note i.ok{background:var(--yes-bg);color:var(--yes)} .note i.fix{background:var(--pending-bg);color:var(--pending)} .note i.dup{background:var(--no-bg);color:var(--no)}
-.rewrite{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--accent);padding:10px 12px;border-radius:6px;font-size:15px}
-.mocknote{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.empty{color:var(--muted);font-size:14px;padding:6px 0}
+
+/* Send */
+.send{margin-top:18px;border-top:1px solid var(--line);padding-top:18px;display:flex;flex-direction:column;gap:12px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 @media (max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
-.check{display:flex;gap:8px;align-items:flex-start;font-size:14px}
-.check input{margin-top:4px;accent-color:var(--accent)}
-.toast{font-size:14px;color:var(--yes);font-weight:600}
-.mine{display:flex;flex-direction:column;gap:6px;font-size:14px}
-.mine div{padding:8px 10px;background:var(--bg);border-radius:6px}
-/* Ledger */
-.ledger{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.stat{border-top:1px solid var(--line);padding-top:8px}
-.stat b{font-family:var(--f-display);font-size:28px;font-weight:700;display:block;line-height:1.1;font-variant-numeric:tabular-nums}
-.stat span{font-size:13px;color:var(--muted)}
-.bars{display:flex;flex-direction:column;gap:5px}
-.bar{display:grid;grid-template-columns:132px minmax(0,1fr) 30px;gap:8px;align-items:center;font-size:13px;cursor:pointer;border:0;background:none;padding:2px 0;color:var(--ink);text-align:left;font-weight:400}
-.bar .track{height:12px;background:var(--bg);border-radius:3px;overflow:hidden}
-.bar .fill{height:100%;background:var(--accent);border-radius:3px}
-.bar .n{font-family:var(--f-mono);font-size:12px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.two label{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-bottom:5px}
+.two input{padding:10px 12px;font-size:15px}
+.err{color:var(--no);font-size:14px}
+.done{text-align:center;padding:18px 6px 6px}
+.done .badge{margin:0 auto 10px;width:44px;height:44px;font-size:20px}
+.done h2{font:700 24px/1.2 var(--f-display);margin:0 0 6px}
+.done p{color:var(--muted);margin:0 0 16px}
+.mine{list-style:none;margin:0;padding:0;text-align:left}
+.mine li{padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+
+/* Archive */
+.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.tips{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.tips b{display:block}
+.tips span{color:var(--muted);font-size:14px}
+.fact{font-size:15px;margin:0 0 14px}
+.search{display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+select{font:14px var(--f-body);color:var(--ink);background:var(--bg);border:1px solid var(--line-strong);border-radius:8px;padding:8px 10px}
+select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.bars{display:flex;flex-direction:column;gap:4px;margin-bottom:6px}
+.bar{display:grid;grid-template-columns:138px minmax(0,1fr) 28px;gap:10px;align-items:center;font:13px var(--f-body);cursor:pointer;border:0;background:none;padding:3px 0;color:var(--ink);text-align:left;border-radius:6px}
+.bar:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.track{height:10px;background:var(--bg);border-radius:3px;overflow:hidden}
+.fill{display:block;height:100%;background:var(--accent);border-radius:3px}
+.bar .n{font:12px var(--f-mono);color:var(--muted);text-align:right}
+.bars.filtered .bar:not(.on){opacity:.4}
 .bar.on{font-weight:600}
-.bar:not(.on).dim{opacity:.45}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-family:var(--f-mono);font-size:12px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:500}
-.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.list{display:flex;flex-direction:column;max-height:620px;overflow-y:auto;border-top:1px solid var(--line)}
-.item{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:14px}
-.item .cat{font-size:12px;color:var(--muted)}
-.count{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
-footer{border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--muted)}
+.listmeta{display:flex;justify-content:space-between;align-items:center;font:12px var(--f-mono);color:var(--muted);margin:12px 0 4px}
+.listmeta button{all:unset;cursor:pointer;color:var(--accent)}
+.list{max-height:460px;overflow-y:auto;border-top:1px solid var(--line)}
+.list .cat{display:block;font-size:12px;color:var(--muted)}
+
+footer{margin-top:28px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 footer a{color:var(--muted)}
-@media (prefers-reduced-motion:no-preference){.fill{transition:width .3s ease}}
+
+/* Combine animation */
+.combine .soil{fill:var(--soil)} .combine .furrow{fill:var(--soil-dark)}
+.combine .stalk{stroke:var(--wheat);stroke-width:1.6;stroke-linecap:round} .combine .head{fill:var(--wheat)}
+.combine .body{fill:var(--accent)} .combine .trim{fill:var(--steel)} .combine .glass{fill:var(--glass)}
+.combine .tire{fill:var(--ink)} .combine .hub{fill:var(--paper)} .combine .spoke{stroke:var(--paper);stroke-width:1.6}
+.combine .reel{stroke:var(--steel);stroke-width:1.8;fill:none} .combine .grain{fill:var(--wheat)}
+@media (prefers-reduced-motion:no-preference){
+  .combine .scroll8{animation:scroll8 .45s linear infinite}
+  .combine .scroll16{animation:scroll16 .9s linear infinite}
+  .combine .spin{transform-box:fill-box;transform-origin:center;animation:spin .9s linear infinite}
+  .combine .spin-fast{transform-box:fill-box;transform-origin:center;animation:spin .6s linear infinite}
+  .combine .bob{animation:bob .45s ease-in-out infinite alternate}
+  .combine .grain{animation:toss 1.1s ease-out infinite;opacity:0}
+  .combine .grain:nth-child(2){animation-delay:.18s}.combine .grain:nth-child(3){animation-delay:.36s}
+  .combine .grain:nth-child(4){animation-delay:.55s}.combine .grain:nth-child(5){animation-delay:.73s}
+  .combine .grain:nth-child(6){animation-delay:.92s}
+  .combine .chaff .grain{animation-name:chaff;animation-duration:.9s}
+}
+@keyframes scroll8{to{transform:translateX(-8px)}}
+@keyframes scroll16{to{transform:translateX(-16px)}}
+@keyframes spin{to{transform:rotate(-360deg)}}
+@keyframes bob{to{transform:translateY(-1px)}}
+@keyframes toss{0%{opacity:1;transform:translate(0,0) rotate(0)}45%{opacity:1;transform:translate(-16px,-12px) rotate(140deg)}100%{opacity:0;transform:translate(-34px,30px) rotate(320deg)}}
+@keyframes chaff{0%{opacity:.9;transform:translate(0,0)}100%{opacity:0;transform:translate(-30px,10px)}}
 </style>
 </head>
 <body>
 <div class="wrap">
+
 <header>
   <div>
     <div class="eyebrow">Narcissist Forecasting Contest · 2027</div>
     <h1>Prop Harvester</h1>
+    <span class="status">Nominations open</span>
   </div>
-  <div class="row">
-    <span class="status"><span class="dot"></span>Nominations open</span>
-    <span class="proto">Prototype</span>
-  </div>
+  <svg class="combine" viewBox="0 0 240 92" role="img" aria-label="A combine harvester cutting wheat">
+<defs><clipPath id="ahead"><rect x="156" y="0" width="90" height="92"/></clipPath><clipPath id="soilclip"><rect x="0" y="74" width="240" height="18" rx="2"/></clipPath><clipPath id="behind"><rect x="0" y="0" width="156" height="92"/></clipPath></defs>
+<rect class="soil" x="0" y="74" width="240" height="18" rx="2"/>
+<g clip-path="url(#soilclip)"><g class="scroll16"><rect class="furrow" x="0" y="80" width="7" height="2" rx="1"/><rect class="furrow" x="8" y="86" width="5" height="2" rx="1"/><rect class="furrow" x="16" y="80" width="7" height="2" rx="1"/><rect class="furrow" x="24" y="86" width="5" height="2" rx="1"/><rect class="furrow" x="32" y="80" width="7" height="2" rx="1"/><rect class="furrow" x="40" y="86" width="5" height="2" rx="1"/><rect class="furrow" x="48" y="80" width="7" height="2" rx="1"/><rect class="furrow" x="56" y="86" width="5" height="2" rx="1"/><rect class="furrow" x="64" y="80" width="7" height="2" rx="1"/><rect class="furrow" x="72" y="86" width="5" height="2" rx="1"/><rect class="furrow" x="80" y="80" width="7" height="2" rx="1"/><rect class="furrow" x="88" y="86" width="5" height="2" rx="1"/><rect class="furrow" x="96" y="80" width="7" height="2" rx="1"/><rect class="furrow" x="104" y="86" width="5" height="2" rx="1"/><rect class="furrow" x="112" y="80" width="7" height="2" rx="1"/><rect class="furrow" x="120" y="86" width="5" height="2" rx="1"/><rect class="furrow" x="128" y="80" width="7" height="2" rx="1"/><rect class="furrow" x="136" y="86" width="5" height="2" rx="1"/><rect class="furrow" x="144" y="80" width="7" height="2" rx="1"/><rect class="furrow" x="152" y="86" width="5" height="2" rx="1"/><rect class="furrow" x="160" y="80" width="7" height="2" rx="1"/><rect class="furrow" x="168" y="86" width="5" height="2" rx="1"/><rect class="furrow" x="176" y="80" width="7" height="2" rx="1"/><rect class="furrow" x="184" y="86" width="5" height="2" rx="1"/><rect class="furrow" x="192" y="80" width="7" height="2" rx="1"/><rect class="furrow" x="200" y="86" width="5" height="2" rx="1"/><rect class="furrow" x="208" y="80" width="7" height="2" rx="1"/><rect class="furrow" x="216" y="86" width="5" height="2" rx="1"/><rect class="furrow" x="224" y="80" width="7" height="2" rx="1"/><rect class="furrow" x="232" y="86" width="5" height="2" rx="1"/><rect class="furrow" x="240" y="80" width="7" height="2" rx="1"/><rect class="furrow" x="248" y="86" width="5" height="2" rx="1"/><rect class="furrow" x="256" y="80" width="7" height="2" rx="1"/><rect class="furrow" x="264" y="86" width="5" height="2" rx="1"/></g></g>
+<g clip-path="url(#behind)"><g class="scroll8"><line class="stalk" x1="0" y1="74" x2="0" y2="69"/><line class="stalk" x1="8" y1="74" x2="8" y2="69"/><line class="stalk" x1="16" y1="74" x2="16" y2="69"/><line class="stalk" x1="24" y1="74" x2="24" y2="69"/><line class="stalk" x1="32" y1="74" x2="32" y2="69"/><line class="stalk" x1="40" y1="74" x2="40" y2="69"/><line class="stalk" x1="48" y1="74" x2="48" y2="69"/><line class="stalk" x1="56" y1="74" x2="56" y2="69"/><line class="stalk" x1="64" y1="74" x2="64" y2="69"/><line class="stalk" x1="72" y1="74" x2="72" y2="69"/><line class="stalk" x1="80" y1="74" x2="80" y2="69"/><line class="stalk" x1="88" y1="74" x2="88" y2="69"/><line class="stalk" x1="96" y1="74" x2="96" y2="69"/><line class="stalk" x1="104" y1="74" x2="104" y2="69"/><line class="stalk" x1="112" y1="74" x2="112" y2="69"/><line class="stalk" x1="120" y1="74" x2="120" y2="69"/><line class="stalk" x1="128" y1="74" x2="128" y2="69"/><line class="stalk" x1="136" y1="74" x2="136" y2="69"/><line class="stalk" x1="144" y1="74" x2="144" y2="69"/><line class="stalk" x1="152" y1="74" x2="152" y2="69"/><line class="stalk" x1="160" y1="74" x2="160" y2="69"/><line class="stalk" x1="168" y1="74" x2="168" y2="69"/><line class="stalk" x1="176" y1="74" x2="176" y2="69"/><line class="stalk" x1="184" y1="74" x2="184" y2="69"/><line class="stalk" x1="192" y1="74" x2="192" y2="69"/><line class="stalk" x1="200" y1="74" x2="200" y2="69"/><line class="stalk" x1="208" y1="74" x2="208" y2="69"/><line class="stalk" x1="216" y1="74" x2="216" y2="69"/><line class="stalk" x1="224" y1="74" x2="224" y2="69"/><line class="stalk" x1="232" y1="74" x2="232" y2="69"/><line class="stalk" x1="240" y1="74" x2="240" y2="69"/><line class="stalk" x1="248" y1="74" x2="248" y2="69"/></g></g>
+<g clip-path="url(#ahead)"><g class="scroll8"><line class="stalk" x1="0" y1="74" x2="1" y2="56"/><ellipse class="head" cx="1" cy="54" rx="1.8" ry="3.6"/><line class="stalk" x1="8" y1="74" x2="9" y2="56"/><ellipse class="head" cx="9" cy="54" rx="1.8" ry="3.6"/><line class="stalk" x1="16" y1="74" x2="17" y2="56"/><ellipse class="head" cx="17" cy="54" rx="1.8" ry="3.6"/><line class="stalk" x1="24" y1="74" x2="25" y2="56"/><ellipse class="head" cx="25" cy="54" rx="1.8" ry="3.6"/><line class="stalk" x1="32" y1="74" x2="33" y2="56"/><ellipse class="head" cx="33" cy="54" rx="1.8" ry="3.6"/><line class="stalk" x1="40" y1="74" x2="41" y2="56"/><ellipse class="head" cx="41" cy="54" rx="1.8" ry="3.6"/><line class="stalk" x1="48" y1="74" x2="49" y2="56"/><ellipse class="head" cx="49" cy="54" rx="1.8" ry="3.6"/><line class="stalk" x1="56" y1="74" x2="57" y2="56"/><ellipse class="head" cx="57" cy="54" rx="1.8" ry="3.6"/><line class="stalk" x1="64" y1="74" x2="65" y2="56"/><ellipse class="head" cx="65" cy="54" rx="1.8" ry="3.6"/><line class="stalk" x1="72" y1="74" x2="73" y2="56"/><ellipse class="head" cx="73" cy="54" rx="1.8" ry="3.6"/><line class="stalk" x1="80" y1="74" x2="81" y2="56"/><ellipse class="head" cx="81" cy="54" rx="1.8" ry="3.6"/><line class="stalk" x1="88" y1="74" x2="89" y2="56"/><ellipse class="head" cx="89" cy="54" rx="1.8" ry="3.6"/><line class="stalk" x1="96" y1="74" x2="97" y2="56"/><ellipse class="head" cx="97" cy="54" rx="1.8" ry="3.6"/><line class="stalk" x1="104" y1="74" x2="105" y2="56"/><ellipse class="head" cx="105" cy="54" rx="1.8" ry="3.6"/><line class="stalk" x1="112" y1="74" x2="113" y2="56"/><ellipse class="head" cx="113" cy="54" rx="1.8" ry="3.6"/><line class="stalk" x1="120" y1="74" x2="121" y2="56"/><ellipse class="head" cx="121" cy="54" rx="1.8" ry="3.6"/><line class="stalk" x1="128" y1="74" x2="129" y2="56"/><ellipse class="head" cx="129" cy="54" rx="1.8" ry="3.6"/><line class="stalk" x1="136" y1="74" x2="137" y2="56"/><ellipse class="head" cx="137" cy="54" rx="1.8" ry="3.6"/><line class="stalk" x1="144" y1="74" x2="145" y2="56"/><ellipse class="head" cx="145" cy="54" rx="1.8" ry="3.6"/><line class="stalk" x1="152" y1="74" x2="153" y2="56"/><ellipse class="head" cx="153" cy="54" rx="1.8" ry="3.6"/><line class="stalk" x1="160" y1="74" x2="161" y2="56"/><ellipse class="head" cx="161" cy="54" rx="1.8" ry="3.6"/><line class="stalk" x1="168" y1="74" x2="169" y2="56"/><ellipse class="head" cx="169" cy="54" rx="1.8" ry="3.6"/><line class="stalk" x1="176" y1="74" x2="177" y2="56"/><ellipse class="head" cx="177" cy="54" rx="1.8" ry="3.6"/><line class="stalk" x1="184" y1="74" x2="185" y2="56"/><ellipse class="head" cx="185" cy="54" rx="1.8" ry="3.6"/><line class="stalk" x1="192" y1="74" x2="193" y2="56"/><ellipse class="head" cx="193" cy="54" rx="1.8" ry="3.6"/><line class="stalk" x1="200" y1="74" x2="201" y2="56"/><ellipse class="head" cx="201" cy="54" rx="1.8" ry="3.6"/><line class="stalk" x1="208" y1="74" x2="209" y2="56"/><ellipse class="head" cx="209" cy="54" rx="1.8" ry="3.6"/><line class="stalk" x1="216" y1="74" x2="217" y2="56"/><ellipse class="head" cx="217" cy="54" rx="1.8" ry="3.6"/><line class="stalk" x1="224" y1="74" x2="225" y2="56"/><ellipse class="head" cx="225" cy="54" rx="1.8" ry="3.6"/><line class="stalk" x1="232" y1="74" x2="233" y2="56"/><ellipse class="head" cx="233" cy="54" rx="1.8" ry="3.6"/><line class="stalk" x1="240" y1="74" x2="241" y2="56"/><ellipse class="head" cx="241" cy="54" rx="1.8" ry="3.6"/><line class="stalk" x1="248" y1="74" x2="249" y2="56"/><ellipse class="head" cx="249" cy="54" rx="1.8" ry="3.6"/></g></g>
+<g class="bob"><path class="trim" d="M54 30 L30 16 L27 20 L50 34 Z"/><rect class="body" x="48" y="34" width="80" height="32" rx="5"/><rect class="trim" x="48" y="56" width="80" height="4"/><rect class="body" x="92" y="14" width="28" height="24" rx="3"/><rect class="glass" x="97" y="18" width="19" height="13" rx="2"/><rect class="trim" x="128" y="58" width="30" height="8" rx="2"/><rect class="trim" x="124" y="46" width="8" height="14"/>
+<g class="spin"><circle class="reel" cx="146" cy="50" r="12"/><line class="reel" x1="146" y1="38" x2="146" y2="62"/><line class="reel" x1="134" y1="50" x2="158" y2="50"/><line class="reel" x1="137.5" y1="41.5" x2="154.5" y2="58.5"/><line class="reel" x1="137.5" y1="58.5" x2="154.5" y2="41.5"/></g></g>
+<g class="spin-fast"><circle class="tire" cx="108" cy="63" r="12"/><circle class="hub" cx="108" cy="63" r="5"/><line class="spoke" x1="108" y1="53" x2="108" y2="73"/><line class="spoke" x1="98" y1="63" x2="118" y2="63"/></g>
+<g class="spin-fast"><circle class="tire" cx="64" cy="67" r="8"/><circle class="hub" cx="64" cy="67" r="3.4"/><line class="spoke" x1="64" y1="60" x2="64" y2="74"/><line class="spoke" x1="57" y1="67" x2="71" y2="67"/></g>
+<g transform="translate(28 18)"><ellipse class="grain" cx="0" cy="0" rx="2.2" ry="1.2"/><ellipse class="grain" cx="0" cy="0" rx="2" ry="1.2"/><ellipse class="grain" cx="0" cy="0" rx="2.2" ry="1.2"/><ellipse class="grain" cx="0" cy="0" rx="1.8" ry="1.2"/><ellipse class="grain" cx="0" cy="0" rx="2.2" ry="1.2"/><ellipse class="grain" cx="0" cy="0" rx="2" ry="1.2"/></g>
+<g class="chaff" transform="translate(47 54)"><circle class="grain" r="1.2"/><circle class="grain" r="1"/><circle class="grain" r="1.3"/><circle class="grain" r="1"/><circle class="grain" r="1.1"/><circle class="grain" r="1.2"/></g>
+</svg>
 </header>
+<p class="lede">Suggest a prop for next year’s contest. The bookie picks the final 25 and credits whoever suggested each one.</p>
 
-<section class="how" aria-label="How it works">
-  <div><b>1. Write a prop</b><span>Something that will clearly be true or false by early December 2027.</span></div>
-  <div><b>2. Check it</b><span>We compare it with 275 props from 2016–2026 and flag anything vague.</span></div>
-  <div><b>3. Send it to the bookie</b><span>Adam picks the final 25. Credit goes to you if yours makes the cut.</span></div>
-</section>
-
-<div class="grid">
-<section class="slip" aria-labelledby="propose-h">
-  <h2 id="propose-h">Propose a prop</h2>
-  <div>
-    <label for="draft">Your prop <span class="hint">· plain English is fine</span></label>
-    <textarea id="draft" maxlength="500">Will Taylor Swift release a new album in 2027?</textarea>
-    <div class="counter" id="counter"></div>
-  </div>
-
-  <div>
-    <p class="sub">Similar props from past contests</p>
-    <div class="sim" id="sim"></div>
-  </div>
-
-  <div class="row">
-    <button class="btn" id="checkBtn" type="button">Check my prop</button>
-    <span class="hint" id="checkHint">Takes a second. Nothing is submitted yet.</span>
-  </div>
-
-  <div class="coach" id="coach" hidden>
-    <div class="sub" style="margin:0">Coach's notes</div>
-    <div id="notes" style="display:flex;flex-direction:column;gap:8px"></div>
-    <div>
-      <div class="sub">Suggested wording</div>
-      <div class="rewrite" id="rewrite"></div>
+<main class="slip">
+  <div id="compose">
+    <label class="field" for="draft">Your prop</label>
+    <textarea id="draft" maxlength="500" placeholder="Taylor Swift will release a new album by December 1, 2027" aria-describedby="simLine"></textarea>
+    <div class="meta">
+      <span id="simLine" aria-live="polite"></span>
+      <span class="chars" id="chars"></span>
     </div>
-    <div class="row">
-      <button class="btn-ghost" id="useRewrite" type="button">Use this wording</button>
-      <span class="mocknote">Prototype: notes come from simple rules. The live version asks Claude.</span>
+
+    <div class="actions" id="checkRow">
+      <button class="btn" id="checkBtn" type="button" disabled>Check my prop</button>
+      <span class="kbd">⌘ Enter</span>
     </div>
+
+    <section class="review" id="review" hidden aria-live="polite">
+      <div class="verdict">
+        <div class="badge" id="vBadge"></div>
+        <div><b id="vTitle"></b><span id="vSub"></span></div>
+      </div>
+      <div class="rewrite" id="rewriteBox" hidden></div>
+      <details class="inline" id="notesBox">
+        <summary>All checks <span class="count" id="notesCount"></span></summary>
+        <div class="body"><ul class="notes" id="notes"></ul></div>
+      </details>
+      <details class="inline" id="simBox">
+        <summary>Similar past props <span class="count" id="simCount"></span></summary>
+        <div class="body" id="sim"></div>
+      </details>
+    </section>
+
+    <form class="send" id="sendForm" hidden>
+      <details class="inline">
+        <summary>Add your name for credit <span class="count">optional</span></summary>
+        <div class="body two">
+          <div><label for="name">Name</label><input id="name" autocomplete="name"></div>
+          <div><label for="email">Email</label><input id="email" type="email" autocomplete="email"></div>
+        </div>
+      </details>
+      <div class="actions" style="margin-top:0">
+        <button class="btn" type="submit">Send to the bookie</button>
+        <span class="err" id="err" role="alert"></span>
+      </div>
+    </form>
   </div>
 
-  <form id="submitForm" style="display:flex;flex-direction:column;gap:12px">
-    <div class="two">
-      <div><label for="name">Your name <span class="hint">· optional</span></label><input type="text" id="name" autocomplete="name"></div>
-      <div><label for="email">Email <span class="hint">· optional, for credit</span></label><input type="email" id="email" autocomplete="email"></div>
-    </div>
-    <label class="check" for="usedAI"><input type="checkbox" id="usedAI"> I used an AI tool to come up with or word this prop</label>
-    <div class="row">
-      <button class="btn" type="submit">Send to the bookie</button>
-      <span class="toast" id="toast" role="status"></span>
-    </div>
-  </form>
-  <div id="mineWrap" hidden>
-    <p class="sub">Your nominations this visit</p>
-    <div class="mine" id="mine"></div>
+  <div class="done" id="done" hidden>
+    <div class="badge ok">✓</div>
+    <h2>Sent to the bookie</h2>
+    <p>He’ll post the final 25 once nominations close.</p>
+    <button class="btn" id="another" type="button">Suggest another</button>
+    <details class="inline" style="margin-top:18px;text-align:left">
+      <summary>Your suggestions this visit <span class="count" id="mineCount"></span></summary>
+      <div class="body"><ul class="mine" id="mine"></ul></div>
+    </details>
   </div>
-</section>
+</main>
 
-<section class="ledger" aria-labelledby="ledger-h">
-  <h2 id="ledger-h">Ten years of props</h2>
-  <div class="stats">
-    <div class="stat"><b id="sTotal">275</b><span>props since 2016</span></div>
-    <div class="stat"><b id="sYes">37%</b><span>resolved YES</span></div>
-    <div class="stat"><b id="sCrowd">40%</b><span>average crowd forecast</span></div>
-  </div>
-  <div>
-    <p class="sub">What we've asked about · tap to filter</p>
-    <div class="bars" id="bars"></div>
-  </div>
-  <div style="display:flex;flex-direction:column;gap:8px">
-    <label for="q" style="margin:0">Search past props</label>
-    <input type="search" id="q" placeholder="Try “Oscar”, “Bitcoin”, or “Supreme Court”">
-    <div class="chips" id="years" aria-label="Filter by year"></div>
-  </div>
-  <div class="count" id="count"></div>
-  <div class="list" id="list"></div>
-</section>
+<div class="more">
+  <details>
+    <summary>How it works</summary>
+    <div class="body">
+      <ol class="steps">
+        <li>Write something that will clearly be true or false by early December 2027.</li>
+        <li>Check it. The page compares it with all 275 props since 2016 and flags anything vague.</li>
+        <li>Send it. The bookie picks 25 of the nominations, and the contest opens in January.</li>
+      </ol>
+    </div>
+  </details>
+  <details>
+    <summary>What makes a good prop</summary>
+    <div class="body">
+      <ul class="tips">
+        <li><b>A statement, not a question</b><span>“Taylor Swift will release an album by December 1, 2027,” rather than “Will Taylor Swift release an album?”</span></li>
+        <li><b>Objective criteria</b><span>Two people checking on the deadline should reach the same answer. “A major hit” invites an argument, while “at least two weeks at #1 on the Billboard 200” does not. Naming the source that will settle it helps but isn’t required.</span></li>
+        <li><b>A deadline</b><span>A specific date before early December 2027, so the bookie can score it before the season ends.</span></li>
+        <li><b>Real uncertainty</b><span>The best props are ones where informed people would put the odds somewhere between 20% and 80%.</span></li>
+        <li><b>Something interesting</b><span>A story in the news, a question from economics or the social sciences, or something that is simply fun to argue about.</span></li>
+        <li><b>Something different</b><span>Pick a topic other people are unlikely to suggest. <span id="polFact"></span></span></li>
+      </ul>
+    </div>
+  </details>
+  <details id="archive">
+    <summary>Browse past props <span class="count">275</span></summary>
+    <div class="body">
+      <p class="fact" id="fact"></p>
+      <div class="search">
+        <input type="search" id="q" placeholder="Search: Oscar, Bitcoin, Supreme Court…" aria-label="Search past props">
+        <div class="filters">
+          <select id="yearSel" aria-label="Year"></select>
+          <select id="outSel" aria-label="Outcome">
+            <option value="">Any outcome</option><option value="1">Resolved YES</option><option value="0">Resolved NO</option>
+          </select>
+        </div>
+      </div>
+      <details class="inline">
+        <summary>Filter by topic</summary>
+        <div class="body"><div class="bars" id="bars"></div></div>
+      </details>
+      <div class="listmeta"><span id="listCount"></span><button type="button" id="clear" hidden>Clear filters</button></div>
+      <div class="list" id="list"></div>
+    </div>
+  </details>
 </div>
 
-<footer>Adam Braff · <a href="https://braff.co/advice" target="_blank" rel="noopener">Blog</a> · <a href="https://adambraff.github.io/" target="_blank" rel="noopener">More tools</a></footer>
+<footer>
+  <span>Adam Braff · <a href="https://braff.co/advice" target="_blank" rel="noopener">Blog</a> · <a href="https://adambraff.github.io/" target="_blank" rel="noopener">More tools</a></span>
+  <span id="engine">Suggestions from simple rules</span>
+</footer>
 </div>
+
 <script>
 const PROPS = [{"y":2016,"n":1,"t":"Donald J. Trump is elected 45th President of the U.S.A.","o":1,"c":18,"k":"Politics"},{"y":2016,"n":2,"t":"Abe Vigoda passes away","o":1,"c":47,"k":"Deaths & longevity"},{"y":2016,"n":3,"t":"Greece exits the Euro","o":0,"c":18,"k":"Economy & markets"},{"y":2016,"n":4,"t":"Kanye West and Kim Kardashian legally separate","o":0,"c":26,"k":"Pop culture"},{"y":2016,"n":5,"t":"There is a terrorist incident within the continental United States that kills at least 50 people","o":1,"c":35,"k":"World affairs"},{"y":2016,"n":6,"t":"Adam Braff weighs more than 165 lbs. (roughly his weight at publication) on the morning of December 31, 2016","o":0,"c":47,"k":"Wild cards"},{"y":2016,"n":7,"t":"The New York Mets win the 2016 World Series","o":0,"c":8,"k":"Sports"},{"y":2016,"n":8,"t":"The Dow Jones Industrial Average closes above 18,000 on the last trading day of 2016","o":1,"c":29,"k":"Economy & markets"},{"y":2016,"n":9,"t":"The U.S. team wins more medals than any other country's team at the Rio 2016 Summer Olympics","o":1,"c":69,"k":"Sports"},{"y":2016,"n":10,"t":"Justin Bieber enters rehab","o":0,"c":28,"k":"Wild cards"},{"y":2016,"n":11,"t":"After silently enduring 23 years of The Narcissist, Gør sends out a family holiday card of the standard variety","o":0,"c":10,"k":"Wild cards"},{"y":2016,"n":12,"t":"At least one Giventer-Braff child changes schools","o":0,"c":41,"k":"Wild cards"},{"y":2016,"n":13,"t":"The U.S. top-selling album of 2016 is performed by Adele or Taylor Swift","o":1,"c":54,"k":"Pop culture"},{"y":2016,"n":14,"t":"The U.S. announces a specific woman to appear on the redesigned $10 bill","o":1,"c":58,"k":"Wild cards"},{"y":2016,"n":15,"t":"President Obama finishes the year with an approval rating above 50% per Gallup","o":1,"c":30,"k":"Politics"},{"y":2016,"n":16,"t":"The U.S. dollar will buy more than 6.5 Chinese yuan on December 31, 2016","o":1,"c":69,"k":"Economy & markets"},{"y":2016,"n":17,"t":"More refugees (or other migrants) enter Europe in 2016 than in 2015","o":0,"c":48,"k":"Economy & markets"},{"y":2016,"n":18,"t":"Kim Jong-un is the supreme leader of North Korea on December 31, 2016","o":1,"c":90,"k":"World affairs"},{"y":2016,"n":19,"t":"The winner of the 2016 Nobel Peace Prize is female","o":0,"c":33,"k":"Science & health"},{"y":2016,"n":20,"t":"Globally, there is at least one earthquake of magnitude 8.0 or greater","o":0,"c":56,"k":"Science & health"},{"y":2016,"n":21,"t":"More than 20 million Apple Watches are sold worldwide","o":0,"c":45,"k":"Tech & AI"},{"y":2016,"n":22,"t":"Time Magazine’s 2016 person of the year is Ta-Nehisi Coates","o":0,"c":8,"k":"Wild cards"},{"y":2016,"n":23,"t":"A YouTube video released in 2016 gets more than 1 billion views by year end","o":1,"c":50,"k":"Wild cards"},{"y":2016,"n":24,"t":"Chelsea F.C. is relegated from the Premier League","o":0,"c":17,"k":"Wild cards"},{"y":2016,"n":25,"t":"Average global temperatures (land plus ocean, per NOAA) are higher in November 2016 than November 2015","o":0,"c":66,"k":"Science & health"},{"y":2017,"n":1,"t":"Kirk Douglas (age 100) and/or Emma Morano (117) will pass away in January 2017","o":0,"c":29,"k":"Deaths & longevity"},{"y":2017,"n":2,"t":"The top-scoring Super Bowl ad (per USA Today Ad Meter) will be for beer or automobiles","o":1,"c":57,"k":"Sports"},{"y":2017,"n":3,"t":"Natalie Portman will win the Academy Award for Best Actress","o":0,"c":26,"k":"Pop culture"},{"y":2017,"n":4,"t":"The U.S. president will request an increase in funding for the National Institutes of Health for FY 2018","o":0,"c":27,"k":"Politics"},{"y":2017,"n":5,"t":"In NYC, there will be more major crimes committed in February 2017 than in February 2016","o":0,"c":47,"k":"Wild cards"},{"y":2017,"n":6,"t":"Any of Barbra Streisand, Lena Dunham, Amy Schumer, Miley Cyrus, or Jon Stewart will move out of the U.S. for stated political reasons by February 2017","o":0,"c":5,"k":"Wild cards"},{"y":2017,"n":7,"t":"A #1 seed will win the NCAA Men's Basketball tournament","o":1,"c":45,"k":"Sports"},{"y":2017,"n":8,"t":"The U-6 unemployment rate will be higher in March 2017 than in March 2016","o":0,"c":31,"k":"Economy & markets"},{"y":2017,"n":9,"t":"Nicolás Maduro will remain President of Venezuela through April 2017","o":1,"c":67,"k":"Politics"},{"y":2017,"n":10,"t":"U.S. bankruptcy filings will be higher in 1Q17 than in 1Q16","o":0,"c":34,"k":"Economy & markets"},{"y":2017,"n":11,"t":"Anthony Weiner will become the host of a TV or radio show by May 2017","o":0,"c":17,"k":"Pop culture"},{"y":2017,"n":12,"t":"$1 will buy more than €1 on June 1, 2017","o":0,"c":39,"k":"Wild cards"},{"y":2017,"n":13,"t":"Restaurant magazine's top global restaurant for 2017 will be located in Europe","o":0,"c":65,"k":"Economy & markets"},{"y":2017,"n":14,"t":"The federal minimum wage will exceed $8/hour on July 1, 2017","o":0,"c":23,"k":"Economy & markets"},{"y":2017,"n":15,"t":"From January through July 2017, there will be more U.S. Google searches for sriracha sauce (topic) than for ketchup (sauce)","o":0,"c":51,"k":"Tech & AI"},{"y":2017,"n":16,"t":"American(s) will win at least 3 of the 4 major men's golf tournaments","o":1,"c":35,"k":"Sports"},{"y":2017,"n":17,"t":"By September 1, Chelsea Clinton will announce a run for political office and/or a pregnancy","o":0,"c":33,"k":"Wild cards"},{"y":2017,"n":18,"t":"A spaceship will terminally plunge into Saturn on Sept. 15, 2017","o":1,"c":48,"k":"Wild cards"},{"y":2017,"n":19,"t":"A new vacancy (i.e., post Scalia's death) will open up on the U.S. Supreme Court by September 2017","o":0,"c":33,"k":"Politics"},{"y":2017,"n":20,"t":"ISIS will control less territory on October 1, 2017, than at the start of the year","o":1,"c":70,"k":"Wild cards"},{"y":2017,"n":21,"t":"Facebook will have more than 2 billion monthly active users at the end of Q3","o":1,"c":60,"k":"Tech & AI"},{"y":2017,"n":22,"t":"Of the 10 largest U.S. cities holding mayoral elections in November 2017, women will win at least 3","o":1,"c":40,"k":"Politics"},{"y":2017,"n":23,"t":"A member of the U.S. president's cabinet will resign or be fired by November 2017","o":1,"c":72,"k":"Politics"},{"y":2017,"n":24,"t":"\"Martha and Snoop's Potluck Dinner Party\" will be renewed for Season 3","o":0,"c":59,"k":"Wild cards"},{"y":2017,"n":25,"t":"The winner of this contest, not counting the resolution of this proposition itself, will be an extremist (more than half of forecasts 0 or 100%)","o":0,"c":39,"k":"Wild cards"},{"y":2018,"n":1,"t":"Gross U.S. box office receipts in January 2018 will be higher than those in January 2017 [expected resolution: 2/1/18]","o":1,"c":53,"k":"Pop culture"},{"y":2018,"n":2,"t":"By 2/15/18, Amazon will announce its second headquarters city to be Atlanta, Chicago, or Philadelphia","o":0,"c":29,"k":"Tech & AI"},{"y":2018,"n":3,"t":"A tropical nation will win a medal at the 2018 Winter Olympics [expected 2/25/18]","o":0,"c":23,"k":"Sports"},{"y":2018,"n":4,"t":"The Academy Award winner for Best Director will be a woman [expected 3/4/18]","o":0,"c":30,"k":"Pop culture"},{"y":2018,"n":5,"t":"President Trump or someone closely related to him by blood or marriage will be indicted by 3/31/18","o":0,"c":17,"k":"Politics"},{"y":2018,"n":6,"t":"Avian influenza A (H7N9) virus will achieve sustained human-to-human transmission by 4/1/18","o":0,"c":17,"k":"Science & health"},{"y":2018,"n":7,"t":"At least one of the two remaining Beatles will die before the Rock & Roll Hall of Fame Induction Ceremony [expected 4/14/18]","o":0,"c":7,"k":"Deaths & longevity"},{"y":2018,"n":8,"t":"Any of Google, Facebook, Instagram, or Twitter will be materially unblocked in mainland China as of May Day [expected 5/1/18]","o":0,"c":24,"k":"Tech & AI"},{"y":2018,"n":9,"t":"At least one U.S. state will implement a workaround for the elimination of the SALT deduction (e.g., by allowing charitable donation of state taxes) by 5/31/18","o":1,"c":55,"k":"Wild cards"},{"y":2018,"n":10,"t":"The Fortune 500 will have at least 35 female CEOs as of its 2018 announcement date [expected 6/8/18]","o":0,"c":45,"k":"Economy & markets"},{"y":2018,"n":11,"t":"On her 25th birthday, Ariana Grande will have more Instagram followers than Cristiano Ronaldo [expected 6/26/18]","o":0,"c":35,"k":"Science & health"},{"y":2018,"n":12,"t":"Any of Iceland, Iran, or Senegal will make it to the FIFA World Cup Round of 16 [expected 6/30/18]","o":0,"c":31,"k":"Sports"},{"y":2018,"n":13,"t":"The U.S. president’s Gallup job approval rating will exceed his disapproval rating for at least 1 week in the first half of the year [expected 7/2/18]","o":0,"c":17,"k":"Politics"},{"y":2018,"n":14,"t":"The supreme leaders of North Korea and the U.S. will meet in person by 7/4/18","o":1,"c":15,"k":"World affairs"},{"y":2018,"n":15,"t":"At least one U.S. listed company will have market cap of more than $1 trillion at close of trading on 7/16/18","o":0,"c":40,"k":"Economy & markets"},{"y":2018,"n":16,"t":"The price of 1 bitcoin plus 1 Ethereum in USD will exceed the Dow Jones Industrial Average on 8/1/18","o":0,"c":30,"k":"Economy & markets"},{"y":2018,"n":17,"t":"A large (1 million+ population) region of an EU country will vote in favor of independence by 8/31/18","o":0,"c":34,"k":"Politics"},{"y":2018,"n":18,"t":"Meghan Markle will announce a pregnancy within 4 months of her royal wedding [expected 9/19/18]","o":0,"c":36,"k":"Pop culture"},{"y":2018,"n":19,"t":"At least three members of the U.S. Congress will resign as a result of sexual harassment or assault allegations, formal resignations taking place between 2/1/18 and 9/30/18","o":0,"c":39,"k":"Politics"},{"y":2018,"n":20,"t":"Mosul Dam will collapse by 10/15/18","o":0,"c":25,"k":"Wild cards"},{"y":2018,"n":21,"t":"Tom Brady will lead the NFL in passing yards through week 8 of the 2018 regular season [expected 10/22/18]","o":0,"c":32,"k":"Sports"},{"y":2018,"n":22,"t":"SpaceX will send at least one space tourist on a journey around the Moon, departing before 11/1/18","o":0,"c":17,"k":"Tech & AI"},{"y":2018,"n":23,"t":"Democrats will win majorities in the U.S. House and Senate in the November elections [expected 11/7/18]","o":0,"c":43,"k":"Politics"},{"y":2018,"n":24,"t":"At least two hurricanes with category 4 strength or greater will make landfall in Florida by 11/30/18","o":0,"c":38,"k":"Science & health"},{"y":2018,"n":25,"t":"The average participant’s Brier score in this contest, not counting this proposition, will be worse than 0.25, the score guaranteed by predicting 50% for everything [expected 12/1/18]","o":0,"c":56,"k":"Wild cards"},{"y":2019,"n":1,"t":"On February 1, Alexandria Ocasio-Cortez will have more Twitter followers than Kellyanne Conway, including personal and official accounts","o":1,"c":62,"k":"Politics"},{"y":2019,"n":2,"t":"The NFC team will win Super Bowl LIII [expected resolution by 2/3/19]","o":0,"c":53,"k":"Sports"},{"y":2019,"n":3,"t":"Childish Gambino’s “This is America” will win the Grammy award for best song [expected 2/10/19]","o":1,"c":38,"k":"Pop culture"},{"y":2019,"n":4,"t":"At any time on March 1, Kamala Harris will lead in the PredictIt 2020 Democratic nomination market","o":1,"c":38,"k":"Politics"},{"y":2019,"n":5,"t":"By March 2, the US and China will reach agreement on a trade deal confirmed by the US Trade Representative","o":0,"c":33,"k":"World affairs"},{"y":2019,"n":6,"t":"The UK will officially leave the European Union by April 1","o":0,"c":37,"k":"Economy & markets"},{"y":2019,"n":7,"t":"The US unemployment rate will be higher in the first quarter of 2019 than in the fourth quarter of 2018 [expected 4/5/19]","o":1,"c":60,"k":"Economy & markets"},{"y":2019,"n":8,"t":"By April 15, Uber will conduct an IPO resulting in a valuation over $70 billion","o":0,"c":34,"k":"Economy & markets"},{"y":2019,"n":9,"t":"A US government official will be impeached by the House of Representatives by May 1","o":0,"c":21,"k":"Politics"},{"y":2019,"n":10,"t":"New York State will approve by May 15 the legalization of recreational marijuana","o":0,"c":47,"k":"Wild cards"},{"y":2019,"n":11,"t":"Narendra Modi will be reëlected PM of India [expected 5/31/19]","o":1,"c":70,"k":"World affairs"},{"y":2019,"n":12,"t":"Kanye West will release the “Yandhi” album by June 1","o":0,"c":53,"k":"Pop culture"},{"y":2019,"n":13,"t":"Sarah Huckabee Sanders will cease to be White House Press Secretary by June 15","o":0,"c":45,"k":"Politics"},{"y":2019,"n":14,"t":"USA will repeat as Women’s World Cup champions [expected 7/7/19]","o":1,"c":54,"k":"Sports"},{"y":2019,"n":15,"t":"Hedge funds (per Eurekahedge Hedge Fund Index) will outperform the S&P 500 over the first half of 2019 [expected 7/11/19]","o":0,"c":51,"k":"Economy & markets"},{"y":2019,"n":16,"t":"Tiger Woods will win a major [expected 7/21/19]","o":1,"c":28,"k":"Wild cards"},{"y":2019,"n":17,"t":"Significant US data privacy legislation will be passed and signed before the summer recess [expected 8/2/19]","o":0,"c":25,"k":"Wild cards"},{"y":2019,"n":18,"t":"There will be a fatality involving a self-driving car (automation level 2 or higher) in the US by August 15","o":1,"c":50,"k":"Tech & AI"},{"y":2019,"n":19,"t":"On September 1, PewDiePie will have the most-subscribed YouTube channel","o":0,"c":52,"k":"Wild cards"},{"y":2019,"n":20,"t":"Serena Williams will break the grand slam singles title record [expected 9/7/19]","o":0,"c":54,"k":"Wild cards"},{"y":2019,"n":21,"t":"By September 30, Elizabeth Holmes will be sentenced to, or will reach a plea agreement entailing, at least 10 years in jail","o":0,"c":32,"k":"Wild cards"},{"y":2019,"n":22,"t":"By October 6, a men’s track and field world record will be broken in sprinting or middle-distance running","o":1,"c":40,"k":"Wild cards"},{"y":2019,"n":23,"t":"Ruth Bader Ginsburg will hear the first oral argument of the Supreme Court’s 2019-2020 term [expected 10/7/19]","o":1,"c":63,"k":"Politics"},{"y":2019,"n":24,"t":"Prince Charles will become King of England prior to Guy Fawkes Day [expected 11/5/19]","o":0,"c":23,"k":"Pop culture"},{"y":2019,"n":25,"t":"Russia will invade or annex territory from another country by November 30","o":0,"c":30,"k":"World affairs"},{"y":2020,"n":1,"t":"Billie Eilish will win best album and best new artist in the 2020 Grammy Awards [resolution expected by January 26]","o":1,"c":52,"k":"Pop culture"},{"y":2020,"n":2,"t":"The U.K. Parliament will ratify Brexit by January 31","o":1,"c":58,"k":"Politics"},{"y":2020,"n":3,"t":"“The Irishman” will win the Academy Award for best picture [expected February 9]","o":0,"c":31,"k":"Pop culture"},{"y":2020,"n":4,"t":"By March 15, Lori Loughlin will be sentenced to, or will reach a plea agreement entailing, at least 1 year in prison","o":0,"c":33,"k":"Wild cards"},{"y":2020,"n":5,"t":"By April 1, the FAA will recertify the Boeing 737 Max for flight","o":0,"c":23,"k":"Wild cards"},{"y":2020,"n":6,"t":"Carrie Lam will be chief executive of Hong Kong on April 15","o":1,"c":61,"k":"Wild cards"},{"y":2020,"n":7,"t":"The market capitalization of Saudi Aramco will exceed $1.5 trillion on May 1","o":1,"c":61,"k":"Economy & markets"},{"y":2020,"n":8,"t":"By Memorial Day, Starbucks will introduce in the US a menu item featuring a plant-based meat substitute","o":0,"c":55,"k":"Wild cards"},{"y":2020,"n":9,"t":"By June 1, the New York Times will publish at least 3 investigative pieces on distinct events or topics concerning McKinsey & Company","o":0,"c":49,"k":"Economy & markets"},{"y":2020,"n":10,"t":"“Wonder Woman 1984” will receive a higher Rotten Tomatoes Tomatometer critics' rating than “Black Widow” [expected June 5]","o":0,"c":57,"k":"Wild cards"},{"y":2020,"n":11,"t":"The Supreme Court will find the appointment provision of the Consumer Financial Protection Act unconstitutional [expected June 29]","o":1,"c":58,"k":"Politics"},{"y":2020,"n":12,"t":"SHE, the SPDR SSGA Gender Diversity Index ETF, will outperform the S&P 500 in the first half of the year","o":0,"c":37,"k":"Economy & markets"},{"y":2020,"n":13,"t":"The Democratic National Convention will choose a nominee in the first round of delegate voting [expected July 16]","o":1,"c":65,"k":"Politics"},{"y":2020,"n":14,"t":"Amazon will spin off Amazon Web Services as a separate company by August 1","o":0,"c":21,"k":"Economy & markets"},{"y":2020,"n":15,"t":"Japan will finish within the top 3 nations in the 2020 Olympic Summer Games total medal count [expected August 9]","o":0,"c":26,"k":"Sports"},{"y":2020,"n":16,"t":"On September 1, Scarlett Johansson and Colin Jost will be married to each other","o":0,"c":54,"k":"Wild cards"},{"y":2020,"n":17,"t":"Scotland will hold an independence referendum by September 15","o":0,"c":40,"k":"Wild cards"},{"y":2020,"n":18,"t":"New York City will report more homicides taking place in the summer of 2020 than in the summer of 2019","o":1,"c":61,"k":"Wild cards"},{"y":2020,"n":19,"t":"Greta Thunberg will win the Nobel Peace Prize [expected October 11]","o":0,"c":39,"k":"Science & health"},{"y":2020,"n":20,"t":"Lewis Hamilton will win his seventh FIA Formula One World Championship before or during the Grand Prix in Austin [expected October 25]","o":0,"c":54,"k":"Sports"},{"y":2020,"n":21,"t":"Average U.S. Google Trends search activity on the topic Power outage will be greater in January-October 2020 than in January-October 2019","o":0,"c":58,"k":"Tech & AI"},{"y":2020,"n":22,"t":"On Election Day, Mike Pence will be the Republican nominee for vice president [expected November 3]","o":1,"c":70,"k":"Politics"},{"y":2020,"n":23,"t":"The winner of the U.S. presidential election will also win the popular vote [expected November 3]","o":1,"c":62,"k":"Politics"},{"y":2020,"n":24,"t":"Ghislaine Maxwell will be dead or in jail on November 15","o":1,"c":34,"k":"Wild cards"},{"y":2020,"n":25,"t":"At least 3 of Bob Barker, Mel Brooks, Clint Eastwood, and Betty White will be alive on Thanksgiving","o":1,"c":72,"k":"Deaths & longevity"},{"y":2021,"n":1,"t":"The Chiefs or Packers will win Super Bowl LV [resolution expected February 7]","o":0,"c":61,"k":"Sports"},{"y":2021,"n":2,"t":"Foo Fighters’ “Medicine at Midnight” will debut at #1 on the Billboard 200 [expected February 9]","o":0,"c":45,"k":"Pop culture"},{"y":2021,"n":3,"t":"The Emancipation Memorial in D.C. will remain intact and in place the day after Presidents’ Day [expected February 16]","o":1,"c":83,"k":"Politics"},{"y":2021,"n":4,"t":"There will be more fatal shootings by U.S. police in the first two months of 2021 than in the first two months of 2020","o":0,"c":41,"k":"Wild cards"},{"y":2021,"n":5,"t":"Chesa Boudin will be San Francisco District Attorney on March 15","o":1,"c":68,"k":"Wild cards"},{"y":2021,"n":6,"t":"One bitcoin will be worth more than 20 troy oz. of gold at the end of the first quarter","o":1,"c":50,"k":"Economy & markets"},{"y":2021,"n":7,"t":"The NCAA men’s basketball championship game will be played in front of at least 1000 attending members of the general public [expected April 5]","o":1,"c":55,"k":"Sports"},{"y":2021,"n":8,"t":"Scott Alexander will be blogging regularly, under that or another name, as of April 15","o":1,"c":57,"k":"Wild cards"},{"y":2021,"n":9,"t":"China will blockade or attack Taiwan by May 1","o":0,"c":14,"k":"World affairs"},{"y":2021,"n":10,"t":"Kim Kardashian and Kanye West will be living together on the 7th anniversary of their wedding [expected May 24]","o":0,"c":30,"k":"Pop culture"},{"y":2021,"n":11,"t":"The Case-Shiller home price index for San Francisco in March 2021 will set a record high [expected May 29]","o":1,"c":53,"k":"Economy & markets"},{"y":2021,"n":12,"t":"Per Google Mobility Trends data, the number of U.S. workplace visitors will remain at least 20% (on 7-day moving average) below the pre-pandemic baseline through Memorial Day","o":1,"c":73,"k":"Tech & AI"},{"y":2021,"n":13,"t":"In an anonymous poll of people entering this contest (team leader if it's a team effort), more than 50% will have received an injection of COVID vaccine by the start of summer [expected June 20, and keep a lookout for the poll just before then]","o":1,"c":56,"k":"Politics"},{"y":2021,"n":14,"t":"On his 50th birthday, Elon Musk will be the richest person in the world [expected June 28]","o":0,"c":56,"k":"Tech & AI"},{"y":2021,"n":15,"t":"Donald Trump will be indicted by the U.S. or any state by Independence Day","o":0,"c":67,"k":"Politics"},{"y":2021,"n":16,"t":"The U.S. Congress will pass legislation by July 30 to modify or repeal the cap on state and local tax deductions","o":0,"c":44,"k":"Politics"},{"y":2021,"n":17,"t":"At least one of the roughly 388 U.S. News-ranked national universities will announce by August 15 that it will permanently close or merge with another of the 388","o":0,"c":54,"k":"Wild cards"},{"y":2021,"n":18,"t":"Per Johns Hopkins, the U.S. will be in the top 20 countries in cumulative COVID deaths per capita as of Labor Day","o":0,"c":83,"k":"Science & health"},{"y":2021,"n":19,"t":"The Tokyo Olympics will be officially cancelled before the end of summer [expected September 21]","o":0,"c":45,"k":"Sports"},{"y":2021,"n":20,"t":"U.S. box office receipts for September 2021 will be higher than September 2020","o":1,"c":73,"k":"Pop culture"},{"y":2021,"n":21,"t":"Facebook will formally announce, by October 1, plans to spin off Instagram or WhatsApp","o":0,"c":34,"k":"Tech & AI"},{"y":2021,"n":22,"t":"Justice Stephen Breyer will hear arguments at the start of the 2021-22 Term [expected October 4]","o":1,"c":59,"k":"Politics"},{"y":2021,"n":23,"t":"A large-cap company will begin regular drone delivery of products to residential homes before November 1","o":0,"c":32,"k":"Economy & markets"},{"y":2021,"n":24,"t":"Andrew Yang will be elected mayor of New York City [expected November 2]","o":0,"c":37,"k":"Politics"},{"y":2021,"n":25,"t":"A featured cast member from any season of Saturday Night Live will die before Thanksgiving","o":1,"c":45,"k":"Deaths & longevity"},{"y":2022,"n":1,"t":"The US unemployment rate for January will be above 3.8% [expected February 5]","o":1,"c":54,"k":"Economy & markets"},{"y":2022,"n":2,"t":"NYC public schools will be fully open for K-12 students to attend in person on February 7","o":1,"c":65,"k":"Wild cards"},{"y":2022,"n":3,"t":"The only pet residing at the White House on Valentine’s Day will be Commander the dog [expected February 14]","o":0,"c":64,"k":"Politics"},{"y":2022,"n":4,"t":"USA will win more medals than Canada at the XXIV Olympic Winter Games [expected February 20]","o":0,"c":61,"k":"Sports"},{"y":2022,"n":5,"t":"By March 15, Major League Baseball will approve an Oakland As move to a new city","o":0,"c":35,"k":"Sports"},{"y":2022,"n":6,"t":"By March 31, a federal bill enacting paid parental leave will become law","o":0,"c":25,"k":"Economy & markets"},{"y":2022,"n":7,"t":"Donald Trump will be indicted by the U.S. or any state by April 1","o":0,"c":24,"k":"Politics"},{"y":2022,"n":8,"t":"Emmanuel Macron will be reelected president of France [expected April 24]","o":1,"c":68,"k":"Politics"},{"y":2022,"n":9,"t":"Israel, before its Independence Day, will newly announce normalized relations with another Arab League nation [expected May 4]","o":0,"c":37,"k":"World affairs"},{"y":2022,"n":10,"t":"Russia will invade, annex, or blockade Ukraine before Victory Day [expected May 9]","o":1,"c":51,"k":"World affairs"},{"y":2022,"n":11,"t":"On Mark Zuckerberg’s birthday, the market capitalization of Meta will exceed the total value of Bitcoin [expected May 14]","o":1,"c":51,"k":"Economy & markets"},{"y":2022,"n":12,"t":"Per Container Trades Statistics, the global volume of container shipping in March 2022 will be greater than in March 2021 [expected June 1]","o":0,"c":68,"k":"Wild cards"},{"y":2022,"n":13,"t":"The US Supreme Court will expressly overturn Roe v. Wade [expected June 27]","o":1,"c":39,"k":"Politics"},{"y":2022,"n":14,"t":"Alexandria Ocasio-Cortez will announce a run for Senate [expected June 28]","o":0,"c":45,"k":"Politics"},{"y":2022,"n":15,"t":"The Centers for Disease Control and Prevention will report that the US general fertility rate for Q4 2021 was higher than for Q4 2020 [expected July 1]","o":1,"c":43,"k":"Science & health"},{"y":2022,"n":16,"t":"Per the Bureau of Economic Analysis, a US recession will start by Q2 [expected July 28]","o":0,"c":30,"k":"Economy & markets"},{"y":2022,"n":17,"t":"By July 31, Substack will announce 2 million paid subscriptions","o":0,"c":51,"k":"Wild cards"},{"y":2022,"n":18,"t":"Queen Elizabeth II will cease to be UK monarch before the last Monday in August [expected August 29]","o":0,"c":38,"k":"World affairs"},{"y":2022,"n":19,"t":"US Google searches for the topic of Non-fungible token in August 2022 will be higher than for August 2021 [expected August 31]","o":0,"c":68,"k":"Tech & AI"},{"y":2022,"n":20,"t":"On Labor Day, the US Transportation Security Administration will require face masks to be worn on airplanes [expected September 5]","o":0,"c":58,"k":"Tech & AI"},{"y":2022,"n":21,"t":"At least 25 students will enroll in a degree program at the University of Austin and begin studies by September 30","o":0,"c":62,"k":"Wild cards"},{"y":2022,"n":22,"t":"Of all months from January to September 2022, January will be the peak month for count of confirmed new COVID cases worldwide [expected October 3]","o":1,"c":61,"k":"Science & health"},{"y":2022,"n":23,"t":"The 2022 US elections will award Republicans control of both houses of Congress [expected November 8]","o":0,"c":69,"k":"Politics"},{"y":2022,"n":24,"t":"A new US Supreme Court justice will be confirmed by Thanksgiving [expected November 24]","o":1,"c":43,"k":"Politics"},{"y":2022,"n":25,"t":"Team USA will survive the group stage of the FIFA World Cup [expected December 2]","o":1,"c":43,"k":"Sports"},{"y":2023,"n":1,"t":"European natural gas prices on February 1 will be higher than they were on January 2","o":0,"c":48,"k":"Economy & markets"},{"y":2023,"n":2,"t":"On or before Valentine’s Day, there will be a Twitter outage lasting at least 3 hours [expected 2/14]","o":0,"c":29,"k":"Tech & AI"},{"y":2023,"n":3,"t":"By March 1, Binance will file for bankruptcy","o":0,"c":31,"k":"Economy & markets"},{"y":2023,"n":4,"t":"On or before the 2023 Academy Awards, Will Smith’s suspension will be shortened [expected 3/12]","o":0,"c":27,"k":"Pop culture"},{"y":2023,"n":5,"t":"By April 1, Apple will remove TikTok from its app store","o":0,"c":26,"k":"Tech & AI"},{"y":2023,"n":6,"t":"At least 6 players will finish the NBA regular season averaging 30+ points per game [expected 4/9]","o":1,"c":46,"k":"Sports"},{"y":2023,"n":7,"t":"By May 1, OpenAI will be acquired or sell shares at a company valuation over $30 billion","o":0,"c":44,"k":"Economy & markets"},{"y":2023,"n":8,"t":"Before Mother’s Day (US), Meghan Markle will publish a book of memoirs [expected 5/14]","o":0,"c":29,"k":"Pop culture"},{"y":2023,"n":9,"t":"During or before its Q1 earnings report, Walmart will announce plans to permanently close at least 10 retail stores due to retail theft [expected 5/17]","o":0,"c":31,"k":"Economy & markets"},{"y":2023,"n":10,"t":"Erling Haaland will score at least 40 Premier League goals in the current season [expected 5/28]","o":0,"c":45,"k":"Wild cards"},{"y":2023,"n":11,"t":"Between February 15 and June 15, the Nasdaq Composite will outperform the Dow Jones Industrial Average","o":1,"c":51,"k":"Economy & markets"},{"y":2023,"n":12,"t":"The Supreme Court will rule that Harvard is prohibited from considering race as a factor in student admissions [expected 6/30]","o":1,"c":70,"k":"Politics"},{"y":2023,"n":13,"t":"Before Canada Day, Canada will amend its “medical assistance in dying” law to reduce its availability [expected 7/1]","o":0,"c":38,"k":"World affairs"},{"y":2023,"n":14,"t":"Before the Dalai Lama’s birthday, border skirmishes between China and India will, per credible reports, result in at least 100 deaths [expected 7/6]","o":0,"c":32,"k":"Science & health"},{"y":2023,"n":15,"t":"Neuralink will start live-human trials by August 1","o":0,"c":33,"k":"Wild cards"},{"y":2023,"n":16,"t":"By August 15, Disney will announce plans to spin off ESPN and/or Hulu","o":0,"c":47,"k":"Wild cards"},{"y":2023,"n":17,"t":"Novak Djokovic will finish the 2023 season with sole possession of the men’s grand slam victory record [expected 9/10]","o":1,"c":51,"k":"Wild cards"},{"y":2023,"n":18,"t":"On Rosh Hashanah, US Rep. George Santos will still be serving in Congress [expected 9/15]","o":1,"c":55,"k":"Politics"},{"y":2023,"n":19,"t":"There will be a coup or regime change in Russia before summer is over [expected 9/23]","o":0,"c":22,"k":"World affairs"},{"y":2023,"n":20,"t":"Between December 2022 and September 2023, there will be a net increase of at least 10 nuclear power plants in operation worldwide","o":0,"c":42,"k":"Science & health"},{"y":2023,"n":21,"t":"Sam Bankman-Fried will agree to a plea deal with the US before October 3","o":0,"c":61,"k":"Wild cards"},{"y":2023,"n":22,"t":"Pope Francis will continue to reign at least through the Synod on Synodality [expected 10/29]","o":1,"c":75,"k":"Wild cards"},{"y":2023,"n":23,"t":"Per prediction markets one year before the 2024 presidential election, both Joe Biden and Donald Trump will be leading the race for their party’s nomination [expected 11/5]","o":1,"c":33,"k":"Politics"},{"y":2023,"n":24,"t":"Before Thanksgiving, the FDA will suspend or withdraw approval of a GLP-1 receptor agonist for weight loss (such as Mounjaro, Wegovy or Ozempic) [expected 11/23]","o":0,"c":33,"k":"Politics"},{"y":2023,"n":25,"t":"Either India or Pakistan will win the 2023 Cricket World Cup [expected 11/26]","o":0,"c":55,"k":"Sports"},{"y":2024,"n":1,"t":"Among Super Bowl LVIII beer commercials rated by the USA Today Ad Meter, Bud Light will finish highest [expected February 12]","o":0,"c":36,"k":"Sports"},{"y":2024,"n":2,"t":"US Google search for the word “rizz” will be higher in February 2024 than it was in February 2023","o":1,"c":52,"k":"Tech & AI"},{"y":2024,"n":3,"t":"“Oppenheimer” will win at least 3 more Academy Awards than “Barbie” [expected March 10]","o":1,"c":56,"k":"Pop culture"},{"y":2024,"n":4,"t":"On March 29, American journalist Evan Gershkovich will still be in Russian detention","o":1,"c":83,"k":"World affairs"},{"y":2024,"n":5,"t":"Homicides in Chicago in the first three months of 2024 will be up year over year","o":0,"c":44,"k":"Wild cards"},{"y":2024,"n":6,"t":"Of the 13 people indicted by the International Criminal Court who were fugitives as of the start of 2024, at least one will be taken into custody by April 15","o":0,"c":32,"k":"Politics"},{"y":2024,"n":7,"t":"On April 30, the AI model atop the Chatbot Arena Leaderboard will have an Arena ELO rating at least 100 points greater than GPT-4-Turbo’s","o":0,"c":41,"k":"Tech & AI"},{"y":2024,"n":8,"t":"By May 15, at least two Ivy League schools will announce an end to legacy preferences in admissions","o":0,"c":31,"k":"Wild cards"},{"y":2024,"n":9,"t":"For Q1, the seasonally adjusted charge-off rate on US credit card loans, measured across all commercial banks, will be above 4.5% [expected May 20]","o":0,"c":51,"k":"Pop culture"},{"y":2024,"n":10,"t":"Donald Trump will be convicted of a crime before June 1","o":1,"c":45,"k":"Politics"},{"y":2024,"n":11,"t":"Before the start of summer, Sweden will join NATO [expected June 20]","o":1,"c":57,"k":"World affairs"},{"y":2024,"n":12,"t":"A US Supreme Court ruling will reduce or eliminate access to RU-486 [expected July 1]","o":0,"c":44,"k":"Politics"},{"y":2024,"n":13,"t":"France or Germany will win the UEFA European Football Championship [expected July 14]","o":0,"c":42,"k":"Sports"},{"y":2024,"n":14,"t":"China and USA, in that order, will achieve the highest team scores in the International Mathematical Olympiad [expected July 22]","o":0,"c":49,"k":"World affairs"},{"y":2024,"n":15,"t":"By August 1, Travis Kelce and Taylor Swift will be publicly engaged or married","o":0,"c":35,"k":"Sports"},{"y":2024,"n":16,"t":"In the Paris Olympics, Team USA will win more medals than it did in Tokyo [expected August 11]","o":1,"c":63,"k":"Sports"},{"y":2024,"n":17,"t":"Through Labor Day, “Despicable Me 4” will have higher cumulative domestic box-office revenues than “Inside Out 2” [expected September 3]","o":0,"c":57,"k":"Economy & markets"},{"y":2024,"n":18,"t":"On September 15, Linda Yaccarino will be CEO of X Corp","o":1,"c":51,"k":"Economy & markets"},{"y":2024,"n":19,"t":"On September 30, Benjamin Netanyahu will be Prime Minister of Israel","o":1,"c":53,"k":"Politics"},{"y":2024,"n":20,"t":"China’s reported number of 2023 births will be its lowest annual total since 1950 [was expected October 15, prematurely resolved as Yes on January 17, will be scored as 100 for all]","o":1,"c":100,"k":"Science & health"},{"y":2024,"n":21,"t":"New Zealand will win the 2024 America’s Cup [expected October 20]","o":1,"c":53,"k":"Wild cards"},{"y":2024,"n":22,"t":"Joe Biden will be reelected US president [expected November 6]","o":0,"c":48,"k":"Politics"},{"y":2024,"n":23,"t":"In the US presidential election, third-party candidates will receive more than 10% of the popular vote in total [expected November 6]","o":0,"c":27,"k":"Politics"},{"y":2024,"n":24,"t":"Before National Sovereignty Day, Argentina will officially announce plans for dollarization [expected November 18]","o":0,"c":49,"k":"Economy & markets"},{"y":2024,"n":25,"t":"By December 1, Apple will report that Vision Pro has sold more than 750,000 units worldwide","o":0,"c":47,"k":"Tech & AI"},{"y":2025,"n":1,"t":"The Beatles will win more 2025 Grammys than Jimmy Carter [expected February 2]","o":0,"c":38,"k":"Pop culture"},{"y":2025,"n":2,"t":"Primetime ratings for Fox News during the week of February 10 will exceed the combined primetime ratings of CNN and MSNBC [expected February 19]","o":1,"c":71,"k":"Pop culture"},{"y":2025,"n":3,"t":"Alex Karp’s “The Technological Republic” will become a New York Times bestseller by March 5","o":1,"c":56,"k":"Pop culture"},{"y":2025,"n":4,"t":"Per the Guttmacher Institute, the number of US abortions in 2024 will have increased over 2023 [expected March 19]","o":1,"c":62,"k":"Science & health"},{"y":2025,"n":5,"t":"At least 9 of the 10 largest global companies by market cap on January 13 will be in the top 10 on March 31","o":1,"c":74,"k":"Economy & markets"},{"y":2025,"n":6,"t":"At least five Fortune 500 companies will announce between January 19 and April 1 that they are ending or suspending participation in the Human Rights Campaign's Corporate Equality Index","o":0,"c":54,"k":"Wild cards"},{"y":2025,"n":7,"t":"Russia and Ukraine will agree to a ceasefire or other cessation of hostilities before the 100th day of Donald Trump’s term as president [expected April 29]","o":0,"c":45,"k":"Politics"},{"y":2025,"n":8,"t":"The CDC will report more US measles cases in Q1 of 2025 than in Q1 of 2024 [expected May 1]","o":1,"c":61,"k":"Science & health"},{"y":2025,"n":9,"t":"At least three countries’ broadcasters will formally oppose Israel’s participation in the Eurovision Song Competition [expected May 17]","o":0,"c":57,"k":"Pop culture"},{"y":2025,"n":10,"t":"A Forbes 30 Under 30 winner of any vintage will be arrested before International Children’s Day [expected June 1]","o":0,"c":36,"k":"Wild cards"},{"y":2025,"n":11,"t":"Iran will announce by Death of Khomeini Day that it has developed a nuclear weapons capability [expected June 4]","o":0,"c":31,"k":"Deaths & longevity"},{"y":2025,"n":12,"t":"Pierre Poilievre will become Canada’s prime minister before the conclusion of the 2025 Stanley Cup Final [expected June 23]","o":0,"c":59,"k":"Politics"},{"y":2025,"n":13,"t":"By July 1, the world will break the current record (19) for total number of people in space simultaneously","o":1,"c":46,"k":"Wild cards"},{"y":2025,"n":14,"t":"Tesla will globally deliver more vehicles in the first half of 2025 than it did in the first half of 2024 [expected July 3]","o":0,"c":57,"k":"Tech & AI"},{"y":2025,"n":15,"t":"There will be an earthquake of at least 8.0 magnitude by July 15","o":0,"c":41,"k":"Science & health"},{"y":2025,"n":16,"t":"Kylie Jenner will get engaged to or break up with Timothée Chalamet before her 28th birthday [expected August 10]","o":0,"c":54,"k":"Science & health"},{"y":2025,"n":17,"t":"The 311 hotline in San Francisco will receive fewer requests for “street and sidewalk cleaning” in May 2025 than it did in May 2024 [expected August 30]","o":0,"c":47,"k":"Wild cards"},{"y":2025,"n":18,"t":"By September 4, New York City will announce a systemwide public school cellphone ban","o":1,"c":36,"k":"Wild cards"},{"y":2025,"n":19,"t":"The FBI will report that US hate crimes in 2024 were up over 2023 [expected September 25]","o":0,"c":73,"k":"Wild cards"},{"y":2025,"n":20,"t":"The Chicago White Sox will break their own MLB record for losses in a season [expected September 28]","o":0,"c":26,"k":"Sports"},{"y":2025,"n":21,"t":"Elon Musk will suspend or resign from his Department of Government Efficiency role by October 15","o":1,"c":49,"k":"Tech & AI"},{"y":2025,"n":22,"t":"“Wicked: For Good\" will have a critics’ score of over 90% on Rotten Tomatoes on November 22","o":0,"c":52,"k":"Wild cards"},{"y":2025,"n":23,"t":"Magnus Carlsen will be the world’s top-ranked chess player on his 35th birthday [expected November 30]","o":1,"c":68,"k":"Science & health"},{"y":2025,"n":24,"t":"Max Verstappen will win his fifth consecutive World Driver's Championship [expected December 7]","o":0,"c":56,"k":"Sports"},{"y":2025,"n":25,"t":"Noam Chomsky will outlive (in the sense of survive for some time) Dick Van Dyke","o":0,"c":51,"k":"Wild cards"},{"y":2026,"n":1,"t":"The gold/silver price ratio will be above 60 at 4 pm EST on January 26","o":0,"c":39,"k":"Economy & markets"},{"y":2026,"n":2,"t":"Wet Leg will win at least one 2026 Grammy [expected February 1]","o":0,"c":45,"k":"Pop culture"},{"y":2026,"n":3,"t":"Ukraine will win at least one medal at the 2026 Winter Olympics [expected February 22]","o":0,"c":57,"k":"Sports"},{"y":2026,"n":4,"t":"On March 1, the White House (@whitehouse-47) will have more than 100 posts showing on Bluesky","o":0,"c":40,"k":"Politics"},{"y":2026,"n":5,"t":"The winner of Best Picture at the 2026 Academy Awards will be a film primarily produced by Netflix, Amazon, or Apple [expected March 15]","o":0,"c":37,"k":"Pop culture"},{"y":2026,"n":6,"t":"By April 1, the China National Nuclear Corporation will announce that the Linglong One reactor has entered commercial operation","o":0,"c":43,"k":"Pop culture"},{"y":2026,"n":7,"t":"By April 15, the US or any state will file and announce a criminal indictment or civil complaint for market manipulation or insider trading on Polymarket or Kalshi","o":0,"c":36,"k":"Politics"},{"y":2026,"n":8,"t":"Eli Lilly's sales of tirzepatide (Zepbound + Mounjaro) in Q1 will be up by more than 50% year over year [expected May 7]","o":1,"c":69,"k":"Economy & markets"},{"y":2026,"n":9,"t":"Luke Littler will win the 2026 Premier League Darts title [expected May 28]","o":1,"c":57,"k":"Sports"},{"y":2026,"n":10,"t":"As of June 30, Zohran Mamdani’s net favorability rating among New York City residents, per the most recent Siena College poll, will be positive","o":1,"c":68,"k":"Politics"},{"y":2026,"n":11,"t":"At least two Trump cabinet members will leave office between January 20 and June 30","o":1,"c":57,"k":"Politics"},{"y":2026,"n":12,"t":"At least one host nation will make the quarterfinals of the 2026 FIFA World Cup [expected July 7]","o":0,"c":56,"k":"Sports"},{"y":2026,"n":13,"t":"Any of McKinsey, BCG, or Bain & Co. will place in the top 20 of Universum's ranking of most attractive employers for US business/commerce students [expected July 15]","o":null,"c":57,"k":"Economy & markets"},{"y":2026,"n":14,"t":"As of July 31, it will be illegal to operate a commercial autonomous car in Boston without a human safety operator","o":1,"c":58,"k":"Pop culture"},{"y":2026,"n":15,"t":"A Chinese AI model will rank within the top 10 places on the LMArena Text leaderboard on August 1","o":0,"c":71,"k":"Tech & AI"},{"y":2026,"n":16,"t":"By August 15, OpenAI, Anthropic, or Databricks will have an IPO or direct listing with closing market cap over $200 billion","o":0,"c":44,"k":"Economy & markets"},{"y":2026,"n":17,"t":"Before Labor Day, at least one new permanent president will begin work at an Ivy League university [expected September 7]","o":1,"c":59,"k":"Politics"},{"y":2026,"n":18,"t":"The CDC National Center for Health Statistics provisional mortality report will state that more US deaths from cancer occurred in 2025 than in 2024 [expected September 10]","o":1,"c":62,"k":"Science & health"},{"y":2026,"n":19,"t":"By the end of September, “Spider-Man 4” will earn more in domestic box office than “Toy Story 5” plus “Scream 7”","o":1,"c":47,"k":"Pop culture"},{"y":2026,"n":20,"t":"The Nobel Prize in Economics will be awarded to at least one US citizen [expected October 15]","o":1,"c":60,"k":"Economy & markets"},{"y":2026,"n":21,"t":"Lula will win the 2026 Brazilian presidential election [expected October 26]","o":1,"c":55,"k":"Politics"},{"y":2026,"n":22,"t":"Republicans will maintain control of the Senate in the 2026 elections [expected November 4]","o":0,"c":49,"k":"Politics"},{"y":2026,"n":23,"t":"By November 15, the Greenlandic Parliament will pass a resolution to schedule a national independence referendum","o":null,"c":39,"k":"Politics"},{"y":2026,"n":24,"t":"Clint Eastwood, William Shatner, and Rita Moreno will all be alive on Thanksgiving [expected November 26]","o":null,"c":55,"k":"Deaths & longevity"},{"y":2026,"n":25,"t":"Venezuela’s representative at Miss Universe 2026 will place in the top five of the pageant [expected November 30]","o":null,"c":52,"k":"Pop culture"}];
 const $ = id => document.getElementById(id);
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-// ---------- text matching (runs in the browser, no AI) ----------
+// ---------- matching (in the browser, no AI) ----------
 const STOP = new Set("a an the and or of to in on at by for from with will be is are was were has have had this that these those it its as than then more less least most any all at least before after during between per into over under not no yes who what when which whose whom one two three their there they he she his her him them us we our you your i me my do does did can could would should may might expected expect resolution january february march april may june july august september october november december end first last new year day week month time".split(" "));
-function stem(w){ return w.replace(/(ing|ed|es|s)$/,'').replace(/(.)\1$/,'$1'); }
-function toks(t){
-  return [...new Set(t.toLowerCase().replace(/[’']/g,'').split(/[^a-z0-9]+/)
-    .filter(w => w.length > 2 && !STOP.has(w) && !/^\d+$/.test(w)).map(stem))];
-}
+const stem = w => w.replace(/(ing|ed|es|s)$/,'').replace(/(.)\1$/,'$1');
+const toks = t => [...new Set(t.toLowerCase().replace(/[’']/g,'').split(/[^a-z0-9]+/).filter(w => w.length > 2 && !STOP.has(w) && !/^\d+$/.test(w)).map(stem))];
 PROPS.forEach(p => p._t = toks(p.t));
 function similar(text, k=5){
-  const q = toks(text); if (q.length < 1) return [];
+  const q = toks(text); if (!q.length) return [];
   const qs = new Set(q);
-  return PROPS.map(p => {
-    let hit = 0; p._t.forEach(w => { if (qs.has(w)) hit++; });
-    return {p, s: hit ? hit / Math.sqrt(q.length * p._t.length) : 0, hit};
-  }).filter(r => r.s >= 0.17 && r.hit >= 1).sort((a,b) => b.s - a.s).slice(0,k);
+  return PROPS.map(p => { let hit = 0; p._t.forEach(w => { if (qs.has(w)) hit++; });
+    return {p, s: hit ? hit / Math.sqrt(q.length * p._t.length) : 0, hit}; })
+    .filter(r => r.s >= 0.17).sort((a,b) => b.s - a.s).slice(0,k);
 }
 function highlight(text, q){
   const qs = new Set(toks(q));
-  return esc(text).replace(/[A-Za-z0-9’']+/g, w => qs.has(stem(w.toLowerCase().replace(/[’']/g,''))) && w.length > 2 ? `<mark>${w}</mark>` : w);
+  return esc(text).replace(/[A-Za-z0-9’']+/g, w => w.length > 2 && qs.has(stem(w.toLowerCase().replace(/[’']/g,''))) ? `<mark>${w}</mark>` : w);
 }
-const outcomePill = p => p.o === 1 ? '<span class="pill y">YES</span>' : p.o === 0 ? '<span class="pill n">NO</span>' : '<span class="pill p">pending</span>';
+const pill = p => p.o === 1 ? '<span class="pill y">YES</span>' : p.o === 0 ? '<span class="pill n">NO</span>' : '<span class="pill p">pending</span>';
 const crowd = p => p.c == null ? '' : `<span class="crowd">crowd ${p.c}%</span>`;
+const propRow = (p, inner, extra='') => `<div class="prop"><span class="yr">${p.y} #${p.n}</span><span>${inner}${pill(p)}${crowd(p)}${extra}</span></div>`;
 
-// ---------- draft panel ----------
-const draft = $('draft');
-function renderSim(){
-  const t = draft.value;
-  $('counter').textContent = `${t.length} / 500`;
-  $('counter').classList.toggle('over', t.length > 300);
-  const r = similar(t);
-  $('sim').innerHTML = r.length ? r.map(({p}) =>
-    `<div class="simrow"><span class="yr">${p.y} #${p.n}</span><span>${highlight(p.t, t)}${outcomePill(p)}${crowd(p)}</span></div>`).join('')
-    : '<div class="empty">Nothing close in past contests. That is a good sign.</div>';
-  return r;
-}
-
-// ---------- mock coach (stand-in for the Claude call) ----------
+// ---------- rule-based coach (stand-in for the Claude call) ----------
 const MONTHS = /(january|february|march|april|may|june|july|august|september|october|november|december|jan\.?|feb\.?|mar\.?|apr\.?|jun\.?|jul\.?|aug\.?|sept?\.?|oct\.?|nov\.?|dec\.?)\s*\d{0,2}/i;
 const HOLIDAY = /\b(thanksgiving|christmas|new year'?s|labor day|memorial day|independence day|july 4|election day|halloween|valentine'?s day|presidents'? day|super bowl|oscars night)\b/i;
 const VAGUE = /\b(significant(ly)?|major|popular|successful|soon|big|huge|many|a lot|widely|likely|probably|approximately|about|around|some|several|good|bad|better|worse|viral|controversial|mainstream)\b/i;
 const SOURCE = /\b(per|according to|as reported|ranking|index|billboard|ad meter|bls|cdc|census|polymarket|manifold|kalshi|predictit|box office mojo|nielsen|guttmacher|lmarena|official)\b/i;
 const NUMBERY = /\b(more than|fewer than|less than|at least|at most|above|below|exceed|over|under|higher|lower|top \d+|#\d)\b|\d/i;
-
-const VERBS = new Set("be have win lose release become announce file reach exceed remain leave die rank sign pass hold close finish debut receive place surpass launch report approve confirm resign get make go see sell earn beat return hit set open end start join appear run endorse overturn ban raise cut publish marry divorce retire score gain fall rise drop increase decrease stay keep lead trail outperform outsell issue rule vote elect nominate enter exit step take give buy acquire merge split collapse crash default fire hire indict convict sentence plead testify visit meet travel move host attend perform play sing star direct premiere stream air top-?line break set record surpass overtake land orbit snow rain hit occur happen take win say tweet post post endorse veto shut reopen invade withdraw recognize sue settle".split(" "));
+const VERBS = new Set("be have win lose release become announce file reach exceed remain leave die rank sign pass hold close finish debut receive place surpass launch report approve confirm resign get make go see sell earn beat return hit set open end start join appear run endorse overturn ban raise cut publish marry divorce retire score gain fall rise drop increase decrease stay keep lead trail outperform outsell issue rule vote elect nominate enter exit step take give buy acquire merge split collapse crash default fire hire indict convict sentence plead testify visit meet travel move host attend perform play sing star direct premiere stream air break record overtake land orbit snow rain occur happen say tweet post veto shut reopen invade withdraw recognize sue settle".split(" "));
 const PRON = /^(there|it|he|she|they|we|you|anyone|someone|anybody|somebody|nobody|everyone)$/i;
 function toStatement(t){
   const raw = t.trim().replace(/\?+$/,'');
@@ -256,99 +361,229 @@ function toStatement(t){
   if (PRON.test(w[0])) i = 1;
   else for (let j = 1; j < w.length; j++){ if (VERBS.has(w[j].toLowerCase().replace(/[^a-z-]/g,''))) { i = j; break; } }
   if (i < 0 && /^[A-Z0-9“"‘]/.test(w[0])){ i = 0; while (i < w.length && /^[A-Z0-9“"‘]/.test(w[i])) i++; if (i >= w.length) i = -1; }
-  if (i < 1) return raw;   // can't find the verb safely; leave the wording alone
+  if (i < 1) return raw;
   const s = w.slice(0,i).join(' ') + ' will ' + w.slice(i).join(' ');
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
-function coach(text){
-  const notes = []; const t = text.trim();
-  const sims = similar(t, 3);
-  const top = sims[0], quote = p => `${p.y} prop #${p.n} (“${esc(p.t.slice(0,90))}${p.t.length>90?'…':''}”)`;
+function coach(t){
+  const notes = []; let dup = null;
+  const sims = similar(t, 5), top = sims[0];
+  const quote = p => `${p.y} prop #${p.n} (“${esc(p.t.slice(0,90))}${p.t.length>90?'…':''}”)`;
   if (top && top.s >= 0.62 && top.hit >= 3){
-    const p = top.p;
-    notes.push(['dup','!', `This looks a lot like ${quote(p)}, which resolved ${p.o===1?'YES':p.o===0?'NO':'later'}. Repeats are fine if something has changed. Say what makes this year different.`]);
+    dup = top.p;
+    notes.push(['dup','!', `Very close to ${quote(dup)}, which resolved ${dup.o===1?'YES':dup.o===0?'NO':'later'}. A repeat is fine if something has changed, so say what is different this year.`]);
   } else if (top && top.s >= 0.45 && top.hit >= 3){
     notes.push(['fix','?', `Close to ${quote(top.p)}. Make sure yours asks something different.`]);
-  } else if (sims.length){
-    notes.push(['ok','✓', `Related to ${sims.length} past prop${sims.length>1?'s':''}, but not a repeat.`]);
   } else {
-    notes.push(['ok','✓', 'New territory for the contest.']);
+    notes.push(['ok','✓', sims.length ? `Related to ${sims.length} past prop${sims.length>1?'s':''}, but not a repeat.` : 'Nothing like it in past contests.']);
   }
   const hasDate = MONTHS.test(t) || HOLIDAY.test(t) || /\b(by|before|on|as of|end of)\s+(the\s+)?(\d|year|q[1-4])/i.test(t) || /\d{1,2}\/\d{1,2}/.test(t);
-  if (!hasDate) notes.push(['fix','?', 'Add a deadline. “In 2027” works, but a specific date (say, “by December 1”) lets the bookie score it before the season ends.']);
-  else notes.push(['ok','✓', 'Has a clear date.']);
+  notes.push(hasDate ? ['ok','✓','Has a clear date.'] : ['fix','?','Add a deadline. A specific date such as December 1 lets the bookie score it before the season ends.']);
   const v = t.match(VAGUE);
-  if (v) notes.push(['fix','?', `“${esc(v[0])}” is open to argument. Swap it for a number or a named threshold.`]);
-  if (NUMBERY.test(t.replace(/\b(19|20)\d\d\b/g,'')) && !SOURCE.test(t)) notes.push(['fix','?', 'Name the source that settles it (for example “per Billboard” or “per the BLS”).']);
-  if (/\?\s*$/.test(t) || /^will\b/i.test(t)) notes.push(['fix','?', 'Contest props are statements, not questions. The suggested wording below fixes that.']);
-  if (t.length > 300) notes.push(['fix','?', 'This is long. Consider splitting it into two props.']);
-  if (!v && hasDate && notes.length <= 2) notes.push(['ok','✓', 'Clear enough for 120 forecasters to agree on how it resolved.']);
+  if (v) notes.push(['fix','?', `“${esc(v[0])}” is open to argument. Replace it with something anyone could check.`]);
+  if (NUMBERY.test(t.replace(/\b(19|20)\d\d\b/g,'')) && !SOURCE.test(t)) notes.push(['tip','i', 'Optional: name the source that will settle it, for example “per Billboard.”']);
+  if (/\?\s*$/.test(t) || /^will\b/i.test(t)) notes.push(['fix','?', 'Props are written as statements, so the suggested wording turns the question into one.']);
+  if (t.length > 300) notes.push(['fix','?', 'This is long enough that it might work better as two props.']);
   let r = toStatement(t);
   if (!hasDate) r = r.replace(/\s+in 2027\b/i,'') + ' by December 1, 2027';
-  if (!/[.\]]$/.test(r)) r += '';
-  return {notes, rewrite: r};
+  return {notes, sims, dup, rewrite: r};
 }
-function runCoach(){
-  const t = draft.value.trim();
-  if (t.length < 8){ $('coach').hidden = true; $('checkHint').textContent = 'Write a little more first.'; return; }
-  const {notes, rewrite} = coach(t);
-  $('notes').innerHTML = notes.map(([c,ic,txt]) => `<div class="note"><i class="${c}">${ic}</i><span>${txt}</span></div>`).join('');
-  $('rewrite').textContent = rewrite;
-  $('coach').hidden = false;
-  $('checkHint').textContent = 'Checked. Edit and check again anytime.';
-}
-draft.addEventListener('input', () => { renderSim(); });
-$('checkBtn').addEventListener('click', runCoach);
-$('useRewrite').addEventListener('click', () => { draft.value = $('rewrite').textContent; renderSim(); runCoach(); draft.focus(); });
 
-// ---------- submit (prototype: kept on the page only) ----------
+// ---------- compose flow ----------
+const draft = $('draft');
+let checked = false;
+function onInput(){
+  const t = draft.value.trim();
+  $('chars').textContent = draft.value.length ? `${draft.value.length}/500` : '';
+  $('chars').classList.toggle('over', draft.value.length > 300);
+  $('checkBtn').disabled = t.length < 8;
+  const n = t.length >= 8 ? similar(t).length : 0;
+  $('simLine').innerHTML = n ? `<button type="button" id="peek">${n} similar past prop${n>1?'s':''}</button>` : '';
+  if (checked){ checked = false; $('review').hidden = true; $('sendForm').hidden = true; $('checkRow').hidden = false; }
+}
+// ---------- AI coach ----------
+// Inside Claude the page uses the artifact's built-in Claude access. On GitHub Pages it posts
+// to PROXY_URL, a Cloudflare Worker that holds the Groq key (see worker.js). Otherwise: rules.
+const PROXY_URL = 'https://prop-harvester-coach.braff.workers.dev';
+let sampleFn = null;
+(async () => { try { if (window.claude && window.claude.use){ sampleFn = await window.claude.use('sample'); } } catch(e){} setEngine(); })();
+function engineName(){ return sampleFn ? 'claude' : PROXY_URL ? 'proxy' : 'rules'; }
+function setEngine(){ $('engine').textContent = {claude:'Suggestions from Claude', proxy:'Suggestions from an AI model', rules:'Suggestions from simple rules'}[engineName()]; }
+setEngine();
+
+const catCounts = {}; PROPS.forEach(p => catCounts[p.k] = (catCounts[p.k]||0) + 1);
+function buildPrompt(t, sims){
+  const today = new Date().toISOString().slice(0,10);
+  const simTxt = sims.length ? sims.map(({p}) => `- ${p.y} #${p.n}: "${p.t}" (resolved ${p.o===1?'YES':p.o===0?'NO':'pending'}; crowd forecast ${p.c ?? '?'}%)`).join('\n') : '- none close';
+  const topics = Object.entries(catCounts).sort((a,b)=>b[1]-a[1]).map(([k,n]) => `${k} ${n}`).join(', ');
+  return `You are coaching a member of the public who is nominating a proposition ("prop") for the 2027 Narcissist Forecasting Contest, run by Adam Braff ("the bookie") since 2016. About 120 people forecast a probability from 0 to 100% for each of 25 props, scored by Brier score. The 2027 props resolve between late January and early December 2027.
+
+What makes a good prop:
+1. A declarative statement, not a question.
+2. Objective resolution criteria: two people checking on the deadline would reach the same answer. Naming a source helps but is optional.
+3. A specific deadline in 2027, no later than about December 1, 2027.
+4. Real uncertainty: informed odds somewhere between 20% and 80%.
+5. Interesting: timely news, economics or the social sciences, or simply entertaining.
+6. Different from what other nominees and past contests have covered.
+
+Today is ${today}. Your knowledge of current events may be out of date, so do not assert facts you are unsure of; where a fact matters, word the prop so it does not depend on it.
+
+House style examples from past contests:
+- "Luke Littler will win the 2026 Premier League Darts title"
+- "At least two Trump cabinet members will leave office between January 20 and June 30"
+- "Per the Guttmacher Institute, the number of US abortions in 2024 will have increased over 2023"
+
+Most similar past props:
+${simTxt}
+
+Past props by topic: ${topics}.
+
+The nominee's draft:
+"""${t}"""
+
+Respond with JSON only, in this shape:
+{"verdict":"ready"|"improve"|"repeat","headline":"...","notes":[{"kind":"ok"|"fix"|"tip","text":"..."}],"rewrites":[{"label":"Tightened","text":"..."},{"label":"Another angle","text":"..."}]}
+
+Guidance:
+- "headline": a verdict addressed to the nominee in at most 8 words, such as "Good topic, but who decides the outcome?" Never just restate the topic.
+- "notes": 2 to 4, most important first. "fix" is a problem worth changing, "tip" is optional, "ok" is something done well. Each note must be specific to this draft: name the ambiguous word, say exactly how the outcome would be checked, estimate the odds and say whether they are too lopsided, or point out what makes the topic fresh or stale. Do not mention the 20% to 80% range itself; give your own estimate of the odds instead. Do not write a note saying the draft is a question or lacks a date; the rewrites fix those silently.
+- Resolution: every rewrite must be settled by a fact a stranger could look up on the deadline, such as an official vote, a published statistic, a chart, a ranking, an award or a price. If the draft's idea cannot be measured directly ("AI will take a lot of jobs"), anchor it to a well-known indicator that you are certain exists and is published on a regular schedule (the monthly BLS jobs report, a Billboard chart, an official vote count, a closing price), or to a concrete event that would be widely reported (a law signed, a company announcing layoffs it attributes to AI). Never cite a report, index or classification unless you are certain it exists.
+- Never invent facts, dates or scheduled events. If you are unsure when something happens, use a "by [date]" deadline instead of a specific event date.
+- Use "repeat" only if a listed past prop asks essentially the same question; then make the rewrites a fresh twist.
+- "Tightened" keeps the nominee's idea and changes as little as possible. "Another angle" is optional: a sharper or more interesting version, for example a threshold chosen so the odds sit near 50%. Omit a rewrite if it would be identical to the draft.
+- Rewrites follow the house style, use US spelling, have no trailing period, and contain no hype or commentary.`;
+}
+function normalize(r){
+  if (!r || typeof r !== 'object') throw new Error('bad');
+  const v = ['ready','improve','repeat'].includes(r.verdict) ? r.verdict : 'improve';
+  const notes = (Array.isArray(r.notes) ? r.notes : []).filter(n => n && n.text).slice(0,5)
+    .map(n => [['ok','fix','tip'].includes(n.kind) ? (v==='repeat' && n.kind==='fix' ? 'dup' : n.kind) : 'tip', n.kind==='ok'?'✓':n.kind==='fix'?'?':'i', esc(String(n.text))]);
+  const rewrites = (Array.isArray(r.rewrites) ? r.rewrites : []).filter(x => x && x.text).slice(0,2)
+    .map(x => ({label: String(x.label || 'Suggested wording'), text: String(x.text).trim().replace(/\.$/,'')}));
+  return {verdict: v, headline: String(r.headline || ''), notes, rewrites};
+}
+function parseJSON(txt){ const m = String(txt).match(/\{[\s\S]*\}/); return JSON.parse(m ? m[0] : txt); }
+async function aiCoach(t, sims){
+  const prompt = buildPrompt(t, sims);
+  if (sampleFn){
+    const r = await sampleFn(prompt, {modelTier:'default'});
+    return normalize(parseJSON(r.text));
+  }
+  if (PROXY_URL){
+    const res = await fetch(PROXY_URL, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({prompt})});
+    if (!res.ok) throw new Error('proxy ' + res.status);
+    return normalize(parseJSON((await res.json()).text));
+  }
+  throw new Error('no engine');
+}
+function rulesCoach(t){
+  const {notes, dup, rewrite} = coach(t);
+  const fixes = notes.filter(n => n[0] === 'fix' || n[0] === 'dup').length;
+  return {verdict: dup ? 'repeat' : fixes ? 'improve' : 'ready', headline: '', notes,
+    rewrites: rewrite !== t ? [{label:'Suggested wording', text: rewrite}] : []};
+}
+
+const cache = new Map();
+let reqId = 0;
+function render(t, sims, res, fellBack){
+  const fixes = res.notes.filter(n => n[0] === 'fix' || n[0] === 'dup').length;
+  const v = res.verdict;
+  const badge = $('vBadge');
+  badge.className = 'badge ' + (v==='repeat' ? 'dup' : v==='improve' ? 'fix' : 'ok');
+  badge.textContent = v==='repeat' ? '!' : v==='improve' ? (fixes || '?') : '✓';
+  $('vTitle').textContent = res.headline || (v==='repeat' ? 'This one has been asked before' : v==='improve' ? `${fixes} suggestion${fixes===1?'':'s'} before you send` : 'Ready to send');
+  $('vSub').textContent = fellBack ? 'The AI coach is unavailable, so these come from simple rules.'
+    : v==='repeat' ? 'See the checks below for which prop it matches.' : v==='improve' ? 'You can send it as is, or use a suggested wording.' : 'You can send it as is.';
+  const box = $('rewriteBox');
+  box.innerHTML = '';
+  res.rewrites.forEach((r, i) => {
+    const d = document.createElement('div'); if (i) d.className = 'alt';
+    const l = document.createElement('div'); l.className = 'lbl'; l.textContent = r.label;
+    const p = document.createElement('p'); p.textContent = r.text;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn secondary'; b.textContent = 'Use this wording';
+    b.addEventListener('click', () => { draft.value = r.text; onInput(); cache.set(r.text, {res:{verdict:'ready', headline:'Ready to send', notes:[['ok','✓','You took the suggested wording.']], rewrites:[]}, fellBack:false}); runCheck(); });
+    d.append(l, p, b); box.append(d);
+  });
+  box.hidden = !res.rewrites.length;
+  $('notes').innerHTML = res.notes.map(([c,ic,txt]) => `<li><i class="${c}">${ic}</i><span>${txt}</span></li>`).join('');
+  $('notesCount').textContent = res.notes.length;
+  $('notesBox').hidden = !res.notes.length;
+  $('notesBox').open = v === 'repeat' || !res.rewrites.length;
+  $('simBox').hidden = !sims.length;
+  $('simCount').textContent = sims.length;
+  $('sim').innerHTML = sims.map(({p}) => propRow(p, highlight(p.t, t))).join('');
+  $('review').hidden = false; $('sendForm').hidden = false; $('checkRow').hidden = true;
+  $('err').textContent = '';
+  checked = true;
+}
+async function runCheck(){
+  const t = draft.value.trim();
+  if (t.length < 8) return;
+  const sims = similar(t, 5);
+  if (cache.has(t)){ const c = cache.get(t); render(t, sims, c.res, c.fellBack); return; }
+  const id = ++reqId, btn = $('checkBtn');
+  let res, fellBack = false;
+  if (engineName() !== 'rules'){
+    btn.classList.add('loading'); btn.disabled = true; btn.setAttribute('aria-busy','true');
+    try { res = await aiCoach(t, sims); }
+    catch(e){ res = rulesCoach(t); fellBack = true; }
+    btn.classList.remove('loading'); btn.removeAttribute('aria-busy'); btn.disabled = draft.value.trim().length < 8;
+  } else res = rulesCoach(t);
+  if (id !== reqId || draft.value.trim() !== t) return;
+  if (!fellBack) cache.set(t, {res, fellBack});
+  render(t, sims, res, fellBack);
+}
+draft.addEventListener('input', onInput);
+draft.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key === 'Enter'){ e.preventDefault(); if (!$('checkBtn').classList.contains('loading')) runCheck(); } });
+$('checkBtn').addEventListener('click', runCheck);
+$('simLine').addEventListener('click', async e => { if (e.target.id !== 'peek') return; await runCheck(); $('simBox').open = true; $('simBox').scrollIntoView({behavior:'smooth', block:'nearest'}); });
+
 const mine = [];
-$('submitForm').addEventListener('submit', e => {
+$('sendForm').addEventListener('submit', e => {
   e.preventDefault();
   const t = draft.value.trim();
-  if (t.length < 8){ $('toast').textContent = 'Write your prop above first.'; return; }
-  mine.push({t, ai: $('usedAI').checked});
-  $('mine').innerHTML = mine.map(m => `<div>${esc(m.t)}${m.ai ? ' <span class="pill p">AI-assisted</span>' : ''}</div>`).join('');
-  $('mineWrap').hidden = false;
-  $('toast').textContent = 'Sent. (Prototype: in the live version this goes to the bookie’s sheet.)';
-  draft.value = ''; $('coach').hidden = true; renderSim();
+  if (t.length < 8){ $('err').textContent = 'Write your prop first.'; return; }
+  mine.push(t);
+  $('mine').innerHTML = mine.map(m => `<li>${esc(m)}</li>`).join('');
+  $('mineCount').textContent = mine.length;
+  $('compose').hidden = true; $('done').hidden = false;
+});
+$('another').addEventListener('click', () => {
+  draft.value = ''; onInput(); $('done').hidden = true; $('compose').hidden = false; draft.focus();
 });
 
-// ---------- ledger ----------
-const resolved = PROPS.filter(p => p.o != null);
-$('sTotal').textContent = PROPS.length;
-$('sYes').textContent = Math.round(100 * resolved.filter(p => p.o === 1).length / resolved.length) + '%';
-$('sCrowd').textContent = Math.round(PROPS.reduce((a,p) => a + (p.c||0), 0) / PROPS.length) + '%';
+// ---------- archive ----------
+const resolved = PROPS.filter(p => p.o != null && p.c != null);
+const yesPct = Math.round(100 * resolved.filter(p => p.o === 1).length / resolved.length);
+const crowdPct = Math.round(resolved.reduce((a,p) => a + p.c, 0) / resolved.length);
+$('fact').textContent = `Of the ${resolved.length} props resolved since 2016, ${yesPct}% came true, though the crowd’s average forecast was ${crowdPct}%.`;
 
-let fYear = null, fCat = null;
+let fCat = null;
 const cats = {}; PROPS.forEach(p => cats[p.k] = (cats[p.k]||0) + 1);
-const catList = Object.entries(cats).sort((a,b) => b[1]-a[1]);
-const maxC = catList[0][1];
+const catList = Object.entries(cats).sort((a,b) => b[1]-a[1]), maxC = catList[0][1];
 function renderBars(){
-  $('bars').innerHTML = catList.map(([k,n]) =>
-    `<button type="button" class="bar${fCat===k?' on':''}${fCat&&fCat!==k?' dim':''}" data-k="${esc(k)}"><span>${esc(k)}</span><span class="track"><span class="fill" style="display:block;width:${(100*n/maxC).toFixed(1)}%"></span></span><span class="n">${n}</span></button>`).join('');
+  $('bars').classList.toggle('filtered', !!fCat);
+  $('bars').innerHTML = catList.map(([k,n]) => `<button type="button" class="bar${fCat===k?' on':''}" data-k="${esc(k)}" aria-pressed="${fCat===k}"><span>${esc(k)}</span><span class="track"><span class="fill" style="width:${(100*n/maxC).toFixed(1)}%"></span></span><span class="n">${n}</span></button>`).join('');
 }
 $('bars').addEventListener('click', e => { const b = e.target.closest('.bar'); if (!b) return; fCat = fCat === b.dataset.k ? null : b.dataset.k; renderBars(); renderList(); });
 const years = [...new Set(PROPS.map(p => p.y))].sort((a,b) => b-a);
-function renderYears(){
-  $('years').innerHTML = `<button type="button" class="chip${fYear==null?' on':''}" data-y="">All years</button>` +
-    years.map(y => `<button type="button" class="chip${fYear===y?' on':''}" data-y="${y}">${y}</button>`).join('');
-}
-$('years').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; fYear = b.dataset.y ? +b.dataset.y : null; renderYears(); renderList(); });
+$('yearSel').innerHTML = '<option value="">All years</option>' + years.map(y => `<option>${y}</option>`).join('');
 function renderList(){
-  const q = $('q').value.trim().toLowerCase();
-  const rows = PROPS.filter(p => (fYear==null || p.y===fYear) && (!fCat || p.k===fCat) && (!q || p.t.toLowerCase().includes(q)))
+  const q = $('q').value.trim().toLowerCase(), y = $('yearSel').value, o = $('outSel').value;
+  const rows = PROPS.filter(p => (!y || p.y === +y) && (o === '' || p.o === +o) && (!fCat || p.k === fCat) && (!q || p.t.toLowerCase().includes(q)))
     .sort((a,b) => b.y - a.y || a.n - b.n);
-  $('count').textContent = `${rows.length} prop${rows.length===1?'':'s'}${fCat?` · ${fCat}`:''}${fYear?` · ${fYear}`:''}`;
-  const hl = s => q ? esc(s).replace(new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + ')','ig'), '<mark>$1</mark>') : esc(s);
-  $('list').innerHTML = rows.length ? rows.map(p =>
-    `<div class="item"><span class="yr">${p.y} #${p.n}</span><span>${hl(p.t)}${outcomePill(p)}${crowd(p)}<br><span class="cat">${esc(p.k)}</span></span></div>`).join('')
-    : '<div class="empty" style="padding:12px 2px">No past props match. Yours would be the first.</div>';
+  const filtered = q || y || o || fCat;
+  $('clear').hidden = !filtered;
+  $('listCount').textContent = `${rows.length} prop${rows.length===1?'':'s'}${fCat ? ' · ' + fCat : ''}`;
+  const hl = s => q ? esc(s).replace(new RegExp('(' + esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + ')','ig'), '<mark>$1</mark>') : esc(s);
+  $('list').innerHTML = rows.length ? rows.map(p => propRow(p, hl(p.t), `<span class="cat">${esc(p.k)}</span>`)).join('')
+    : '<div class="empty">No past props match, so yours would be the first.</div>';
 }
-$('q').addEventListener('input', renderList);
+['q','yearSel','outSel'].forEach(id => $(id).addEventListener('input', renderList));
+$('clear').addEventListener('click', () => { $('q').value = ''; $('yearSel').value = ''; $('outSel').value = ''; fCat = null; renderBars(); renderList(); });
 
-renderSim(); runCoach(); renderBars(); renderYears(); renderList();
-
+$('polFact').textContent = `${catCounts['Politics']} of the ${PROPS.length} props since 2016 have been about politics.`;
+onInput(); renderBars(); renderList();
 </script>
 </body>
 </html>
