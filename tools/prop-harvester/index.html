@@ -67,6 +67,8 @@ textarea:focus,input:focus{outline:none;border-color:var(--accent);background:va
 .alt{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
 .alt .lbl{margin-bottom:6px}
 .src{font:11px var(--f-mono);color:var(--muted)}
+.hint{font-size:13px;color:var(--muted)}
+.btn.secondary.loading::after{border-color:var(--accent);border-right-color:transparent}
 .kbd{font:12px var(--f-mono);color:var(--muted)}
 @media (hover:none){.kbd{display:none}}
 
@@ -219,8 +221,8 @@ footer a{color:var(--muted)}
     </div>
 
     <div class="actions" id="checkRow">
-      <button class="btn" id="checkBtn" type="button" disabled>Check my prop</button>
-      <span class="kbd">⌘ Enter</span>
+      <button class="btn secondary" id="checkBtn" type="button" disabled>Check my prop</button>
+      <span class="hint">Optional: get suggestions before you send.</span>
     </div>
 
     <section class="review" id="review" hidden aria-live="polite">
@@ -239,7 +241,7 @@ footer a{color:var(--muted)}
       </details>
     </section>
 
-    <form class="send" id="sendForm" hidden>
+    <form class="send" id="sendForm">
       <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" tabindex="-1" autocomplete="off"></div>
       <div class="two">
         <div><label for="name">Your name <span class="opt">optional</span></label><input id="name" autocomplete="name"></div>
@@ -270,7 +272,7 @@ footer a{color:var(--muted)}
     <div class="body">
       <ol class="steps">
         <li>Write something that will clearly be true or false by early December 2027.</li>
-        <li>Check it. The page compares it with all 275 props since 2016 and flags anything vague.</li>
+        <li>If you like, check it first. The page compares it with all 275 props since 2016 and suggests clearer wording.</li>
         <li>Send it. The bookie picks 25 of the nominations, and the contest opens in January.</li>
       </ol>
     </div>
@@ -394,6 +396,7 @@ function coach(t){
 // ---------- compose flow ----------
 const draft = $('draft');
 let checked = false;
+let last = {verdict:'', coach:'unchecked', draft:''}, fromRewrite = false;
 function onInput(){
   const t = draft.value.trim();
   $('chars').textContent = draft.value.length ? `${draft.value.length}/500` : '';
@@ -401,7 +404,8 @@ function onInput(){
   $('checkBtn').disabled = t.length < 8;
   const n = t.length >= 8 ? similar(t).length : 0;
   $('simLine').innerHTML = n ? `<button type="button" id="peek">${n} similar past prop${n>1?'s':''}</button>` : '';
-  if (checked){ checked = false; $('review').hidden = true; $('sendForm').hidden = true; $('checkRow').hidden = false; }
+  if (!fromRewrite){ last.verdict = ''; last.coach = 'unchecked'; last.draft = ''; }
+  if (checked){ checked = false; $('review').hidden = true; $('checkRow').hidden = false; }
 }
 // ---------- AI coach ----------
 // Inside Claude the page uses the artifact's built-in Claude access. On GitHub Pages it posts
@@ -487,7 +491,6 @@ function rulesCoach(t){
 
 const cache = new Map();
 let reqId = 0;
-let last = {verdict:'', coach:'', draft:''}, fromRewrite = false;
 function render(t, sims, res, fellBack){
   const fixes = res.notes.filter(n => n[0] === 'fix' || n[0] === 'dup').length;
   const v = res.verdict;
@@ -518,7 +521,7 @@ function render(t, sims, res, fellBack){
   last.verdict = v; last.coach = fellBack ? 'rules' : engineName();
   if (!fromRewrite) last.draft = t;
   fromRewrite = false;
-  $('review').hidden = false; $('sendForm').hidden = false; $('checkRow').hidden = true;
+  $('review').hidden = false; $('checkRow').hidden = true;
   $('err').textContent = '';
   checked = true;
 }
@@ -559,7 +562,7 @@ $('sendForm').addEventListener('submit', async e => {
     try {
       const res = await fetch(SUBMIT_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
         body: JSON.stringify({prop:t, name:$('name').value, email:$('email').value, website:$('website').value,
-          draft: last.draft !== t ? last.draft : '', verdict:last.verdict, coach:last.coach})});
+          draft: last.draft && last.draft !== t ? last.draft : '', verdict:last.verdict, coach:last.coach})});
       const j = await res.json();
       if (!j.ok) throw new Error(j.error || 'failed');
     } catch(err){
