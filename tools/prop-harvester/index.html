@@ -124,6 +124,12 @@ mark{background:var(--hl);color:inherit;border-radius:2px;padding:0 1px}
 @media (max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .pill.nom{background:var(--accent-soft);color:var(--accent)}
+.sub{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);text-align:left}
+.subtext{font-size:14px;color:var(--muted);margin:0 0 12px}
+.subtext a{color:var(--accent)}
+.subform{display:flex;flex-wrap:wrap;gap:10px}
+.subform input{flex:1 1 220px;padding:11px 12px;font-size:15px}
+.subdone{margin:0;color:var(--yes);font-weight:600;font-size:15px}
 .opt{font-weight:400;opacity:.8}
 .two label{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-bottom:5px}
 .two input{padding:10px 12px;font-size:15px}
@@ -259,6 +265,17 @@ footer a{color:var(--muted)}
     <h2>Sent to the bookie</h2>
     <p>He’ll post the final 25 once nominations close.</p>
     <button class="btn" id="another" type="button">Suggest another</button>
+    <section class="sub" id="subBox" hidden>
+      <div id="subAsk">
+        <p class="subtext">The bookie posts the final props, monthly standings and the results on his blog, <a href="https://braff.co/advice" target="_blank" rel="noopener">braff.co/advice</a>. Subscribe and they’ll come to your inbox.</p>
+        <form id="subForm" class="subform">
+          <input id="subEmail" type="email" placeholder="you@example.com" aria-label="Email" autocomplete="email" hidden>
+          <button class="btn secondary" type="submit" id="subBtn">Make sure I don’t miss anything</button>
+        </form>
+        <span class="err" id="subErr" role="alert"></span>
+      </div>
+      <p class="subdone" id="subDone" hidden>✓ Thanks. You’ll be added to the blog’s mailing list.</p>
+    </section>
     <details class="inline" style="margin-top:18px;text-align:left">
       <summary>Your suggestions this visit <span class="count" id="mineCount"></span></summary>
       <div class="body"><ul class="mine" id="mine"></ul></div>
@@ -577,6 +594,7 @@ $('sendForm').addEventListener('submit', async e => {
   $('mine').innerHTML = mine.map(m => `<li>${esc(m)}</li>`).join('');
   $('mineCount').textContent = mine.length;
   $('compose').hidden = true; $('done').hidden = false;
+  showSub();
 });
 function renderNoms(){
   $('nomsBox').hidden = !NOMS.length;
@@ -589,6 +607,42 @@ if (SUBMIT_URL) fetch(SUBMIT_URL).then(r => r.json()).then(j => {
   NOMS = j.props.filter(x => typeof x === 'string' && x.length >= 8).map(t => ({t, nom:true, _t:toks(t)}));
   renderNoms(); onInput();
 }).catch(() => {});
+// ---------- blog subscription (saved to the Sheet's Subscribers tab) ----------
+let subscribed = false;
+try { subscribed = localStorage.getItem('ph_subscribed') === '1'; } catch(e){}
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+function showSub(){
+  if (!SUBMIT_URL || subscribed){ $('subBox').hidden = true; return; }
+  const known = $('email').value.trim();
+  $('subEmail').value = known;
+  $('subEmail').hidden = EMAIL_RE.test(known);
+  $('subErr').textContent = '';
+  $('subBox').hidden = false; $('subAsk').hidden = false; $('subDone').hidden = true;
+}
+$('subForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const em = $('subEmail').value.trim();
+  if (!EMAIL_RE.test(em)){
+    if ($('subEmail').hidden){ $('subEmail').hidden = false; }
+    else $('subErr').textContent = 'Please enter a valid email address.';
+    $('subEmail').focus(); return;
+  }
+  const btn = $('subBtn');
+  if (btn.classList.contains('loading')) return;
+  btn.classList.add('loading'); btn.disabled = true; $('subErr').textContent = '';
+  try {
+    const res = await fetch(SUBMIT_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify({type:'subscribe', email:em, name:$('name').value, website:$('website').value})});
+    const j = await res.json();
+    if (!j.ok) throw new Error(j.error || 'failed');
+    subscribed = true;
+    try { localStorage.setItem('ph_subscribed','1'); } catch(e){}
+    $('subAsk').hidden = true; $('subDone').hidden = false;
+  } catch(err){
+    $('subErr').textContent = 'That didn’t go through. Please try again in a minute.';
+  }
+  btn.classList.remove('loading'); btn.disabled = false;
+});
 $('another').addEventListener('click', () => {
   draft.value = ''; onInput(); $('done').hidden = true; $('compose').hidden = false; draft.focus();
 });
