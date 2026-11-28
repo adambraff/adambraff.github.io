@@ -13,5 +13,5 @@ Groq's free-tier rate limits should comfortably cover a week of nominations; che
 ## Data
 All 275 past props are embedded in `index.html`: 2016–2025 from the `forecasting_calibration` repo, 2026 from the contest tracker. Similarity matching runs in the browser.
 
-## Not yet built
-Submissions stay on the page. The live version should post them to a Google Apps Script web app that writes to a Sheet.
+## Submissions
+Nominations go to a Google Sheet through the Apps Script web app in `Code.gs`, whose URL is set as `SUBMIT_URL` in `index.html`. Each row has the time, prop, name, email, the original draft (if the nominator took a suggested wording), and the coach's verdict. The page also loads this year's nominated props (text only) so that visitors can see what has already been suggested; type `hide` in a row's Status column to drop it from that list.

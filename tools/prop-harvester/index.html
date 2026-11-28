@@ -120,6 +120,8 @@ mark{background:var(--hl);color:inherit;border-radius:2px;padding:0 1px}
 .send{margin-top:18px;border-top:1px solid var(--line);padding-top:18px;display:flex;flex-direction:column;gap:12px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 @media (max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.pill.nom{background:var(--accent-soft);color:var(--accent)}
 .opt{font-weight:400;opacity:.8}
 .two label{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-bottom:5px}
 .two input{padding:10px 12px;font-size:15px}
@@ -238,12 +240,13 @@ footer a{color:var(--muted)}
     </section>
 
     <form class="send" id="sendForm" hidden>
+      <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" tabindex="-1" autocomplete="off"></div>
       <div class="two">
         <div><label for="name">Your name <span class="opt">optional</span></label><input id="name" autocomplete="name"></div>
         <div><label for="email">Email <span class="opt">optional, for credit</span></label><input id="email" type="email" autocomplete="email"></div>
       </div>
       <div class="actions" style="margin-top:0">
-        <button class="btn" type="submit">Send to the bookie</button>
+        <button class="btn" type="submit" id="sendBtn">Send to the bookie</button>
         <span class="err" id="err" role="alert"></span>
       </div>
     </form>
@@ -285,6 +288,10 @@ footer a{color:var(--muted)}
       </ul>
     </div>
   </details>
+  <details id="nomsBox" hidden>
+    <summary>Nominated so far <span class="count" id="nomsCount"></span></summary>
+    <div class="body"><div class="list" id="nomsList"></div></div>
+  </details>
   <details id="archive">
     <summary>Browse past props <span class="count">275</span></summary>
     <div class="body">
@@ -323,10 +330,11 @@ const STOP = new Set("a an the and or of to in on at by for from with will be is
 const stem = w => w.replace(/(ing|ed|es|s)$/,'').replace(/(.)\1$/,'$1');
 const toks = t => [...new Set(t.toLowerCase().replace(/[’']/g,'').split(/[^a-z0-9]+/).filter(w => w.length > 2 && !STOP.has(w) && !/^\d+$/.test(w)).map(stem))];
 PROPS.forEach(p => p._t = toks(p.t));
+let NOMS = [];
 function similar(text, k=5){
   const q = toks(text); if (!q.length) return [];
   const qs = new Set(q);
-  return PROPS.map(p => { let hit = 0; p._t.forEach(w => { if (qs.has(w)) hit++; });
+  return PROPS.concat(NOMS).map(p => { let hit = 0; p._t.forEach(w => { if (qs.has(w)) hit++; });
     return {p, s: hit ? hit / Math.sqrt(q.length * p._t.length) : 0, hit}; })
     .filter(r => r.s >= 0.17).sort((a,b) => b.s - a.s).slice(0,k);
 }
@@ -334,9 +342,9 @@ function highlight(text, q){
   const qs = new Set(toks(q));
   return esc(text).replace(/[A-Za-z0-9’']+/g, w => w.length > 2 && qs.has(stem(w.toLowerCase().replace(/[’']/g,''))) ? `<mark>${w}</mark>` : w);
 }
-const pill = p => p.o === 1 ? '<span class="pill y">YES</span>' : p.o === 0 ? '<span class="pill n">NO</span>' : '<span class="pill p">pending</span>';
+const pill = p => p.nom ? '<span class="pill nom">nominated</span>' : p.o === 1 ? '<span class="pill y">YES</span>' : p.o === 0 ? '<span class="pill n">NO</span>' : '<span class="pill p">pending</span>';
 const crowd = p => p.c == null ? '' : `<span class="crowd">crowd ${p.c}%</span>`;
-const propRow = (p, inner, extra='') => `<div class="prop"><span class="yr">${p.y} #${p.n}</span><span>${inner}${pill(p)}${crowd(p)}${extra}</span></div>`;
+const propRow = (p, inner, extra='') => `<div class="prop"><span class="yr">${p.nom ? '2027' : p.y + ' #' + p.n}</span><span>${inner}${pill(p)}${crowd(p)}${extra}</span></div>`;
 
 // ---------- rule-based coach (stand-in for the Claude call) ----------
 const MONTHS = /(january|february|march|april|may|june|july|august|september|october|november|december|jan\.?|feb\.?|mar\.?|apr\.?|jun\.?|jul\.?|aug\.?|sept?\.?|oct\.?|nov\.?|dec\.?)\s*\d{0,2}/i;
@@ -408,7 +416,7 @@ setEngine();
 const catCounts = {}; PROPS.forEach(p => catCounts[p.k] = (catCounts[p.k]||0) + 1);
 function buildPrompt(t, sims){
   const today = new Date().toISOString().slice(0,10);
-  const simTxt = sims.length ? sims.map(({p}) => `- ${p.y} #${p.n}: "${p.t}" (resolved ${p.o===1?'YES':p.o===0?'NO':'pending'}; crowd forecast ${p.c ?? '?'}%)`).join('\n') : '- none close';
+  const simTxt = sims.length ? sims.map(({p}) => p.nom ? `- Already nominated by someone else this year: "${p.t}"` : `- ${p.y} #${p.n}: "${p.t}" (resolved ${p.o===1?'YES':p.o===0?'NO':'pending'}; crowd forecast ${p.c ?? '?'}%)`).join('\n') : '- none close';
   const topics = Object.entries(catCounts).sort((a,b)=>b[1]-a[1]).map(([k,n]) => `${k} ${n}`).join(', ');
   return `You are coaching a member of the public who is nominating a proposition ("prop") for the 2027 Narcissist Forecasting Contest, run by Adam Braff ("the bookie") since 2016. About 120 people forecast a probability from 0 to 100% for each of 25 props, scored by Brier score. The 2027 props resolve between late January and early December 2027.
 
@@ -443,7 +451,7 @@ Guidance:
 - "notes": 2 to 4, most important first. "fix" is a problem worth changing, "tip" is optional, "ok" is something done well. Each note must be specific to this draft: name the ambiguous word, say exactly how the outcome would be checked, estimate the odds and say whether they are too lopsided, or point out what makes the topic fresh or stale. Do not mention the 20% to 80% range itself; give your own estimate of the odds instead. Do not write a note saying the draft is a question or lacks a date; the rewrites fix those silently.
 - Resolution: every rewrite must be settled by a fact a stranger could look up on the deadline, such as an official vote, a published statistic, a chart, a ranking, an award or a price. If the draft's idea cannot be measured directly ("AI will take a lot of jobs"), anchor it to a well-known indicator that you are certain exists and is published on a regular schedule (the monthly BLS jobs report, a Billboard chart, an official vote count, a closing price), or to a concrete event that would be widely reported (a law signed, a company announcing layoffs it attributes to AI). Never cite a report, index or classification unless you are certain it exists.
 - Never invent facts, dates or scheduled events. If you are unsure when something happens, use a "by [date]" deadline instead of a specific event date.
-- Use "repeat" only if a listed past prop asks essentially the same question; then make the rewrites a fresh twist.
+- Use "repeat" only if a listed past prop, or one already nominated this year, asks essentially the same question; then make the rewrites a fresh twist.
 - "Tightened" keeps the nominee's idea and changes as little as possible. "Another angle" is optional: a sharper or more interesting version, for example a threshold chosen so the odds sit near 50%. Omit a rewrite if it would be identical to the draft.
 - Rewrites follow the house style, use US spelling, have no trailing period, and contain no hype or commentary.`;
 }
@@ -479,6 +487,7 @@ function rulesCoach(t){
 
 const cache = new Map();
 let reqId = 0;
+let last = {verdict:'', coach:'', draft:''}, fromRewrite = false;
 function render(t, sims, res, fellBack){
   const fixes = res.notes.filter(n => n[0] === 'fix' || n[0] === 'dup').length;
   const v = res.verdict;
@@ -495,7 +504,7 @@ function render(t, sims, res, fellBack){
     const l = document.createElement('div'); l.className = 'lbl'; l.textContent = r.label;
     const p = document.createElement('p'); p.textContent = r.text;
     const b = document.createElement('button'); b.type = 'button'; b.className = 'btn secondary'; b.textContent = 'Use this wording';
-    b.addEventListener('click', () => { draft.value = r.text; onInput(); cache.set(r.text, {res:{verdict:'ready', headline:'Ready to send', notes:[['ok','✓','You took the suggested wording.']], rewrites:[]}, fellBack:false}); runCheck(); });
+    b.addEventListener('click', () => { fromRewrite = true; draft.value = r.text; onInput(); cache.set(r.text, {res:{verdict:'ready', headline:'Ready to send', notes:[['ok','✓','You took the suggested wording.']], rewrites:[]}, fellBack:false}); runCheck(); });
     d.append(l, p, b); box.append(d);
   });
   box.hidden = !res.rewrites.length;
@@ -506,6 +515,9 @@ function render(t, sims, res, fellBack){
   $('simBox').hidden = !sims.length;
   $('simCount').textContent = sims.length;
   $('sim').innerHTML = sims.map(({p}) => propRow(p, highlight(p.t, t))).join('');
+  last.verdict = v; last.coach = fellBack ? 'rules' : engineName();
+  if (!fromRewrite) last.draft = t;
+  fromRewrite = false;
   $('review').hidden = false; $('sendForm').hidden = false; $('checkRow').hidden = true;
   $('err').textContent = '';
   checked = true;
@@ -532,16 +544,48 @@ draft.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key =
 $('checkBtn').addEventListener('click', runCheck);
 $('simLine').addEventListener('click', async e => { if (e.target.id !== 'peek') return; await runCheck(); $('simBox').open = true; $('simBox').scrollIntoView({behavior:'smooth', block:'nearest'}); });
 
+// ---------- submissions (Google Sheet via Apps Script) ----------
+const SUBMIT_URL = '';
 const mine = [];
-$('sendForm').addEventListener('submit', e => {
+$('sendForm').addEventListener('submit', async e => {
   e.preventDefault();
   const t = draft.value.trim();
   if (t.length < 8){ $('err').textContent = 'Write your prop first.'; return; }
+  const btn = $('sendBtn');
+  if (btn.classList.contains('loading')) return;
+  $('err').textContent = '';
+  if (SUBMIT_URL){
+    btn.classList.add('loading'); btn.disabled = true;
+    try {
+      const res = await fetch(SUBMIT_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body: JSON.stringify({prop:t, name:$('name').value, email:$('email').value, website:$('website').value,
+          draft: last.draft !== t ? last.draft : '', verdict:last.verdict, coach:last.coach})});
+      const j = await res.json();
+      if (!j.ok) throw new Error(j.error || 'failed');
+    } catch(err){
+      btn.classList.remove('loading'); btn.disabled = false;
+      $('err').textContent = 'That didn’t go through. Please try again in a minute.';
+      return;
+    }
+    btn.classList.remove('loading'); btn.disabled = false;
+    addNom(t);
+  }
   mine.push(t);
   $('mine').innerHTML = mine.map(m => `<li>${esc(m)}</li>`).join('');
   $('mineCount').textContent = mine.length;
   $('compose').hidden = true; $('done').hidden = false;
 });
+function renderNoms(){
+  $('nomsBox').hidden = !NOMS.length;
+  $('nomsCount').textContent = NOMS.length;
+  $('nomsList').innerHTML = NOMS.slice().reverse().map(p => `<div class="prop"><span class="yr">2027</span><span>${esc(p.t)}</span></div>`).join('');
+}
+function addNom(t){ NOMS.push({t, nom:true, _t:toks(t)}); renderNoms(); }
+if (SUBMIT_URL) fetch(SUBMIT_URL).then(r => r.json()).then(j => {
+  if (!j.ok || !Array.isArray(j.props)) return;
+  NOMS = j.props.filter(x => typeof x === 'string' && x.length >= 8).map(t => ({t, nom:true, _t:toks(t)}));
+  renderNoms(); onInput();
+}).catch(() => {});
 $('another').addEventListener('click', () => {
   draft.value = ''; onInput(); $('done').hidden = true; $('compose').hidden = false; draft.focus();
 });
