@@ -19,6 +19,17 @@
         .card { background: var(--card); border-radius: 8px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: 1px solid var(--border); }
         .card h2 { font-size: 1.1rem; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
         .card h2 .badge { font-size: 0.75rem; background: var(--accent); color: white; padding: 2px 8px; border-radius: 12px; font-weight: normal; }
+        .final-banner { background: var(--card); border-radius: 8px; padding: 22px 24px; margin-bottom: 20px; border: 1px solid var(--border); border-left: 5px solid var(--success); }
+        .final-banner h2 { font-size: 1.25rem; margin-bottom: 6px; }
+        .final-banner p { color: var(--muted); margin-bottom: 14px; }
+        .podium { display: flex; gap: 12px; flex-wrap: wrap; }
+        .podium > div { flex: 1; min-width: 180px; background: #f6f7f9; border-radius: 6px; padding: 10px 14px; }
+        .podium .place { font-size: 0.8rem; color: var(--muted); }
+        .podium .name { font-weight: 600; }
+        .podium .score { font-family: ui-monospace, Menlo, monospace; font-size: 0.9rem; }
+        .site-footer { margin: 28px 0 8px; text-align: center; font-size: 0.8rem; color: rgba(255,255,255,0.65); }
+        .site-footer span, .site-footer a { margin: 0 8px; color: rgba(255,255,255,0.65); text-decoration: none; }
+        .site-footer a:hover { text-decoration: underline; }
         .prop-list { list-style: none; }
         .prop-item { padding: 12px 0; border-bottom: 1px solid var(--border); }
         .prop-item:last-child { border-bottom: none; }
@@ -177,7 +188,9 @@
     <div id="content"><div class="loading">Loading contest data...</div></div>
 
     <script>
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz0EwvfQ_8VR7eIAwIGNetdAgczW_5JGOEndJmfF3AoTMhP0vn4AwShe1-G_SINKcWZmg/exec';
+    // The contest ended Dec 2, 2026. The page reads a frozen copy of the final
+    // Apps Script feed so it stays put when the sheet is reused for 2027.
+    const DATA_URL = 'data/final-2026.json';
 
     let contestData = null;
     let selectedForecaster = null;
@@ -191,7 +204,7 @@
 
     async function init() {
         try {
-            const response = await fetch(APPS_SCRIPT_URL + '?t=' + Date.now());
+            const response = await fetch(DATA_URL);
             if (!response.ok) throw new Error('HTTP ' + response.status);
             contestData = await response.json();
             // Preload Adam Braff's data
@@ -254,40 +267,34 @@
 
     function render() {
         var props = getValidProps();
-        var now = new Date();
-        var twoWeeksAgo = new Date(now - 14 * 24 * 60 * 60 * 1000);
-        var oneMonthFromNow = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000);
-
-        var recentlyResolved = props.filter(function(p) {
-            if (!isResolved(p)) return false;
-            if (!p['Actual resolution date']) return true; // resolved but no date — show it
-            var resolved = new Date(p['Actual resolution date']);
-            return resolved >= twoWeeksAgo && resolved <= now;
-        });
-
-        var upcoming = props.filter(function(p) {
-            if (isResolved(p)) return false;
-            var expected = new Date(p['Expected resolution date']);
-            // Show unresolved props resolving within the next month,
-            // OR past-due unresolved props (date typos, delayed resolution)
-            return expected <= oneMonthFromNow;
-        });
-
-        var unresolved = props.filter(function(p) { return !isResolved(p); });
         var resolvedCount = props.filter(function(p) { return isResolved(p); }).length;
+        var yesCount = props.filter(function(p) { return p['Resolved outcome (blank, 0, 100)'] === 100; }).length;
 
         var allForecasters = getRealForecasters();
         var timelyForecasters = getTimelyForecasters();
         var untimelyCount = allForecasters.length - timelyForecasters.length;
 
-        document.getElementById('lastUpdated').textContent = 'Last updated: ' + new Date(contestData.lastUpdated).toLocaleString();
+        var ranked = timelyForecasters.filter(function(f) { return !isNaN(Number(f['Brier of resolved props'])) && f['Brier of resolved props'] !== ''; })
+            .sort(function(a, b) { return a['Brier of resolved props'] - b['Brier of resolved props']; });
+        var fieldAvg = avg(ranked, 'Brier of resolved props');
+        var places = ['Winner', 'Second', 'Third'];
+        var podium = ranked.slice(0, 3).map(function(f, i) {
+            return '<div><div class="place">' + places[i] + '</div><div class="name">' + f['Name of forecaster (or team name)'] + '</div><div class="score">Brier ' + Number(f['Brier of resolved props']).toFixed(4) + '</div></div>';
+        }).join('');
+
+        document.getElementById('lastUpdated').textContent = 'Final results. All ' + props.length + ' props resolved as of December 2, 2026.';
 
         document.getElementById('content').innerHTML =
+            '<div class="final-banner">' +
+                '<h2>The 2026 contest is over</h2>' +
+                '<p>' + ranked.length + ' timely entries were scored on ' + props.length + ' props, ' + yesCount + ' of which resolved YES. The average Brier score was ' + fieldAvg.toFixed(4) + '.</p>' +
+                '<div class="podium">' + podium + '</div>' +
+            '</div>' +
             '<div class="stats-row">' +
                 '<div class="stat"><div class="stat-value">' + timelyForecasters.length + '</div><div class="stat-label">Timely Forecasters</div></div>' +
                 '<div class="stat"><div class="stat-value">' + untimelyCount + '</div><div class="stat-label">Untimely</div></div>' +
                 '<div class="stat"><div class="stat-value">' + resolvedCount + '/' + props.length + '</div><div class="stat-label">Props Resolved</div></div>' +
-                '<div class="stat"><div class="stat-value">' + upcoming.length + '</div><div class="stat-label">Resolving Soon</div></div>' +
+                '<div class="stat"><div class="stat-value">' + (ranked.length ? Number(ranked[0]['Brier of resolved props']).toFixed(3) : '—') + '</div><div class="stat-label">Winning Brier</div></div>' +
             '</div>' +
             '<div class="card full-width" style="margin-bottom: 20px;">' +
                 '<h2>🔍 Look Up Your Forecasts</h2>' +
@@ -298,15 +305,10 @@
                 '<div id="forecasterProfile"></div>' +
             '</div>' +
             '<div class="grid">' +
-                '<div class="card"><h2>Recently Resolved <span class="badge">' + recentlyResolved.length + '</span></h2>' + renderRecentlyResolved(recentlyResolved) + '</div>' +
-                '<div class="card"><h2>Coming Up (Next Month) <span class="badge">' + upcoming.length + '</span></h2>' + renderUpcoming(upcoming) + '</div>' +
-                '<div class="card full-width"><h2>Leaderboards</h2>' +
-                    '<div class="tabs" id="lbTabs">' +
-                        '<button class="tab active" onclick="switchLeaderboard(\'resolved\')"><span class="tab-with-tooltip">Resolved Props<span class="tooltip-trigger">?<span class="tooltip-text">Rankings based on Brier scores from propositions that have already resolved. Lower Brier = better accuracy.</span></span></span></button>' +
-                        '<button class="tab" onclick="switchLeaderboard(\'market\')"><span class="tab-with-tooltip">Market Scenario<span class="tooltip-trigger">?<span class="tooltip-text">Rankings if all unresolved props resolved at current Manifold market prices. A "what if" leaderboard.</span></span></span></button>' +
-                    '</div>' +
+                '<div class="card full-width"><h2>Final Leaderboard</h2>' +
                     '<div id="leaderboardContent">' + renderLeaderboard('resolved') + '</div>' +
                 '</div>' +
+                '<div class="card full-width"><h2>How the Props Resolved <span class="badge">' + resolvedCount + '</span></h2>' + renderRecentlyResolved(props.filter(isResolved)) + '</div>' +
                 '<div class="card full-width"><h2>Performance by Attribute</h2>' +
                     '<div style="margin-bottom: 15px;"><select id="attrSelect" onchange="renderAttributeChart()">' +
                         '<option value="bones">Bones Rating</option>' +
@@ -327,21 +329,6 @@
                     '<div style="margin-bottom: 15px;"><select id="propSelect" onchange="renderDistributionChart()">' + getPropOptions() + '</select></div>' +
                     '<div class="chart-container"><canvas id="distributionChart"></canvas></div>' +
                 '</div>' +
-                '<div class="card full-width">' +
-                    '<h2>Unresolved Props <span class="badge">' + unresolved.length + '</span></h2>' +
-                    '<div id="unresolvedNews">' + renderUnresolved(unresolved) + '</div>' +
-                '</div>' +
-                '<div class="card full-width" id="simulatorCard">' +
-                    '<h2>🎲 Scenario Simulator <span class="tooltip-trigger">?<span class="tooltip-text">Monte Carlo simulation using Manifold market probabilities. Simulates 100K scenarios to estimate your chances of winning, beating opponents, and achieving various ranks.</span></span></h2>' +
-                    '<div class="sim-controls">' +
-                        '<label>Compare against: <select id="opponentSelect" onchange="selectOpponent(this.value)">' +
-                            '<option value="">(No specific opponent)</option>' +
-                            getOpponentOptions() +
-                        '</select></label>' +
-                        '<button class="refresh-btn" id="runSimBtn" onclick="runSimulation()">Run Simulation (100K scenarios)</button>' +
-                    '</div>' +
-                    '<div id="simResults"><p style="color:var(--muted);">Select yourself above, then run the simulation to see your chances.</p></div>' +
-                '</div>' +
             '</div>';
 
         setTimeout(function() { renderAttributeChart(); renderDistributionChart(); }, 100);
@@ -349,13 +336,13 @@
     }
 
     function renderRecentlyResolved(props) {
-        if (props.length === 0) return '<p style="color: var(--muted); padding: 20px 0;">None in past 2 weeks</p>';
+        if (props.length === 0) return '<p style="color: var(--muted); padding: 20px 0;">None</p>';
         var html = '<ul class="prop-list">';
         props.forEach(function(p) {
             var outcome = p['Resolved outcome (blank, 0, 100)'];
             var outcomeClass = outcome === 100 ? 'outcome-yes' : 'outcome-no';
             var outcomeText = outcome === 100 ? 'YES' : 'NO';
-            var date = p['Actual resolution date'] ? new Date(p['Actual resolution date']).toLocaleDateString() : '';
+            var date = p['Actual resolution date'] ? new Date(p['Actual resolution date']).toLocaleDateString('en-US', { timeZone: 'UTC' }) : '';
             var avgScore = p['Average score'] ? Number(p['Average score']).toFixed(1) + '%' : '';
             html += '<li class="prop-item"><div class="prop-title">' + p['Proposition'] + '</div><div class="prop-meta">' +
                 '<span class="' + outcomeClass + ' outcome-tag">' + outcomeText + '</span>' +
@@ -657,13 +644,8 @@
         selectedForecaster = getRealForecasters().find(function(f) { return f['Name of forecaster (or team name)'] === name; });
         if (selectedForecaster) {
             renderForecasterProfile();
-            // Re-render unresolved props to show this forecaster's predictions
-            var unresolved = getValidProps().filter(function(p) { return !isResolved(p); });
-            document.getElementById('unresolvedNews').innerHTML = renderUnresolved(unresolved);
             // Re-render leaderboard to highlight selected forecaster
-            var activeTab = document.querySelector('#lbTabs .tab.active');
-            var tabType = activeTab && activeTab.textContent.indexOf('Market') > -1 ? 'market' : 'resolved';
-            document.getElementById('leaderboardContent').innerHTML = renderLeaderboard(tabType);
+            document.getElementById('leaderboardContent').innerHTML = renderLeaderboard('resolved');
         }
     }
 
@@ -697,8 +679,7 @@
 
         var html = '<div class="forecaster-profile">' +
             '<div class="profile-section"><h3>📊 Performance</h3>' +
-                rowTT('Brier (Resolved)', tt('Your Brier score based on propositions that have already resolved. Lower is better—0 is perfect.'), fmt(f['Brier of resolved props'], 4), 'rank #' + (rankResolved || 'N/A') + ' of ' + sortedResolved.length, f['Brier of resolved props'] < avgBrier) +
-                rowTT('Brier (Market)', tt('Your hypothetical Brier score if all unresolved props resolved at current Manifold market prices.'), fmt(f['Brier blended scenario'], 4), 'rank #' + (rankMarket || 'N/A') + ' of ' + sortedMarket.length) +
+                rowTT('Final Brier', tt('Your Brier score across all 25 props. Lower is better, and 0 is perfect.'), fmt(f['Brier of resolved props'], 4), (rankResolved ? 'rank #' + rankResolved + ' of ' + sortedResolved.length : 'unranked: late entry'), f['Brier of resolved props'] < avgBrier) +
             '</div>' +
             '<div class="profile-section"><h3>👤 Profile vs Group</h3>' +
                 rowTT('Bones', tt('Skill rating (0-3 bones) based on your historical contest performance. More bones = stronger track record.'), formatBones(f['Bones rating entering 2026']), avg(all, 'Bones rating entering 2026').toFixed(1) + ' avg') +
@@ -1025,5 +1006,10 @@
 
     init();
     </script>
+    <footer class="site-footer">
+        <span>Adam Braff</span>
+        <a href="https://braff.co/advice">Blog</a>
+        <a href="https://adambraff.github.io/">More tools</a>
+    </footer>
 </body>
 </html>
