@@ -21,9 +21,9 @@ const line = c => `${c.rank}. ${c.offenses[0]} at ${C.prettyLoc(c.location)}${c.
 
 const out = [];
 out.push(`${counted.length} incidents within 1 mi of 56 Cooke St in the last ${days} days; ${near} within 0.25 mi, ${high.length} high severity.`);
+out.push(`Map: ${URL}`);
 if (res.ranked.length) { out.push('Top 5 by severity and distance:'); res.ranked.slice(0, 5).forEach(c => out.push(line(c))); }
 const extraHigh = high.filter(c => !res.ranked.slice(0, 5).includes(c));
 if (extraHigh.length) out.push('Also high severity: ' + extraHigh.map(c => `${c.offenses[0]} at ${C.prettyLoc(c.location)} (${c.dist.toFixed(2)} mi)`).join('; '));
 if (staleDays > 5) out.push(`Warning: newest city record is from ${d(newest)}, so the feed may be lagging.`);
-out.push(`Map of the top 20: ${URL}`);
 console.log(out.join('\n'));
