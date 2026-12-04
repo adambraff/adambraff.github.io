@@ -1,15 +1,12 @@
 # Weekly crime summary for 56 Cooke St, Providence.
 # Runs tools/crime-map/weekly.js against the last 7 days of city data and posts the
 # result as an issue assigned to adambraff, which GitHub emails to him.
+# Schedule turned off Dec 2026: the weekly summary arrives as a Claude push
+# notification instead. Manual runs still work from the Actions tab.
 name: Weekly crime summary
 
 on:
-  schedule:
-    - cron: '17 12 * * 3'   # Wednesdays 7:17 AM Eastern (8:17 AM during daylight time)
   workflow_dispatch:         # "Run workflow" button on the Actions tab
-  push:                      # runs once whenever this file itself changes
-    branches: [main]
-    paths: ['.github/workflows/crime-weekly.yml']
 
 permissions:
   contents: read
