@@ -1,18 +1,47 @@
-const pool=DATA.cards.filter(c=>c.fc), root=$('game'), num=(v,c)=>Number(v).toLocaleString('en-US',{maximumFractionDigits:+c.fmt}), clamp=(v,l,h)=>Math.max(l,Math.min(v,h));
+const root=$('game'), num=(v,c)=>Number(v).toLocaleString('en-US',{maximumFractionDigits:+c.fmt}), clamp=(v,l,h)=>Math.max(l,Math.min(v,h));
 let deck,round,results,cut=1990,guess,shown,active,renderPlot=()=>{};
-const maxes={teenbirth:100,nonmarital:100,violent:1200,murder:16,nycmurder:4000,ped:12000,teenmh:20,teensmoke:60,wlfp:100,colgender:100,enrollrate:80,papers:100,movies:2500,co2:10};
+// Game charts. The first 14 must keep this order: challenge links encode each chart by its position.
+// s: which series on the card; t, u, h: game title, unit and reveal headline where they differ from the card.
+const games={
+teenbirth:{max:100,short:'Teen births'},nonmarital:{max:100,short:'Nonmarital births'},violent:{max:1200,short:'Violent crime'},murder:{max:16,short:'Murder rate'},nycmurder:{max:4000,short:'NYC murders'},ped:{max:12000,short:'Pedestrian deaths'},teenmh:{max:20,short:'Teen suicide'},teensmoke:{max:60,short:'Teen smoking'},wlfp:{max:100,short:'Women at work'},colgender:{max:100,short:'Women in college'},enrollrate:{max:80,short:'College enrollment'},papers:{max:100,short:'Newspapers'},movies:{max:2500,short:'Movie tickets'},co2:{max:10,short:'US carbon emissions'},
+tfr:{s:0,max:4,short:'Fertility rate',t:'US fertility rate',h:'US fertility hit a record low of 1.6 births per woman'},
+adultages:{s:0,max:40,short:'Marriage age',t:"Women's age at first marriage",u:'Median age (years)',h:'Women now marry for the first time at 28, up from 21 in 1970'},
+theft:{s:0,max:2400,short:'Burglary',t:'Burglary rate'},
+trafficrate:{max:8,short:'Traffic deaths'},
+deaths:{s:0,max:800,short:'Heart disease',t:'Heart disease death rate'},
+drinking:{max:100,short:'Drinkers'},
+rates:{s:1,max:24,short:'Mortgage rates',t:'30-year mortgage rate',u:'%, annual average',h:'Mortgage rates fell below 3% in 2021, then more than doubled'},
+debt:{max:160,short:'Federal debt'},
+interest:{s:1,max:6,short:'Interest costs',t:'Net interest on the federal debt'},
+oilprod:{max:20,short:'Oil production'},
+japan:{s:0,max:30,short:"Japan's economy",t:"Japan's share of world GDP"},
+globalpov:{s:1,max:80,short:'Extreme poverty',u:'% of world population, basic-needs measure',h:'Extreme poverty fell from 45% of humanity to 10%'},
+mfg:{s:1,max:160,short:'Factory jobs',t:'Manufacturing jobs',h:'Factory employment is down more than a third since 1979'},
+lawmed:{s:0,max:100,short:'Women in law',t:"Women's share of law degrees",h:'Women went from 5% of new law graduates to more than half'},
+admit:{s:1,max:40,short:'Yale admits',t:'Yale admission rate',h:'Yale went from admitting one in four applicants to one in 22'},
+nettuition:{s:1,max:80000,short:'Private tuition',t:'Private college sticker price',h:'Private college sticker prices tripled after inflation'},
+massaud:{s:1,max:60,short:'Top TV show',t:"Rating of TV's No. 1 series",h:"The No. 1 show's rating fell by two-thirds after 1986"},
+mail:{s:0,max:160,short:'First-class mail',t:'First-class mail'},
+teenwork:{s:0,max:100,short:'Teen summer jobs',t:'Teens in the summer labor force',u:'% of 16–19-year-olds, July'},
+daytona:{max:16,short:'Daytona 500'},
+nones:{s:1,max:40,short:'No religion',t:'Americans with no religion',h:'Americans with no religion went from 3% to 24%'},
+executions:{max:160,short:'Executions'},
+nukes:{s:0,max:120,short:'Nuclear warheads',t:'World nuclear warheads'},
+military:{max:5,short:'Military size'},
+union:{max:40,short:'Union members'}};
+const codes=Object.keys(games),ALPH='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const pool=codes.map(id=>{const c=DATA.cards.find(x=>x.id===id),g=games[id];return {...c,card:c,title:g.t||c.title,unit:g.u||c.unit,head:g.h||c.head,s:g.s??0,max:g.max,short:g.short}});
 const scoreFor=(error,height)=>clamp(100-200*error/height,0,100);
 const averageScore=()=>results.reduce((sum,r)=>sum+r.score,0)/results.length;
 const displayScore=n=>n===100?'100':Math.min(99.9,n).toFixed(1);
-const codes=Object.keys(maxes);
 let challenge=false;
 function setup(initial=false){
  const mix=pool.slice();
  for(let j=mix.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[mix[k],mix[j]]=[mix[j],mix[k]]}
  deck=mix.slice(0,10);
- const m=initial&&location.hash.match(/^#play=(1985|1990|1995|2000|2005)-([0-9a-d]{10})$/);
+ const m=initial&&location.hash.match(/^#play=(1985|1990|1995|2000|2005)-([0-9a-zA-Z]{10})$/);
  challenge=!!m&&new Set(m[2]).size===10;
- if(challenge){cut=+m[1];deck=[...m[2]].map(k=>pool.find(c=>c.id===codes[parseInt(k,16)]))}
+ if(challenge){cut=+m[1];deck=[...m[2]].map(k=>pool.find(c=>c.id===codes[ALPH.indexOf(k)]))}
  if(!initial&&location.hash.startsWith('#play='))history.replaceState(null,'',location.pathname+location.search);
  round=0;results=[];if(initial&&restore())return;start()
 }
@@ -57,14 +86,14 @@ const fmtVal=(y,c)=>num(y,c)+(pctUnit(c)?'%':'');
 function observation(r){
  const delta=r.truth-r.b, est=r.final-r.b,miss=r.final-r.truth,unit=pctUnit(r.c)?' percentage points':'';
  const direction=delta>0?'rise':'fall';
- if(Math.abs(miss)<.005*maxes[r.c.id])return `You came within half a percent of the chart height at the finish.`;
+ if(Math.abs(miss)<.005*r.c.max)return `You came within half a percent of the chart height at the finish.`;
  if(delta*est>0)return `You saw the ${direction} and ${Math.abs(est)>Math.abs(delta)?'overestimated':'underestimated'} it by ${num(Math.abs(miss),r.c)}${unit}.`;
  return `Your ${r.end} estimate was ${num(Math.abs(miss),r.c)}${unit} too ${miss>0?'high':'low'}.`
 }
-function fullCurve(c){return c.series[c.fc.series].pts.filter(([x])=>x>=1970)}
+function fullCurve(c){return c.series[c.s].pts.filter(([x])=>x>=1970)}
 function page(animate=false){
  cancelAnimationFrame(frame);active=null;document.body.classList.add('playing');
- const c=deck[round],p=fullCurve(c),hist=p.filter(q=>q[0]<=cut),future=p.filter(q=>q[0]>cut),[a,b]=hist.at(-1),[end,truth]=p.at(-1),high=maxes[c.id];
+ const c=deck[round],p=fullCurve(c),hist=p.filter(q=>q[0]<=cut),future=p.filter(q=>q[0]>cut),[a,b]=hist.at(-1),[end,truth]=p.at(-1),high=c.max;
  const sample=hist.filter(q=>q[0]>cut-6),avg=f=>sample.reduce((s,q)=>s+f(...q),0)/sample.length,mx=avg(x=>x),my=avg((x,y)=>y),slope=avg((x,y)=>(x-mx)*(y-my))/avg(x=>(x-mx)**2);
  const base=x=>clamp(my+slope*(x-mx),0,pctUnit(c)?100:Infinity);
  const points=()=>[[a,b],...Array.from(guess).sort((u,v)=>u[0]-v[0])];
@@ -182,14 +211,13 @@ $('browse').onclick=()=>mode(true);$('play').onclick=()=>mode(false);
 $('find').oninput=render;$('clear').onclick=()=>{$('find').value='';state.cat='All';state.shapes.clear();state.range=1970;state.trend=false;controls();render()};
 const method='<details><summary>How is my score calculated?</summary><p>Every missing observation counts equally. We average the absolute gaps between your line and the actual data, then subtract two points for each 1% of chart height you missed by on average. A perfect match scores 100. A 10% average gap scores 80. Scores stop at zero.</p><p>The final score averages all ten rounds equally before rounding. The trend comparison is separate. It projects the last six years forward by least squares, bounded at zero and at 100 for percentages.</p><p>Tap to add points or drag to draw. We connect points and extend your last value horizontally if you finish just short of the edge. Entering only a final number gives a straight line from the cutoff.</p></details>';
 function view(c){
- state.cat=c.cat;state.shapes.clear();$('find').value=c.title;mode(true)
+ state.cat=c.cat;state.shapes.clear();$('find').value=c.card.title;mode(true)
 }
 window.addEventListener('resize',()=>renderPlot());
 
-const titles=['Teen births','Nonmarital births','Violent crime','Murder rate','NYC murders','Pedestrian deaths','Teen suicide','Teen smoking','Women at work','Women in college','College enrollment','Newspapers','Movie tickets','US carbon emissions'];
-const short=r=>titles[codes.indexOf(r.c.id)];
+const short=r=>r.c.short;
 function mini(r){
- const pts=k=>[[cut,r.b],...r.rows.map(q=>[q[0],q[k]])].map(([x,y])=>[(x-cut)/(r.end-cut),1-y/maxes[r.c.id]]);
+ const pts=k=>[[cut,r.b],...r.rows.map(q=>[q[0],q[k]])].map(([x,y])=>[(x-cut)/(r.end-cut),1-y/r.c.max]);
  return [pts(2),pts(1)]
 }
 function spark(r){
@@ -213,7 +241,7 @@ function makeImage(){
  return new Promise(resolve=>cv.toBlob(resolve,'image/png'))
 }
 function shareScore(){
- const url=new URL(location.href);url.search='';url.hash='play='+cut+'-'+deck.map(c=>codes.indexOf(c.id).toString(16)).join('');
+ const url=new URL(location.href);url.search='';url.hash='play='+cut+'-'+deck.map(c=>ALPH[codes.indexOf(c.id)]).join('');
  const text=`I scored ${displayScore(averageScore())}/100 on Gen X Mesofacts. Can you beat me on the same ten charts from ${cut}?`;
  const full=text+(url.protocol.startsWith('http')?'\n'+url.href:'');
  const status=$('feedback'),box=$('fallback'),button=$('shareScore');
