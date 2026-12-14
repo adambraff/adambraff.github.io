@@ -1,0 +1,21 @@
+const departments=['Forecasting','Society','Economics','Skills and practice','At play'];
+const items=[
+[16,1,'Game',3,"How out of date is your brain?","Finish ten charts of American life since 1990.",'Explorer'],
+[10,4,'Game',5,"Can you outsmart a car dealer?","Buy the same car three times. By the third round, both sides have an AI negotiator.",'Simulation'],
+[17,2,'Simulation',4,"Will AI put analysts out of work?","Double the team’s productivity. Now put yourself in the boss’s shoes."],
+[1,0,'Explorer',5,"When you say 80%, how often are you right?","Eleven years of guesses from the Narcissist Forecasting Contest.",'Forecasting'],
+[13,1,'Data story',5,"When should the year begin?","Seven calendars, from the spring equinox to the end of the rains."],
+[2,1,'Data story',12,"Why are people having fewer children?","One clue is the gap between how many children people want and how many they have.",'Explorer'],
+[14,1,'Explorer',5,"Do expensive gyms attract wealthier members?","Equinox and Planet Fitness leave very different footprints on the map."],
+[12,1,'Explorer',5,"How can unemployment and employment both fall?","Rhode Island’s numbers make more sense once you count the people who stopped looking."],
+[9,2,'Simulation',4,"Which career would you bet on?","A lawyer and a startup founder walk into the 90th percentile."],
+[11,2,'Data story',15,"Who gains from rent control?","A 4% cap in Providence looks different on either side of a lease.",'Simulation'],
+[4,2,'Explorer',5,"What’s an NFL win worth?","Try pricing the Cowboys on their record alone."],
+[3,2,'Simulation',7,"How many jobs will AI eliminate?","A model of US employment through 2035. You set the pace of automation."],
+[6,3,'Assessment',10,"Where did all those hours go?","Rank your skills, then compare the order with the time you spent practicing."],
+[5,3,'Assessment',8,"What kind of analyst are you?","Rate your command of the business, the statistics and the code."],
+[19,0,'Forecasting',3,"What should we bet on in 2027?","Nominate a question for the Narcissist Forecasting Contest."],
+[0,0,'Forecasting',5,"Who saw 2026 coming?","The final standings for all 115 forecasters, with a bowl of pho on the line.",'Explorer'],
+[15,4,'Explorer',2,"What turns “heed” into “had”?","Move a dot and listen."],
+[8,4,'Game',2,"Can you keep up with Mabel?","Five rabbits are loose in Providence. You’re the dog."],
+].map(([id,dept,format,time,title,desc,other])=>({id,dept,format,time,title,desc,other,...original[id]}));
