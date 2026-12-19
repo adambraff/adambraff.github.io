@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camp Gaga Planner</title>
+<meta name="claude:search" content="A drag-and-drop holiday activity planner for a family trip to Naples, Florida, under a family holiday photo. Photo cards of beaches, boat trips, swamps, museums and dinners can be filtered by weather and dropped onto days of the trip. Works on phones with press-and-hold dragging or tap-to-add. Similar to a trip itinerary board or kanban.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f4ee,#0d1a1f);--card:light-dark(#fff,#15262d);--ink:light-dark(#10262e,#eaf2f2);--mute:light-dark(#5b6d72,#9db1b4);--sea:#0f6e78;--sea2:light-dark(#d7ecec,#123a40);--coral:#f0644a;--line:light-dark(#e3ddd2,#24393f);--warn:light-dark(#b23a1f,#ff9d85)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,.card:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;aspect-ratio:1634/530;min-height:250px;max-height:600px;width:100%;background:#120d0e url(img/hero.webp) center top/100% auto no-repeat;color:#fff;display:flex;align-items:flex-end}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(18,13,14,.7) 70%,#120d0e 84%)}
+.hero .in{position:relative;z-index:1;width:100%;max-width:1240px;margin:0 auto;padding:24px 18px 26px}
+.hero h1{font-size:clamp(38px,8vw,64px);font-weight:800;letter-spacing:-.01em}
+.hero p{margin:8px 0 0;max-width:60ch;font-size:17px;opacity:.95}
+@media(max-width:600px){.hero{background-size:cover;background-position:center 20%}.hero .in{padding:18px 16px 16px}}
+</style>
+<header class="hero">
+  <div class="in">
+    <h1>Camp Gaga Planner</h1>
+    <p>Drag a card onto a day, or tap it to pick one.</p>
+  </div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1240px;margin:0 auto;padding:10px 16px;display:flex;gap:8px;align-items:center}
+@media(max-width:600px){.bar .in{padding:8px 12px}.acts .btn{padding:0 10px}.wd{display:none}}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:0 14px;height:40px;font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+.acts{display:flex;gap:6px;flex:none}
+.btn{height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);padding:0 14px;font-weight:600;font-size:15px}
+.btn.pri{background:var(--coral);border-color:var(--coral);color:#fff}
+.wx{max-width:1240px;margin:0 auto;padding:14px 16px 0;color:var(--mute);font-size:15px}
+</style>
+<nav class="bar" aria-label="Filters">
+  <div class="in">
+    <div class="chips" id="chips" role="group" aria-label="Weather filter"></div>
+    <div class="acts">
+      <button class="btn pri" id="copy">Copy<span class="wd"> plan</span></button>
+      <button class="btn" id="reset">Clear</button>
+    </div>
+  </div>
+</nav>
+<p class="wx">Late December in Naples usually runs mid-70s by day and mid-50s at night, with the Gulf around 68°F. Every week or so a front brings a breezy, cooler day, so filter by what the forecast says.</p>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:14px 16px 40px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:start}
+.bank{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.card{position:relative;display:flex;flex-direction:column;text-align:left;padding:0;border:0;background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 2px 10px rgba(0,0,0,.06);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.ph{aspect-ratio:4/3;background:var(--sea2);overflow:hidden}
+.ph img,.ph svg{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.card b{font:600 15.5px/1.2 Outfit,sans-serif;padding:9px 10px 2px}
+.tags{display:flex;flex-wrap:wrap;gap:4px;padding:4px 10px 10px}
+.tag{font-size:12.5px;font-weight:600;padding:1px 7px;border-radius:6px;background:var(--sea2);color:var(--ink)}
+.tag.rain{background:light-dark(#e2e6f3,#26304a)}.tag.night{background:light-dark(#ebe1f2,#33264a)}.tag.cool{background:light-dark(#dcebf6,#1d3648)}.tag.sun{background:light-dark(#fde6c8,#4a3519)}
+.used{position:absolute;top:8px;right:8px;background:var(--coral);color:#fff;font-size:12.5px;font-weight:700;border-radius:99px;padding:1px 8px}
+.card.lift{opacity:.35}
+.empty-f{grid-column:1/-1;color:var(--mute)}
+@media(max-width:760px){
+  main{grid-template-columns:minmax(0,1fr);padding-top:0;gap:14px}
+  .bankwrap{position:sticky;top:var(--bh,57px);z-index:15;background:var(--bg);margin:0 -16px;padding:10px 16px;border-bottom:1px solid var(--line)}
+  .bank{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;scrollbar-width:none;padding-bottom:2px}
+  .bank::-webkit-scrollbar{display:none}
+  .card{flex:none;width:142px;scroll-snap-align:start}
+  .card .ph{aspect-ratio:16/10}
+  .card b{font-size:14.5px}
+  .hint{display:block!important}
+}
+.hint{display:none;color:var(--mute);font-size:13px;margin:6px 0 0}
+</style>
+<main>
+  <div class="bankwrap">
+    <div class="bank" id="bank"></div>
+    <p class="hint">Swipe for more. Press and hold a card to drag it, or tap it.</p>
+  </div>
+
+<style>
+.days{display:flex;flex-direction:column;gap:12px}
+.day{background:var(--card);border-radius:14px;border:1.5px solid var(--line);padding:12px;transition:border-color .12s,background .12s}
+.day.over{border-color:var(--coral);background:light-dark(#fff3ef,#2a2220)}
+.day h3{font-size:19px;font-weight:700;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.day h3 small{font:500 14px Figtree,sans-serif;color:var(--sea)}
+:root[data-theme=dark] .day h3 small{color:#6fd0d6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .day h3 small{color:#6fd0d6}}
+.drop{display:flex;flex-direction:column;gap:8px;margin-top:10px;min-height:52px}
+.ph0{border:1.5px dashed var(--line);border-radius:10px;color:var(--mute);font-size:14px;display:grid;place-items:center;min-height:52px}
+.item{display:grid;grid-template-columns:56px minmax(0,1fr) 44px;align-items:center;gap:10px;background:var(--bg);border-radius:10px;padding:6px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.item .t{width:56px;height:42px;border-radius:7px;overflow:hidden;background:var(--sea2)}
+.item .t img,.item .t svg{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.item b{font:600 15px/1.2 Outfit,sans-serif;display:block}
+.item .w{font-size:13px;color:var(--warn);font-weight:600}
+.item .m{font-size:13px;color:var(--mute)}
+.x{width:44px;height:44px;border:0;background:none;font-size:24px;line-height:1;color:var(--mute);border-radius:8px}
+.item.lift{opacity:.35}
+.more{display:flex;gap:8px;flex-wrap:wrap}
+</style>
+  <section class="days" id="days" aria-label="Trip days"></section>
+</main>
+
+<style>
+.ghost{position:fixed;left:0;top:0;z-index:100;pointer-events:none;width:150px;border-radius:12px;overflow:hidden;background:var(--card);box-shadow:0 14px 34px rgba(0,0,0,.3);transform-origin:center;opacity:.96}
+.ghost .ph{aspect-ratio:16/10}
+.ghost b{display:block;font:600 14px/1.2 Outfit,sans-serif;padding:7px 9px}
+#sheet{position:fixed;inset:0;z-index:90;background:rgba(5,18,22,.5);display:flex;align-items:flex-end;justify-content:center}
+#sheet[hidden]{display:none}
+.panel{background:var(--card);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+@media(min-width:700px){#sheet{align-items:center}.panel{border-radius:18px}}
+.panel .ph{aspect-ratio:16/9}
+.pb{padding:16px 18px 20px}
+.pb h2{font-size:26px;font-weight:800}
+.pb .meta{color:var(--mute);font-size:14.5px;margin:6px 0 0}
+.pb p{margin:10px 0 0}
+.pb .note{background:var(--sea2);border-radius:10px;padding:9px 12px;font-size:14.5px}
+.pb h4{margin:18px 0 8px;font:700 15px Outfit,sans-serif}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.dgrid button{min-height:48px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;font-size:14.5px;padding:4px 6px;line-height:1.2}
+.dgrid button.bad{color:var(--warn)}
+.dgrid button.here{background:var(--sea);border-color:var(--sea);color:#fff}
+.prow{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+textarea{width:100%;min-height:220px;font:14px/1.45 ui-monospace,Menlo,monospace;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:10px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;z-index:120;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+footer{max-width:1240px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:13px}
+footer summary{cursor:pointer}
+footer li{overflow-wrap:anywhere}
+.site-footer{display:flex;gap:14px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.site-footer a{color:var(--mute)}
+</style>
+<div id="sheet" hidden><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast"></div>
+<footer>
+  <details>
+    <summary>Photo credits</summary>
+    <p>Photos from Wikimedia Commons contributors, used under their Commons licenses. Search the file name on commons.wikimedia.org for author and license.</p>
+    <ul id="credits"></ul>
+  </details>
+  <div class="site-footer">
+    <span>Adam Braff</span>
+    <a href="https://braff.co/advice">Blog</a>
+    <a href="https://adambraff.github.io/">More tools</a>
+  </div>
+</footer>
+
+<script>
+{
+const SVG={
+lights:`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="#0b1f2a"/><path d="M0 250 Q80 200 150 240 T300 230 T400 240 V300 H0Z" fill="#0f2f26"/><g fill="#173f30"><ellipse cx="70" cy="215" rx="55" ry="40"/><ellipse cx="320" cy="205" rx="70" ry="50"/></g><path d="M200 300 L200 150" stroke="#2c5a3a" stroke-width="8"/><g fill="#1f5a3c"><path d="M200 70 l-60 50 h120z"/><path d="M200 100 l-70 60 h140z"/><path d="M200 130 l-80 70 h160z"/></g><g fill="#ffd66b">${Array.from({length:46},(_,i)=>{const x=(i*53)%400,y=60+((i*37)%170);return `<circle cx="${x}" cy="${y}" r="${i%3?2.2:3.4}" opacity="${.5+(i%5)/10}"/>`}).join('')}</g><g fill="#ff7a5c">${Array.from({length:14},(_,i)=>`<circle cx="${135+i*9.5}" cy="${118+i*4.8}" r="3"/>`).join('')}</g><g fill="#7fe3e8">${Array.from({length:16},(_,i)=>`<circle cx="${128+i*9}" cy="${190-i*2.6}" r="3"/>`).join('')}</g></svg>`,
+stage:`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="#2b0f1a"/><path d="M0 0 H400 V60 Q300 90 200 60 Q100 90 0 60Z" fill="#8c1c2e"/><path d="M0 0 V300 H70 Q55 150 90 0Z M400 0 V300 H330 Q345 150 310 0Z" fill="#a3243a"/><ellipse cx="200" cy="250" rx="150" ry="22" fill="#3d1b22"/><path d="M200 70 L120 250 H280Z" fill="#ffe7a8" opacity=".18"/><circle cx="200" cy="175" r="22" fill="#f6d3b5"/><path d="M175 250 q25-60 50 0z" fill="#f0644a"/><g fill="#1a0a10">${Array.from({length:12},(_,i)=>`<circle cx="${30+i*31}" cy="${292-(i%2)*4}" r="16"/>`).join('')}</g></svg>`,
+boats:`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="#0a1b33"/><rect y="190" width="400" height="110" fill="#0b2a44"/><g fill="#fff" opacity=".8">${Array.from({length:30},(_,i)=>`<circle cx="${(i*67)%400}" cy="${(i*29)%150}" r="1.2"/>`).join('')}</g>${[[70,185,'#ffd66b'],[200,200,'#ff7a5c'],[320,180,'#7fe3e8']].map(([x,y,c])=>`<g transform="translate(${x} ${y})"><path d="M-45 0 h90 l-14 18 h-62z" fill="#1c2b3f"/><path d="M0 0 V-80 M0 -80 L-38 0 M0 -80 L34 0" stroke="${c}" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round" fill="none"/><path d="M-45 0 h90" stroke="${c}" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/><path d="M-30 40 h60" stroke="${c}" stroke-width="3" opacity=".35" stroke-dasharray="4 8"/></g>`).join('')}</svg>`,
+movie:`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="#141a2e"/><rect x="40" y="30" width="320" height="140" rx="6" fill="#dfe8ff" opacity=".9"/><path d="M40 170 L200 100 L360 170Z" fill="#fff" opacity=".25"/><g fill="#2b3558">${Array.from({length:8},(_,i)=>`<rect x="${18+i*48}" y="205" width="40" height="34" rx="8"/>`).join('')}${Array.from({length:7},(_,i)=>`<rect x="${42+i*48}" y="250" width="40" height="40" rx="8"/>`).join('')}</g><g transform="translate(300 175)"><path d="M0 0 h56 l-8 60 h-40z" fill="#fff"/><path d="M4 0 l4 60 M28 0 v60 M52 0 l-4 60" stroke="#f0644a" stroke-width="6"/><path d="M2 2 l12-32 30 0 12 32z" fill="#f3f0e7"/></g></svg>`
+};
+const A=[
+{id:'beach',name:'Naples Beach day',img:'beach',tags:['sun'],time:'Half day',where:'Downtown beaches, near 12th Ave S',blurb:'Wide, soft sand that runs for miles, with beach access at almost every street end in Old Naples. Lowdermilk Park has parking, restrooms and volleyball.',note:'The pier is mid-rebuild after Hurricane Ian; the city says it could reopen as early as July 2027. The beach itself is open.'},
+{id:'clam',name:'Sunset at Clam Pass',img:'clam',tags:['sun','night'],time:'2 hours',where:'Clam Pass Park, Seagate Dr',blurb:'A boardwalk through the mangroves, with a free tram, ends at a west-facing beach. Arrive about 45 minutes before sunset, because parking fills.'},
+{id:'delnor',name:'Delnor-Wiggins Pass State Park',img:'delnor',tags:['sun'],time:'Half day',where:'North Naples, Bluebill Ave',blurb:'A state park beach with shaded picnic areas and fewer people than the city beaches. Climb the observation tower for a view of the pass.',note:'Per-car park entry fee.'},
+{id:'barefoot',name:'Barefoot Beach Preserve',img:'barefoot',tags:['sun'],time:'Half day',where:'Bonita Springs, 20 min north',blurb:'An undeveloped barrier island: sea grape, gopher tortoises and good shelling, with no high-rises in sight.'},
+{id:'keew',name:'Keewaydin Island by boat',img:'keew',tags:['sun'],time:'Half day',where:'Water taxi or charter from Naples Bay',blurb:'A boat-only island just south of town, where locals anchor and wade ashore. Book a shelling charter or the water taxi.',note:'Best on a warm, calm day. Skip it if a front is blowing through.'},
+{id:'kayak',name:'Kayak the mangrove tunnels',img:'kayak',tags:['sun','cool'],time:'3 hours',where:'Rookery Bay Reserve area',blurb:'A guided paddle through narrow mangrove channels, with wading birds and the occasional manatee. Fine on a cool morning.',note:'Wind is the enemy here more than temperature.'},
+{id:'dolphin',name:'Dolphin and sunset cruise',img:'dolphin2',tags:['sun','night'],time:'90 minutes',where:'Naples Bay, most leave from Tin City',blurb:'A pontoon or catamaran out through Gordon Pass. Dolphins show up on most trips, and the late departure gets the sunset.'},
+{id:'tenk',name:'Ten Thousand Islands boat tour',img:'tenk2',tags:['cool','sun'],time:'Half day',where:'Everglades City, 45 min drive',blurb:'Everglades National Park from the water: mangrove islands, dolphins, pelicans. Pair it with a seafood lunch in Everglades City.'},
+{id:'air',name:'Everglades airboat ride',img:'air',tags:['cool'],time:'Half day',where:'Along US 41 toward Everglades City',blurb:'Loud, fast and full of alligators. A good use of an overcast day when the beach is off the table.'},
+{id:'cork',name:'Corkscrew Swamp Sanctuary',img:'cork',tags:['cool','sun'],time:'2 to 3 hours',where:'Audubon, 40 min northeast',blurb:'A 2.25-mile boardwalk through old-growth bald cypress, some trees centuries old. Mostly shaded, so it works on a warm day too.'},
+{id:'garden',name:'Naples Botanical Garden',img:'garden',tags:['cool','sun'],time:'2 to 3 hours',where:'Bayshore Dr',blurb:'Themed gardens from Asia, Brazil and the Caribbean, a butterfly house and long lakeside paths.'},
+{id:'lights',name:'Night Lights in the Garden',img:'svg:lights',tags:['night','cool'],time:'Evening',where:'Naples Botanical Garden',blurb:'The garden lit up for the holidays. Buy timed tickets ahead.',note:'Closed Dec 24 and 25, so this needs to happen by the 23rd.',closed:['2026-12-24','2026-12-25'],closedMsg:'Night Lights is closed this day'},
+{id:'zoo',name:'Naples Zoo',img:'zoo',tags:['sun','cool'],time:'Half day',where:'Goodlette-Frank Rd',blurb:'Giraffe feeding, a boat cruise past monkey islands, and a manageable size.',note:'Check holiday hours before going.'},
+{id:'fifth',name:'Fifth Avenue South evening',img:'fifth',tags:['night','cool'],time:'Evening',where:'Downtown',blurb:'Shops, holiday lights and the densest restaurant strip in town. Walk it, then pick dinner.'},
+{id:'market',name:'Third Street South farmers market',img:'fifth2',tags:['sun','cool'],time:'Morning',where:'Old Naples',blurb:'Saturday-morning market in the historic district, with coffee, produce and a short walk to the beach.',dow:[6],dowMsg:'The market runs Saturday mornings'},
+{id:'tin',name:'Tin City and Naples Bay',img:'tin',tags:['rain','cool'],time:'1 to 2 hours',where:'US 41 at the bay',blurb:'Old clam-processing sheds turned into covered shops and waterfront bars. Most boat tours leave from here.'},
+{id:'revs',name:'Revs Institute',img:'revs',tags:['rain'],time:'2 hours',where:'Horseshoe Dr S',blurb:'The Collier family car collection, about 100 historic cars, with a working restoration shop you can look into.',note:'Open Tue, Thu and Sat, 10 to 4. Book ahead. Closed Christmas Eve, Christmas and New Year\'s Day.',dow:[2,4,6],dowMsg:'Revs is open Tue, Thu and Sat only',closed:['2026-12-24','2026-12-25','2027-01-01'],closedMsg:'Revs is closed for the holiday'},
+{id:'pops',name:'Holiday Pops at Artis',img:'svg:stage',tags:['rain','night'],time:'2 hours',where:'Artis-Naples, Pelican Bay',blurb:'The Naples Philharmonic and chorus do the holiday program. Last shows are Saturday Dec 19 at 2pm and 7:30pm and Sunday Dec 20 at 2pm. The Baker Museum next door opens before the show.',range:['2026-12-19','2026-12-20'],rangeMsg:'Last shows are Dec 19 and 20'},
+{id:'parade',name:'Christmas Boat Parade',img:'svg:boats',tags:['night'],time:'Evening',where:'Naples Bay, watch from Tin City or Bayfront',blurb:'Lit-up boats cruise Naples Bay starting at 6:15pm. Free to watch from the waterfront; get there early for a spot.',range:['2026-12-19','2026-12-19'],rangeMsg:'The parade is tonight only, Dec 19'},
+{id:'depot',name:'Naples Depot Museum',img:'depot',tags:['rain'],time:'1 hour',where:'5th Ave S at 10th St',blurb:'A 1927 train station with exhibits on rail, the Everglades and early Naples. Small, cheap, good for a downpour.'},
+{id:'palm',name:'Palm Cottage and Old Naples',img:'palm',tags:['cool'],time:'1 to 2 hours',where:'12th Ave S',blurb:'An 1895 cottage built with shell mortar, run by the historical society, then a walk past the old houses to the beach.',note:'Check tour times.'},
+{id:'crab',name:'Stone crab dinner',img:'crab2',tags:['night','rain'],time:'Evening',where:'Any good fish house',blurb:'Cold cracked claws with mustard sauce. The season runs mid-October through April, so late December is prime.'},
+{id:'pickle',name:'Pickleball',img:'pickle',tags:['sun','cool'],time:'2 hours',where:'East Naples Community Park',blurb:'Home of the US Open Pickleball Championships, with dozens of courts. Andrew versus the parents.'},
+{id:'golf',name:'Golf',img:'golf',tags:['sun','cool'],time:'Half day',where:'Public or club courses',blurb:'Nine or eighteen holes. December is high season, so book tee times early.'},
+{id:'tiger',name:'Tigertail Beach, Marco Island',img:'tiger',tags:['sun'],time:'Half day',where:'Marco Island, 30 min south',blurb:'Wade across the lagoon to Sand Dollar Spit. Pelicans, shorebirds and very few crowds.'},
+{id:'movie',name:'Movie and Chinese food',img:'svg:movie',tags:['rain','night'],time:'Evening',where:'Anywhere open',blurb:'The Christmas classic, a night early. A good fallback for a rainy evening.'}
+];
+const TAG={sun:'Sunny',cool:'Cool or breezy',rain:'Rainy',night:'Evening'};
+const NOTES={'2026-12-19':'Fly down from PVD','2026-12-24':'Christmas Eve · Jeremy flies home','2026-12-25':'Christmas · Lorrie, Andrew and Adam fly home'};
+const CREDIT={beach:'Naples_FL_pier_seen_from_8th_Avenue_Beach_at_sunset.jpg',clam:'Sunset_at_Clam_Pass_Beach,_Naples_FL.jpg',delnor:'Delnor-Wiggins_SP_beach01.jpg',barefoot:'BarefootBeachFL.jpg',keew:"DSC03623_Keeywaydin_Island's_public_beach.JPG",kayak:'Flamingo_-_Inland_Waterway,_1,_NPSPhoto,_R._Cammauf_(9258234538).jpg',dolphin2:'Little_Toot_Dolphin_Tour_2016_-_panoramio.jpg',tenk2:'Indian_Key_Pass_Ten_Thousand_Islands_Area.jpg',air:'Airboating_1,_Everglades,_FL,_jjron_31.03.2012.jpg',cork:'Corkscrew_-_bald_cypresses.jpg',garden:'Lake_-_Naples_Botanical_Garden_-_Naples,_Florida_-_DSC09949.jpg',zoo:'Giraffes_at_naples_zoo.jpg',fifth:'5th_Ave,_Naples_-_panoramio.jpg',fifth2:'Naples_FL_HD05.jpg',tin:'Tin_City,_Naples_(49417605872).jpg',revs:'Revs_(48853383673).jpg',depot:'Naples_FL_SCL_depot01.jpg',palm:'Palm_Cottage_in_Naples.jpeg',crab2:'2017_Sarasota_Mar_Vista_Stone_Crab_1_FRD_6870.jpg',pickle:'Aerial_Pickleball_Courts.jpg',golf:'2nd_hole_at_Osprey_Point_Golf_Course.jpg',tiger:'Brown_Pelican_(51815929835).jpg'};
+const byId=Object.fromEntries(A.map(a=>[a.id,a]));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pic=a=>a.img.startsWith('svg:')?SVG[a.img.slice(4)]:`<img src="img/${a.img}.webp" alt="" loading="lazy" draggable="false">`;
+const KEY='campgaga-v2';
+let S={n:7,plan:{},f:'all'};
+
+const dk=i=>{const d=new Date(2026,11,19+i);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dlab=k=>new Date(k+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+const keys=()=>Array.from({length:S.n},(_,i)=>dk(i));
+function warn(a,k){
+  if(a.closed&&a.closed.includes(k))return a.closedMsg;
+  const dow=new Date(k+'T12:00:00').getDay();
+  if(a.dow&&!a.dow.includes(dow))return a.dowMsg;
+  if(a.range&&(k<a.range[0]||k>a.range[1]))return a.rangeMsg;
+  return '';
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function useCount(id){let c=0;for(const k of keys())c+=(S.plan[k]||[]).filter(x=>x===id).length;return c}
+
+function renderChips(){
+  const opts=[['all','All'],...Object.entries(TAG)];
+  $('#chips').innerHTML=opts.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${S.f===k}">${l}</button>`).join('');
+}
+function renderBank(){
+  const list=A.filter(a=>S.f==='all'||a.tags.includes(S.f));
+  $('#bank').innerHTML=list.map(a=>{const c=useCount(a.id);return `<button class="card" data-drag="bank" data-id="${a.id}" aria-label="${esc(a.name)}">
+    <div class="ph">${pic(a)}</div>${c?`<span class="used">${c===1?'Planned':c+' days'}</span>`:''}
+    <b>${esc(a.name)}</b><span class="tags">${a.tags.map(t=>`<span class="tag ${t}">${TAG[t]}</span>`).join('')}</span></button>`}).join('')||'<p class="empty-f">Nothing matches.</p>';
+}
+function renderDays(){
+  const ks=keys();
+  $('#days').innerHTML=ks.map(k=>{const items=S.plan[k]||[];return `<div class="day" data-k="${k}">
+    <h3>${dlab(k)}${NOTES[k]?`<small>${NOTES[k]}</small>`:''}</h3>
+    <div class="drop">${items.length?items.map((id,i)=>{const a=byId[id];if(!a)return '';const w=warn(a,k);return `<div class="item" data-drag="day" data-id="${id}" data-k="${k}" data-i="${i}">
+      <div class="t">${pic(a)}</div><div><b>${esc(a.name)}</b>${w?`<span class="w">${esc(w)}</span>`:`<span class="m">${esc(a.time)}</span>`}</div>
+      <button class="x" data-rm="${k}|${i}" aria-label="Remove ${esc(a.name)}">×</button></div>`}).join(''):'<div class="ph0">Drop activities here</div>'}</div></div>`}).join('')+
+  `<div class="more"><button class="btn" id="addday">Add a day</button>${S.n>2?'<button class="btn" id="rmday">Remove last day</button>':''}</div>`;
+}
+function render(){renderChips();renderBank();renderDays();save();hot()}
+function hot(){try{window.claude?.hot?.snapshot(()=>S)}catch(e){}}
+
+function place(id,k,idx){const l=S.plan[k]||(S.plan[k]=[]);if(idx==null||idx>l.length)l.push(id);else l.splice(idx,0,id)}
+function unplace(k,i){const l=S.plan[k];if(l){l.splice(i,1);if(!l.length)delete S.plan[k]}}
+
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)}
+
+/* sheet */
+let sheetCtx=null;
+function openSheet(id,from){
+  const a=byId[id];sheetCtx={id,from};
+  const ks=keys();
+  $('#panel').innerHTML=`<div class="ph">${pic(a)}</div><div class="pb">
+    <h2>${esc(a.name)}</h2><p class="meta">${esc(a.time)} · ${esc(a.where)}</p>
+    <p>${esc(a.blurb)}</p>${a.note?`<p class="note">${esc(a.note)}</p>`:''}
+    <h4>${from?'Move to':'Add to'}</h4>
+    <div class="dgrid">${ks.map(k=>{const w=warn(a,k);const here=from&&from.k===k;return `<button data-to="${k}" class="${w?'bad':''} ${here?'here':''}" ${w?`title="${esc(w)}"`:''}>${dlab(k)}${w?'<br><small>Check</small>':''}</button>`}).join('')}</div>
+    <div class="prow">${from?'<button class="btn" data-sact="rm">Remove from this day</button>':''}<button class="btn" data-sact="close">Done</button></div></div>`;
+  $('#sheet').hidden=false;document.body.style.overflow='hidden';
+  $('#panel').querySelector('[data-sact=close]').focus({preventScroll:true});
+}
+function closeSheet(){$('#sheet').hidden=true;document.body.style.overflow='';sheetCtx=null}
+$('#sheet').addEventListener('click',e=>{
+  if(e.target.id==='sheet')return closeSheet();
+  const to=e.target.closest('[data-to]');const act=e.target.closest('[data-sact]');
+  if(to&&sheetCtx){const {id,from}=sheetCtx;const k=to.dataset.to;
+    if(from){if(from.k===k)return closeSheet();unplace(from.k,from.i)}
+    place(id,k);const w=warn(byId[id],k);closeSheet();render();toast(w?w:`Added to ${dlab(k)}`);return}
+  if(act){if(act.dataset.sact==='rm'&&sheetCtx?.from){unplace(sheetCtx.from.k,sheetCtx.from.i);closeSheet();render();return}closeSheet()}
+});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
+
+/* clicks */
+let justDragged=false;
+document.addEventListener('click',e=>{
+  if(justDragged){justDragged=false;e.preventDefault();e.stopPropagation();return}
+  const f=e.target.closest('[data-f]');if(f){S.f=f.dataset.f;render();return}
+  const rm=e.target.closest('[data-rm]');if(rm){const [k,i]=rm.dataset.rm.split('|');unplace(k,+i);render();return}
+  if(e.target.id==='addday'){S.n=Math.min(S.n+1,21);render();return}
+  if(e.target.id==='rmday'){const k=dk(S.n-1);if((S.plan[k]||[]).length){toast(`Clear ${dlab(k)} first`);return}S.n--;render();return}
+  const c=e.target.closest('.card');if(c){openSheet(c.dataset.id);return}
+  const it=e.target.closest('.item');if(it){openSheet(it.dataset.id,{k:it.dataset.k,i:+it.dataset.i});return}
+},true);
+$('#reset').addEventListener('click',()=>{
+  if($('#reset').dataset.arm){S.plan={};delete $('#reset').dataset.arm;$('#reset').textContent='Clear';render();toast('Plan cleared');return}
+  $('#reset').dataset.arm=1;$('#reset').textContent='Tap again to clear';setTimeout(()=>{delete $('#reset').dataset.arm;$('#reset').textContent='Clear'},3000);
+});
+function planText(){
+  const lines=['Camp Gaga Planner'];
+  for(const k of keys()){const l=S.plan[k]||[];lines.push('',dlab(k)+(NOTES[k]?` (${NOTES[k]})`:''));
+    if(!l.length)lines.push('  Open');else l.forEach(id=>{const a=byId[id];const w=warn(a,k);lines.push('  - '+a.name+(w?` [${w}]`:''))})}
+  return lines.join('\n');
+}
+$('#copy').addEventListener('click',async()=>{
+  const t=planText();
+  try{await navigator.clipboard.writeText(t);toast('Plan copied. Paste it into the family chat.')}
+  catch(e){$('#panel').innerHTML=`<div class="pb"><h2>Your plan</h2><p class="meta">Select all and copy.</p><textarea readonly id="pt">${esc(t)}</textarea><div class="prow"><button class="btn" data-sact="close">Done</button></div></div>`;sheetCtx=null;$('#sheet').hidden=false;const ta=$('#pt');ta.focus();ta.select()}
+});
+
+/* drag engine: pointer events, works with mouse and touch */
+let D=null;
+function startDrag(){
+  const a=byId[D.id];D.on=true;
+  const g=document.createElement('div');g.className='ghost';g.innerHTML=`<div class="ph">${pic(a)}</div><b>${esc(a.name)}</b>`;
+  document.body.appendChild(g);D.g=g;D.el.classList.add('lift');moveGhost();
+  try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
+  loop();
+}
+function moveGhost(){if(D?.g)D.g.style.transform=`translate(${D.x-75}px,${D.y-40}px) rotate(-3deg)`}
+function target(){
+  const el=document.elementFromPoint(D.x,D.y);if(!el)return {};
+  const day=el.closest('.day');
+  if(day){const it=el.closest('.item');let idx=null;if(it){const r=it.getBoundingClientRect();idx=+it.dataset.i+(D.y>r.top+r.height/2?1:0)}return {k:day.dataset.k,idx,day}}
+  if(el.closest('.bankwrap'))return {bank:true};
+  return {};
+}
+let overEl=null;
+function loop(){
+  if(!D||!D.on)return;
+  const t=target();
+  if(overEl!==t.day){overEl?.classList.remove('over');overEl=t.day||null;overEl?.classList.add('over')}
+  const top=(innerWidth<=760?(document.querySelector('.bankwrap').getBoundingClientRect().bottom):60)+30,bot=innerHeight-60;
+  if(D.y<top)scrollBy(0,-Math.min(18,(top-D.y)/2+4));else if(D.y>bot)scrollBy(0,Math.min(18,(D.y-bot)/2+4));
+  requestAnimationFrame(loop);
+}
+function endDrag(drop){
+  if(!D)return;
+  clearTimeout(D.timer);
+  if(D.on){
+    const t=target();overEl?.classList.remove('over');overEl=null;
+    D.g?.remove();D.el.classList.remove('lift');
+    if(drop){
+      if(t.k){let idx=t.idx;
+        if(D.from){if(D.from.k===t.k&&idx!=null&&idx>D.from.i)idx--;unplace(D.from.k,D.from.i)}
+        place(D.id,t.k,idx);const w=warn(byId[D.id],t.k);if(w)toast(w)}
+      else if(t.bank&&D.from){unplace(D.from.k,D.from.i);toast('Removed')}
+    }
+    justDragged=true;setTimeout(()=>justDragged=false,350);
+    D=null;render();return;
+  }
+  D=null;
+}
+document.addEventListener('pointerdown',e=>{
+  if(e.button>0)return;
+  const el=e.target.closest('[data-drag]');if(!el||e.target.closest('.x'))return;
+  D={el,id:el.dataset.id,from:el.dataset.drag==='day'?{k:el.dataset.k,i:+el.dataset.i}:null,sx:e.clientX,sy:e.clientY,x:e.clientX,y:e.clientY,on:false,touch:e.pointerType!=='mouse',pid:e.pointerId};
+  if(D.touch)D.timer=setTimeout(()=>{if(D&&!D.on)startDrag()},280);
+});
+document.addEventListener('pointermove',e=>{
+  if(!D||e.pointerId!==D.pid)return;
+  D.x=e.clientX;D.y=e.clientY;
+  const dist=Math.hypot(D.x-D.sx,D.y-D.sy);
+  if(!D.on){if(D.touch){if(dist>10){clearTimeout(D.timer);D=null}}else if(dist>6)startDrag();return}
+  e.preventDefault();moveGhost();
+});
+document.addEventListener('touchmove',e=>{if(D&&D.on)e.preventDefault()},{passive:false});
+document.addEventListener('pointerup',e=>{if(D&&e.pointerId===D.pid)endDrag(true)});
+document.addEventListener('pointercancel',e=>{if(D&&e.pointerId===D.pid&&!D.on)endDrag(false)});
+document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-drag]'))e.preventDefault()});
+document.addEventListener('dragstart',e=>{if(e.target.closest('[data-drag]'))e.preventDefault()});
+
+{const bar=document.querySelector('.bar');const setBh=()=>document.documentElement.style.setProperty('--bh',bar.offsetHeight+'px');setBh();new ResizeObserver(setBh).observe(bar)}
+$('#credits').innerHTML=[...new Set(Object.values(CREDIT))].map(f=>`<li>${esc(f.replace(/_/g,' '))}</li>`).join('');
+
+function start(data){
+  if(data&&data.plan)S=Object.assign(S,data);
+  else{try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.plan)S=Object.assign(S,s)}catch(e){}}
+  render();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
