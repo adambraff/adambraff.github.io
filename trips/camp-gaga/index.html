@@ -118,6 +118,19 @@ main{max-width:1240px;margin:0 auto;padding:14px 16px 40px;display:grid;grid-tem
 .item .m{font-size:13px;color:var(--mute)}
 .x{width:44px;height:44px;border:0;background:none;font-size:24px;line-height:1;color:var(--mute);border-radius:8px}
 .item.lift{opacity:.35}
+.ctile{width:100%;height:100%;display:grid;place-items:center;background:linear-gradient(135deg,#0f6e78,#14525a);color:#fff;font:700 18px/1.15 Outfit,sans-serif;padding:10px;text-align:center}
+.t .ctile{font-size:9px;padding:3px}
+.addown .ph{display:grid;place-items:center;background:transparent;border:2px dashed var(--line);border-radius:12px;margin:8px 8px 0;font:800 40px Outfit,sans-serif;color:var(--sea)}
+.share{font-size:14px;color:var(--mute);margin:0 0 4px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.share b{color:var(--ink)}
+.share button{border:0;background:none;color:var(--sea);font-weight:600;font-size:14px;padding:6px 0;text-decoration:underline}
+.form label{display:block;font-weight:600;font-size:14.5px;margin:12px 0 4px}
+.form input[type=text],.form textarea,.form select{width:100%;font:16px Figtree,sans-serif;border:1.5px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink)}
+.form textarea{min-height:80px}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:flex;align-items:center;gap:6px;margin:0;font-weight:500;border:1.5px solid var(--line);border-radius:99px;padding:6px 12px}
+.whos{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:12px}
+.whos button{min-height:48px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-weight:600}
 .fc{margin:6px 0 0;font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:2px 8px}
 .fc .hi{font-weight:700;color:var(--ink)}
 .fc .rn{color:light-dark(#2453a6,#8fb4ff);font-weight:600}
@@ -276,8 +289,34 @@ async function liveWX(){
 buildFC();
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pic=a=>a.img.startsWith('svg:')?SVG[a.img.slice(4)]:`<img src="img/${a.img}.webp" alt="" loading="lazy" draggable="false">`;
+const pic=a=>a.custom?`<div class="ctile"><span>${esc(a.name)}</span></div>`:a.img.startsWith('svg:')?SVG[a.img.slice(4)]:`<img src="img/${a.img}.webp" alt="" loading="lazy" draggable="false">`;
 const KEY='campgaga-v2';
+const API='https://script.google.com/macros/s/AKfycbwqD0UVDuf8ktPE_PgMdGafxg6cCc9R0fOmd6j6DFSnXqyKHhLTb5JaVhj5OsZqqQQ9_Q/exec';
+const FAMILY=['Adam','Lorrie','Jeremy','Andrew','Gaga','Poppop'];
+let WHO='';try{WHO=localStorage.getItem('campgaga-who')||''}catch(e){}
+let SH=null,META={},pendingN=0,shareState=API?'loading':'off';
+const BASE_N=A.length;
+const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+function rebuildActs(acts){
+  A.length=BASE_N;for(const k of Object.keys(byId))if(k.startsWith('c-'))delete byId[k];
+  for(const r of acts||[]){const tags=String(r.tags||'').split(',').filter(t=>TAG[t]&&t!=='game');const a={id:'c-'+r.id,name:String(r.name||'Untitled'),custom:true,tags:tags.length?tags:['sun','cool','rain'],time:String(r.when||''),where:'',blurb:String(r.notes||''),by:String(r.added_by||'')};A.push(a);byId[a.id]=a}
+}
+function derive(){
+  S.plan={};META={};
+  const rows=[...SH.plan].sort((a,b)=>a.order-b.order);
+  for(const r of rows){const k=String(r.day),act=String(r.activity??r.act);if(!byId[act])continue;(S.plan[k]=S.plan[k]||[]).push(act);(META[k]=META[k]||[]).push({id:String(r.id),by:String(r.added_by??r.by??'')})}
+}
+function applyShared(d){SH={plan:(d.plan||[]).map(r=>({...r,order:+r.order})),acts:d.acts||[]};rebuildActs(SH.acts);derive();shareState='on';if(!D)render()}
+async function fetchShared(){
+  if(!API||pendingN||D)return;
+  try{const r=await fetch(API);const d=await r.json();if(!pendingN)applyShared(d)}catch(e){if(shareState==='loading'){shareState='fail';render()}}
+}
+async function post(b){
+  pendingN++;
+  try{const r=await fetch(API,{method:'POST',body:JSON.stringify(b)});const d=await r.json();pendingN--;if(!pendingN&&d.ok)applyShared(d)}
+  catch(e){pendingN--;toast("Couldn't save that. Check the connection and try again.");fetchShared()}
+}
+const shared=()=>shareState==='on';
 let S={n:7,plan:{},f:'all'};
 
 const dk=i=>{const d=new Date(2026,11,19+i);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -292,7 +331,7 @@ function warn(a,k){
   if(k==='2026-12-20'&&a.tags.includes('night')&&!a.tags.includes('sun')&&!a.tags.includes('game'))return 'Dinner reservation at 7 that night';
   return wxWarn(a,k);
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){if(shared())return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function useCount(id){let c=0;for(const k of keys())c+=(S.plan[k]||[]).filter(x=>x===id).length;return c}
 
 function renderChips(){
@@ -301,24 +340,74 @@ function renderChips(){
 }
 function renderBank(){
   const list=A.filter(a=>S.f==='all'||a.tags.includes(S.f));
-  $('#bank').innerHTML=list.map(a=>{const c=useCount(a.id);return `<button class="card" data-drag="bank" data-id="${a.id}" aria-label="${esc(a.name)}">
+  $('#bank').innerHTML=(shared()?'<button class="card addown" id="addown" aria-label="Write in your own activity"><div class="ph">+</div><b>Write in your own</b><span class="tags"></span></button>':'')+list.map(a=>{const c=useCount(a.id);return `<button class="card" data-drag="bank" data-id="${a.id}" aria-label="${esc(a.name)}">
     <div class="ph">${pic(a)}</div>${c?`<span class="used">${c===1?'Planned':c+' days'}</span>`:''}
     <b>${esc(a.name)}</b><span class="tags">${a.tags.map(t=>`<span class="tag ${t}">${TAG[t]}</span>`).join('')}</span></button>`}).join('')||'<p class="empty-f">Nothing matches.</p>';
 }
 function renderDays(){
   const ks=keys();
-  $('#days').innerHTML=`<p class="wxsrc">${esc(wxStamp())}</p>`+ks.map(k=>{const items=S.plan[k]||[];return `<div class="day" data-k="${k}">
+  $('#days').innerHTML=shareLine()+`<p class="wxsrc">${esc(wxStamp())}</p>`+ks.map(k=>{const items=S.plan[k]||[];return `<div class="day" data-k="${k}">
     <h3>${dlab(k)}${NOTES[k]?`<small>${NOTES[k]}</small>`:''}</h3>${fcHTML(k)}
     <div class="drop">${items.length?items.map((id,i)=>{const a=byId[id];if(!a)return '';const w=warn(a,k);return `<div class="item" data-drag="day" data-id="${id}" data-k="${k}" data-i="${i}">
-      <div class="t">${pic(a)}</div><div><b>${esc(a.name)}</b>${w?`<span class="w">${esc(w)}</span>`:`<span class="m">${esc(a.time)}</span>`}</div>
+      <div class="t">${pic(a)}</div><div><b>${esc(a.name)}</b>${w?`<span class="w">${esc(w)}</span>`:`<span class="m">${esc(a.time)}</span>`}${META[k]?.[i]?.by?`<span class="m"> · ${esc(META[k][i].by)}</span>`:''}</div>
       <button class="x" data-rm="${k}|${i}" aria-label="Remove ${esc(a.name)}">×</button></div>`}).join(''):'<div class="ph0">Drop activities here</div>'}</div></div>`}).join('')+
-  `<div class="more"><button class="btn" id="addday">Add a day</button>${S.n>2?'<button class="btn" id="rmday">Remove last day</button>':''}</div>`;
+  (shared()?'':`<div class="more"><button class="btn" id="addday">Add a day</button>${S.n>2?'<button class="btn" id="rmday">Remove last day</button>':''}</div>`);
 }
-function render(){renderChips();renderBank();renderDays();save();hot()}
+function shareLine(){
+  if(shareState==='on')return `<p class="share"><span>Shared family plan</span><span>Planning as <b>${esc(WHO||'nobody yet')}</b></span><button id="who">${WHO?'Change':'Pick your name'}</button></p>`;
+  if(shareState==='loading')return '<p class="share">Loading the shared plan…</p>';
+  if(shareState==='fail')return "<p class=\"share\">Can't reach the shared plan right now, so changes stay on this phone.</p>";
+  return '';
+}
+function render(){$('#reset').hidden=shared();renderChips();renderBank();renderDays();save();hot()}
 function hot(){try{window.claude?.hot?.snapshot(()=>S)}catch(e){}}
 
-function place(id,k,idx){const l=S.plan[k]||(S.plan[k]=[]);if(idx==null||idx>l.length)l.push(id);else l.splice(idx,0,id)}
-function unplace(k,i){const l=S.plan[k];if(l){l.splice(i,1);if(!l.length)delete S.plan[k]}}
+function place(id,k,idx){
+  if(shared()){
+    const rows=SH.plan.filter(r=>String(r.day)===k&&byId[String(r.activity)]).sort((a,b)=>a.order-b.order);
+    let o;if(!rows.length)o=1;else if(idx==null||idx>=rows.length)o=rows[rows.length-1].order+1;else if(idx<=0)o=rows[0].order-1;else o=(rows[idx-1].order+rows[idx].order)/2;
+    const r={id:rid(),day:k,activity:id,order:o,added_by:WHO};SH.plan.push(r);derive();
+    post({op:'add',id:r.id,day:k,act:id,order:o,by:WHO});return}
+  const l=S.plan[k]||(S.plan[k]=[]);if(idx==null||idx>l.length)l.push(id);else l.splice(idx,0,id)}
+function unplace(k,i){
+  if(shared()){const m=META[k]?.[i];if(!m)return;SH.plan=SH.plan.filter(r=>String(r.id)!==m.id);derive();post({op:'remove',id:m.id});return}
+  const l=S.plan[k];if(l){l.splice(i,1);if(!l.length)delete S.plan[k]}}
+let whoThen=null;
+function askWho(then){
+  whoThen=then||null;sheetCtx=null;
+  $('#panel').innerHTML=`<div class="pb"><h2>Who's planning?</h2><p class="meta">Your name shows next to what you add. Everyone sees the same plan.</p>
+  <div class="whos">${FAMILY.map(n=>`<button data-who="${n}">${n}</button>`).join('')}</div>
+  <form class="form" id="whoform"><label for="whoname">Someone else</label><input type="text" id="whoname" maxlength="30" autocomplete="off"><div class="prow"><button class="btn pri" type="submit">Save</button><button class="btn" type="button" data-sact="close">Cancel</button></div></form></div>`;
+  $('#sheet').hidden=false;document.body.style.overflow='hidden';
+}
+function setWho(n){n=String(n).trim().slice(0,30);if(!n)return;WHO=n;try{localStorage.setItem('campgaga-who',n)}catch(e){}closeSheet();render();const t=whoThen;whoThen=null;if(t){t();render()}}
+function openAddOwn(){
+  if(!WHO){askWho(openAddOwn);return}
+  sheetCtx=null;
+  $('#panel').innerHTML=`<div class="pb"><h2>Write in your own</h2><form class="form" id="ownform">
+  <label for="own-name">What is it?</label><input type="text" id="own-name" maxlength="80" required autocomplete="off">
+  <label for="own-when">When or how long (optional)</label><input type="text" id="own-when" maxlength="60" autocomplete="off">
+  <label for="own-notes">Notes (optional)</label><textarea id="own-notes" maxlength="600"></textarea>
+  <label>Good for</label><div class="checks">${['sun','cool','rain','night'].map(t=>`<label><input type="checkbox" name="tag" value="${t}"> ${TAG[t]}</label>`).join('')}</div>
+  <label for="own-day">Put it on a day (optional)</label><select id="own-day"><option value="">Just add it to the list</option>${keys().map(k=>`<option value="${k}">${dlab(k)}</option>`).join('')}</select>
+  <div class="prow"><button class="btn pri" type="submit">Add it</button><button class="btn" type="button" data-sact="close">Cancel</button></div></form></div>`;
+  $('#sheet').hidden=false;document.body.style.overflow='hidden';$('#own-name').focus();
+}
+document.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(e.target.id==='whoform'){setWho($('#whoname').value);return}
+  if(e.target.id==='ownform'){
+    const name=$('#own-name').value.trim();if(!name)return;
+    const tags=[...document.querySelectorAll('#ownform input[name=tag]:checked')].map(x=>x.value).join(',');
+    const id=rid(),day=$('#own-day').value;
+    const row={id,name,notes:$('#own-notes').value.trim(),when:$('#own-when').value.trim(),tags,added_by:WHO};
+    SH.acts.push(row);rebuildActs(SH.acts);
+    post({op:'addAct',id,name:row.name,notes:row.notes,when:row.when,tags,by:WHO});
+    closeSheet();
+    if(day)place('c-'+id,day);
+    render();toast(day?`Added to ${dlab(day)}`:'Added to the list');
+  }
+});
 
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)}
 
@@ -329,10 +418,10 @@ function openSheet(id,from){
   const ks=keys().filter(k=>!a.range||(k>=a.range[0]&&k<=a.range[1]));
   $('#panel').innerHTML=`<div class="ph">${pic(a)}</div><div class="pb">
     <h2>${esc(a.name)}</h2><p class="meta">${esc(a.time)} · ${esc(a.where)}</p>
-    <p>${esc(a.blurb)}</p>${a.note?`<p class="note">${esc(a.note)}</p>`:''}
+    <p>${esc(a.blurb)}</p>${a.note?`<p class="note">${esc(a.note)}</p>`:''}${a.custom&&a.by?`<p class="meta">Written in by ${esc(a.by)}</p>`:''}
     <h4>${from?'Move to':'Add to'}</h4>
     <div class="dgrid">${ks.map(k=>{const w=warn(a,k);const here=from&&from.k===k;return `<button data-to="${k}" class="${w?'bad':''} ${here?'here':''}" ${w?`title="${esc(w)}"`:''}>${dlab(k)}${w?'<br><small>Check</small>':''}</button>`}).join('')}</div>
-    <div class="prow">${from?'<button class="btn" data-sact="rm">Remove from this day</button>':''}<button class="btn" data-sact="close">Done</button></div></div>`;
+    <div class="prow">${from?'<button class="btn" data-sact="rm">Remove from this day</button>':''}${a.custom&&!from?'<button class="btn" data-sact="delact">Delete this activity</button>':''}<button class="btn" data-sact="close">Done</button></div></div>`;
   $('#sheet').hidden=false;document.body.style.overflow='hidden';
   $('#panel').querySelector('[data-sact=close]').focus({preventScroll:true});
 }
@@ -343,6 +432,10 @@ $('#sheet').addEventListener('click',e=>{
   if(to&&sheetCtx){const {id,from}=sheetCtx;const k=to.dataset.to;
     if(from){if(from.k===k)return closeSheet();unplace(from.k,from.i)}
     place(id,k);const w=warn(byId[id],k);closeSheet();render();toast(w?w:`Added to ${dlab(k)}`);return}
+  const wb=e.target.closest('[data-who]');if(wb){setWho(wb.dataset.who);return}
+  if(act&&act.dataset.sact==='delact'&&sheetCtx){const cid=sheetCtx.id.slice(2);
+    if(!act.dataset.arm){act.dataset.arm=1;act.textContent='Tap again to delete';return}
+    SH.acts=SH.acts.filter(r=>String(r.id)!==cid);SH.plan=SH.plan.filter(r=>String(r.activity)!==sheetCtx.id);rebuildActs(SH.acts);derive();post({op:'delAct',id:cid});closeSheet();render();toast('Deleted');return}
   if(act){if(act.dataset.sact==='rm'&&sheetCtx?.from){unplace(sheetCtx.from.k,sheetCtx.from.i);closeSheet();render();return}closeSheet()}
 });
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
@@ -355,6 +448,8 @@ document.addEventListener('click',e=>{
   const rm=e.target.closest('[data-rm]');if(rm){const [k,i]=rm.dataset.rm.split('|');unplace(k,+i);render();return}
   if(e.target.id==='addday'){S.n=Math.min(S.n+1,21);render();return}
   if(e.target.id==='rmday'){const k=dk(S.n-1);if((S.plan[k]||[]).length){toast(`Clear ${dlab(k)} first`);return}S.n--;render();return}
+  if(e.target.closest('#addown')){openAddOwn();return}
+  if(e.target.closest('#who')){askWho();return}
   const c=e.target.closest('.card');if(c){openSheet(c.dataset.id);return}
   const it=e.target.closest('.item');if(it){openSheet(it.dataset.id,{k:it.dataset.k,i:+it.dataset.i});return}
 },true);
@@ -419,7 +514,7 @@ function endDrag(drop){
 }
 document.addEventListener('pointerdown',e=>{
   if(e.button>0)return;
-  const el=e.target.closest('[data-drag]');if(!el||e.target.closest('.x'))return;
+  const el=e.target.closest('[data-drag]');if(!el||e.target.closest('.x')||!byId[el.dataset.id])return;
   D={el,id:el.dataset.id,from:el.dataset.drag==='day'?{k:el.dataset.k,i:+el.dataset.i}:null,sx:e.clientX,sy:e.clientY,x:e.clientX,y:e.clientY,on:false,touch:e.pointerType!=='mouse',pid:e.pointerId};
   if(D.touch)D.timer=setTimeout(()=>{if(D&&!D.on)startDrag()},280);
 });
@@ -443,6 +538,7 @@ function start(data){
   if(data&&data.plan)S=Object.assign(S,data);
   else{try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.plan)S=Object.assign(S,s)}catch(e){}}
   render();liveWX();
+  if(API){fetchShared().then(()=>{if(shared()&&!WHO)askWho()});setInterval(fetchShared,20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)fetchShared()})}
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
