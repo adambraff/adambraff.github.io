@@ -325,7 +325,7 @@ let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on
 let sheetCtx=null;
 function openSheet(id,from){
   const a=byId[id];sheetCtx={id,from};
-  const ks=keys();
+  const ks=keys().filter(k=>!a.range||(k>=a.range[0]&&k<=a.range[1]));
   $('#panel').innerHTML=`<div class="ph">${pic(a)}</div><div class="pb">
     <h2>${esc(a.name)}</h2><p class="meta">${esc(a.time)} · ${esc(a.where)}</p>
     <p>${esc(a.blurb)}</p>${a.note?`<p class="note">${esc(a.note)}</p>`:''}
