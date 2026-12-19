@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Camp Gaga Planner</title>
-<meta name="claude:search" content="A drag-and-drop holiday activity planner for a family trip to Naples, Florida, under a family holiday photo. Photo cards of beaches, boat trips, swamps, museums and dinners can be filtered by weather and dropped onto days of the trip. Works on phones with press-and-hold dragging or tap-to-add. Similar to a trip itinerary board or kanban.">
+<meta name="claude:search" content="A drag-and-drop holiday activity planner with a daily weather forecast, for a family trip to Naples, Florida, under a family holiday photo. Photo cards of beaches, boat trips, swamps, museums and dinners can be filtered by weather and dropped onto days of the trip. Works on phones with press-and-hold dragging or tap-to-add. Similar to a trip itinerary board or kanban.">
 <meta name="description" content="Plan the Naples trip: drag beach days, boat trips and dinners onto Dec 19 to 25.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Camp Gaga Planner">
@@ -67,7 +67,7 @@ button:focus-visible,.card:focus-visible{outline:3px solid var(--coral);outline-
     </div>
   </div>
 </nav>
-<p class="wx">Late December in Naples usually runs mid-70s by day and mid-50s at night, with the Gulf around 68°F. Every week or so a front brings a breezy, cooler day, so filter by what the forecast says.</p>
+<p class="wx">Each day below shows the latest forecast, so filter the cards by what it says.</p>
 
 <style>
 main{max-width:1240px;margin:0 auto;padding:14px 16px 40px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:start}
@@ -118,6 +118,11 @@ main{max-width:1240px;margin:0 auto;padding:14px 16px 40px;display:grid;grid-tem
 .item .m{font-size:13px;color:var(--mute)}
 .x{width:44px;height:44px;border:0;background:none;font-size:24px;line-height:1;color:var(--mute);border-radius:8px}
 .item.lift{opacity:.35}
+.fc{margin:6px 0 0;font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:2px 8px}
+.fc .hi{font-weight:700;color:var(--ink)}
+.fc .rn{color:light-dark(#2453a6,#8fb4ff);font-weight:600}
+.fc .rn.dry{color:var(--mute);font-weight:500}
+.wxsrc{font-size:13px;color:var(--mute);margin:0 0 2px}
 .more{display:flex;gap:8px;flex-wrap:wrap}
 </style>
   <section class="days" id="days" aria-label="Trip days"></section>
@@ -173,6 +178,7 @@ const SVG={
 lights:`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="#0b1f2a"/><path d="M0 250 Q80 200 150 240 T300 230 T400 240 V300 H0Z" fill="#0f2f26"/><g fill="#173f30"><ellipse cx="70" cy="215" rx="55" ry="40"/><ellipse cx="320" cy="205" rx="70" ry="50"/></g><path d="M200 300 L200 150" stroke="#2c5a3a" stroke-width="8"/><g fill="#1f5a3c"><path d="M200 70 l-60 50 h120z"/><path d="M200 100 l-70 60 h140z"/><path d="M200 130 l-80 70 h160z"/></g><g fill="#ffd66b">${Array.from({length:46},(_,i)=>{const x=(i*53)%400,y=60+((i*37)%170);return `<circle cx="${x}" cy="${y}" r="${i%3?2.2:3.4}" opacity="${.5+(i%5)/10}"/>`}).join('')}</g><g fill="#ff7a5c">${Array.from({length:14},(_,i)=>`<circle cx="${135+i*9.5}" cy="${118+i*4.8}" r="3"/>`).join('')}</g><g fill="#7fe3e8">${Array.from({length:16},(_,i)=>`<circle cx="${128+i*9}" cy="${190-i*2.6}" r="3"/>`).join('')}</g></svg>`,
 stage:`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="#2b0f1a"/><path d="M0 0 H400 V60 Q300 90 200 60 Q100 90 0 60Z" fill="#8c1c2e"/><path d="M0 0 V300 H70 Q55 150 90 0Z M400 0 V300 H330 Q345 150 310 0Z" fill="#a3243a"/><ellipse cx="200" cy="250" rx="150" ry="22" fill="#3d1b22"/><path d="M200 70 L120 250 H280Z" fill="#ffe7a8" opacity=".18"/><circle cx="200" cy="175" r="22" fill="#f6d3b5"/><path d="M175 250 q25-60 50 0z" fill="#f0644a"/><g fill="#1a0a10">${Array.from({length:12},(_,i)=>`<circle cx="${30+i*31}" cy="${292-(i%2)*4}" r="16"/>`).join('')}</g></svg>`,
 boats:`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="#0a1b33"/><rect y="190" width="400" height="110" fill="#0b2a44"/><g fill="#fff" opacity=".8">${Array.from({length:30},(_,i)=>`<circle cx="${(i*67)%400}" cy="${(i*29)%150}" r="1.2"/>`).join('')}</g>${[[70,185,'#ffd66b'],[200,200,'#ff7a5c'],[320,180,'#7fe3e8']].map(([x,y,c])=>`<g transform="translate(${x} ${y})"><path d="M-45 0 h90 l-14 18 h-62z" fill="#1c2b3f"/><path d="M0 0 V-80 M0 -80 L-38 0 M0 -80 L34 0" stroke="${c}" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round" fill="none"/><path d="M-45 0 h90" stroke="${c}" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/><path d="M-30 40 h60" stroke="${c}" stroke-width="3" opacity=".35" stroke-dasharray="4 8"/></g>`).join('')}</svg>`,
+desk:`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="gl" cx="50%" cy="55%" r="55%"><stop offset="0" stop-color="#9cc7ff" stop-opacity=".55"/><stop offset="1" stop-color="#9cc7ff" stop-opacity="0"/></radialGradient></defs><rect width="400" height="300" fill="#07090f"/><ellipse cx="200" cy="170" rx="190" ry="120" fill="url(#gl)"/><rect x="0" y="210" width="400" height="90" fill="#151820"/><path d="M135 120 h130 v85 h-130z" fill="#cfe2ff"/><g fill="#7f9ac4"><rect x="148" y="134" width="70" height="5" rx="2"/><rect x="148" y="146" width="98" height="4" rx="2"/><rect x="148" y="156" width="88" height="4" rx="2"/><rect x="148" y="166" width="96" height="4" rx="2"/><rect x="148" y="176" width="60" height="4" rx="2"/></g><path d="M120 205 h160 l12 12 h-184z" fill="#3a4152"/><g transform="translate(62 176)"><path d="M0 0 h30 v28 a6 6 0 0 1 -6 6 h-18 a6 6 0 0 1 -6 -6z" fill="#e8e2d6"/><path d="M30 6 a9 9 0 0 1 0 18" stroke="#e8e2d6" stroke-width="4" fill="none"/><path d="M10 -6 q4 -8 0 -14 M20 -6 q4 -8 0 -14" stroke="#9aa3b5" stroke-width="2" fill="none" opacity=".6"/></g><g transform="translate(318 160)"><path d="M0 0 h34 l-15 22 v20 h10 v4 h-24 v-4 h10 v-20z" fill="none" stroke="#e8e2d6" stroke-width="2.5"/><path d="M5 4 h24 l-12 17z" fill="#f0644a" opacity=".85"/><circle cx="27" cy="1" r="4" fill="#7bc96f"/></g></svg>`,
 movie:`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="#141a2e"/><rect x="40" y="30" width="320" height="140" rx="6" fill="#dfe8ff" opacity=".9"/><path d="M40 170 L200 100 L360 170Z" fill="#fff" opacity=".25"/><g fill="#2b3558">${Array.from({length:8},(_,i)=>`<rect x="${18+i*48}" y="205" width="40" height="34" rx="8"/>`).join('')}${Array.from({length:7},(_,i)=>`<rect x="${42+i*48}" y="250" width="40" height="40" rx="8"/>`).join('')}</g><g transform="translate(300 175)"><path d="M0 0 h56 l-8 60 h-40z" fill="#fff"/><path d="M4 0 l4 60 M28 0 v60 M52 0 l-4 60" stroke="#f0644a" stroke-width="6"/><path d="M2 2 l12-32 30 0 12 32z" fill="#f3f0e7"/></g></svg>`
 };
 const A=[
@@ -190,11 +196,10 @@ const A=[
 {id:'lights',name:'Night Lights in the Garden',img:'svg:lights',tags:['night','cool'],time:'Evening',where:'Naples Botanical Garden',blurb:'The garden lit up for the holidays. Buy timed tickets ahead.',note:'Closed Dec 24 and 25, so this needs to happen by the 23rd.',closed:['2026-12-24','2026-12-25'],closedMsg:'Night Lights is closed this day'},
 {id:'zoo',name:'Naples Zoo',img:'zoo',tags:['sun','cool'],time:'Half day',where:'Goodlette-Frank Rd',blurb:'Giraffe feeding, a boat cruise past monkey islands, and a manageable size.',note:'Check holiday hours before going.'},
 {id:'fifth',name:'Fifth Avenue South evening',img:'fifth',tags:['night','cool'],time:'Evening',where:'Downtown',blurb:'Shops, holiday lights and the densest restaurant strip in town. Walk it, then pick dinner.'},
-{id:'market',name:'Third Street South farmers market',img:'fifth2',tags:['sun','cool'],time:'Morning',where:'Old Naples',blurb:'Saturday-morning market in the historic district, with coffee, produce and a short walk to the beach.',dow:[6],dowMsg:'The market runs Saturday mornings'},
 {id:'tin',name:'Tin City and Naples Bay',img:'tin',tags:['rain','cool'],time:'1 to 2 hours',where:'US 41 at the bay',blurb:'Old clam-processing sheds turned into covered shops and waterfront bars. Most boat tours leave from here.'},
 {id:'revs',name:'Revs Institute',img:'revs',tags:['rain'],time:'2 hours',where:'Horseshoe Dr S',blurb:'The Collier family car collection, about 100 historic cars, with a working restoration shop you can look into.',note:'Open Tue, Thu and Sat, 10 to 4. Book ahead. Closed Christmas Eve, Christmas and New Year\'s Day.',dow:[2,4,6],dowMsg:'Revs is open Tue, Thu and Sat only',closed:['2026-12-24','2026-12-25','2027-01-01'],closedMsg:'Revs is closed for the holiday'},
-{id:'pops',name:'Holiday Pops at Artis',img:'svg:stage',tags:['rain','night'],time:'2 hours',where:'Artis-Naples, Pelican Bay',blurb:'The Naples Philharmonic and chorus do the holiday program. Last shows are Saturday Dec 19 at 2pm and 7:30pm and Sunday Dec 20 at 2pm. The Baker Museum next door opens before the show.',range:['2026-12-19','2026-12-20'],rangeMsg:'Last shows are Dec 19 and 20'},
-{id:'parade',name:'Christmas Boat Parade',img:'svg:boats',tags:['night'],time:'Evening',where:'Naples Bay, watch from Tin City or Bayfront',blurb:'Lit-up boats cruise Naples Bay starting at 6:15pm. Free to watch from the waterfront; get there early for a spot.',range:['2026-12-19','2026-12-19'],rangeMsg:'The parade is tonight only, Dec 19'},
+{id:'narc',name:'Write The Narcissist in a dark room',img:'svg:desk',tags:['rain','night','sun','cool'],time:'Hours, possibly days',where:'A dark room, door closed',blurb:'Adam vanishes to write his annual personalized newsletter, coffee or cocktail at his elbow depending on the hour. Attendance is limited to one. Knock only for emergencies or refills.'},
+{id:'pops',name:'Holiday Pops at Artis',img:'svg:stage',tags:['rain'],time:'Sunday 2pm',where:'Artis-Naples, Pelican Bay',blurb:'The Naples Philharmonic and chorus do the holiday program. The last show is the Sunday matinee, Dec 20 at 2pm. The Baker Museum next door opens before the show.',range:['2026-12-20','2026-12-20'],rangeMsg:'Last show is Sunday Dec 20 at 2pm'},
 {id:'depot',name:'Naples Depot Museum',img:'depot',tags:['rain'],time:'1 hour',where:'5th Ave S at 10th St',blurb:'A 1927 train station with exhibits on rail, the Everglades and early Naples. Small, cheap, good for a downpour.'},
 {id:'palm',name:'Palm Cottage and Old Naples',img:'palm',tags:['cool'],time:'1 to 2 hours',where:'12th Ave S',blurb:'An 1895 cottage built with shell mortar, run by the historical society, then a walk past the old houses to the beach.',note:'Check tour times.'},
 {id:'crab',name:'Stone crab dinner',img:'crab2',tags:['night','rain'],time:'Evening',where:'Any good fish house',blurb:'Cold cracked claws with mustard sauce. The season runs mid-October through April, so late December is prime.'},
@@ -204,9 +209,58 @@ const A=[
 {id:'movie',name:'Movie and Chinese food',img:'svg:movie',tags:['rain','night'],time:'Evening',where:'Anywhere open',blurb:'The Christmas classic, a night early. A good fallback for a rainy evening.'}
 ];
 const TAG={sun:'Sunny',cool:'Cool or breezy',rain:'Rainy',night:'Evening'};
-const NOTES={'2026-12-19':'Fly down from PVD','2026-12-24':'Christmas Eve · Jeremy flies home','2026-12-25':'Christmas · Lorrie, Andrew and Adam fly home'};
+const NOTES={'2026-12-19':'Land at 7, then dinner','2026-12-24':'Christmas Eve · Jeremy flies home','2026-12-25':'Christmas · Lorrie, Andrew and Adam fly home'};
 const CREDIT={beach:'Naples_FL_pier_seen_from_8th_Avenue_Beach_at_sunset.jpg',clam:'Sunset_at_Clam_Pass_Beach,_Naples_FL.jpg',delnor:'Delnor-Wiggins_SP_beach01.jpg',barefoot:'BarefootBeachFL.jpg',keew:"DSC03623_Keeywaydin_Island's_public_beach.JPG",kayak:'Flamingo_-_Inland_Waterway,_1,_NPSPhoto,_R._Cammauf_(9258234538).jpg',dolphin2:'Little_Toot_Dolphin_Tour_2016_-_panoramio.jpg',tenk2:'Indian_Key_Pass_Ten_Thousand_Islands_Area.jpg',air:'Airboating_1,_Everglades,_FL,_jjron_31.03.2012.jpg',cork:'Corkscrew_-_bald_cypresses.jpg',garden:'Lake_-_Naples_Botanical_Garden_-_Naples,_Florida_-_DSC09949.jpg',zoo:'Giraffes_at_naples_zoo.jpg',fifth:'5th_Ave,_Naples_-_panoramio.jpg',fifth2:'Naples_FL_HD05.jpg',tin:'Tin_City,_Naples_(49417605872).jpg',revs:'Revs_(48853383673).jpg',depot:'Naples_FL_SCL_depot01.jpg',palm:'Palm_Cottage_in_Naples.jpeg',crab2:'2017_Sarasota_Mar_Vista_Stone_Crab_1_FRD_6870.jpg',pickle:'Aerial_Pickleball_Courts.jpg',golf:'2nd_hole_at_Osprey_Point_Golf_Course.jpg',tiger:'Brown_Pelican_(51815929835).jpg'};
 const byId=Object.fromEntries(A.map(a=>[a.id,a]));
+let WX={"u":"2026-12-19T13:36:13+00:00","h":[["2026-12-19T10",65,1,12,"Mostly Sunny"],["2026-12-19T11",67,0,13,"Mostly Sunny"],["2026-12-19T12",70,0,14,"Partly Sunny"],["2026-12-19T13",69,0,15,"Partly Sunny"],["2026-12-19T14",69,0,16,"Mostly Cloudy"],["2026-12-19T15",69,0,16,"Partly Sunny"],["2026-12-19T16",67,0,15,"Partly Sunny"],["2026-12-19T17",64,0,13,"Partly Sunny"],["2026-12-19T18",62,0,12,"Partly Cloudy"],["2026-12-19T19",65,0,10,"Partly Cloudy"],["2026-12-19T20",63,0,10,"Mostly Cloudy"],["2026-12-19T21",62,0,10,"Partly Cloudy"],["2026-12-19T22",60,0,9,"Partly Cloudy"],["2026-12-19T23",58,0,9,"Partly Cloudy"],["2026-12-20T00",57,0,9,"Partly Cloudy"],["2026-12-20T01",55,0,9,"Mostly Cloudy"],["2026-12-20T02",54,0,8,"Mostly Cloudy"],["2026-12-20T03",53,0,8,"Mostly Cloudy"],["2026-12-20T04",52,0,8,"Mostly Cloudy"],["2026-12-20T05",52,0,7,"Mostly Cloudy"],["2026-12-20T06",51,0,7,"Partly Sunny"],["2026-12-20T07",51,0,7,"Mostly Cloudy"],["2026-12-20T08",52,0,8,"Partly Sunny"],["2026-12-20T09",55,0,8,"Partly Sunny"],["2026-12-20T10",57,0,8,"Mostly Sunny"],["2026-12-20T11",60,0,9,"Mostly Sunny"],["2026-12-20T12",63,0,9,"Partly Sunny"],["2026-12-20T13",65,0,9,"Partly Sunny"],["2026-12-20T14",68,0,9,"Partly Sunny"],["2026-12-20T15",69,0,9,"Mostly Cloudy"],["2026-12-20T16",69,0,8,"Mostly Cloudy"],["2026-12-20T17",69,0,8,"Mostly Cloudy"],["2026-12-20T18",66,0,7,"Mostly Cloudy"],["2026-12-20T19",67,0,7,"Mostly Cloudy"],["2026-12-20T20",66,0,7,"Mostly Cloudy"],["2026-12-20T21",65,0,7,"Mostly Cloudy"],["2026-12-20T22",64,0,6,"Mostly Cloudy"],["2026-12-20T23",63,0,6,"Mostly Cloudy"],["2026-12-21T00",63,0,6,"Mostly Cloudy"],["2026-12-21T01",63,0,6,"Mostly Cloudy"],["2026-12-21T02",62,0,6,"Mostly Cloudy"],["2026-12-21T03",62,0,6,"Mostly Cloudy"],["2026-12-21T04",62,0,6,"Mostly Cloudy"],["2026-12-21T05",61,0,6,"Mostly Cloudy"],["2026-12-21T06",61,0,6,"Mostly Cloudy"],["2026-12-21T07",61,0,6,"Mostly Cloudy"],["2026-12-21T08",62,0,7,"Mostly Cloudy"],["2026-12-21T09",64,0,7,"Mostly Cloudy"],["2026-12-21T10",66,0,8,"Mostly Cloudy"],["2026-12-21T11",68,0,9,"Mostly Cloudy"],["2026-12-21T12",70,0,9,"Mostly Cloudy"],["2026-12-21T13",72,1,9,"Mostly Cloudy"],["2026-12-21T14",73,1,9,"Mostly Cloudy"],["2026-12-21T15",73,1,8,"Mostly Cloudy"],["2026-12-21T16",73,1,8,"Mostly Cloudy"],["2026-12-21T17",72,1,8,"Mostly Cloudy"],["2026-12-21T18",72,1,7,"Mostly Cloudy"],["2026-12-21T19",71,11,7,"Cloudy"],["2026-12-21T20",70,11,7,"Mostly Cloudy"],["2026-12-21T21",69,11,7,"Mostly Cloudy"],["2026-12-21T22",68,11,7,"Mostly Cloudy"],["2026-12-21T23",67,11,7,"Mostly Cloudy"],["2026-12-22T00",67,11,7,"Mostly Cloudy"],["2026-12-22T01",67,6,7,"Mostly Cloudy"],["2026-12-22T02",67,6,7,"Mostly Cloudy"],["2026-12-22T03",66,6,7,"Mostly Cloudy"],["2026-12-22T04",66,6,7,"Mostly Cloudy"],["2026-12-22T05",66,6,7,"Mostly Cloudy"],["2026-12-22T06",66,6,8,"Partly Sunny"],["2026-12-22T07",66,16,8,"Slight Chance Rain Showers"],["2026-12-22T08",68,16,8,"Slight Chance Rain Showers"],["2026-12-22T09",70,16,9,"Slight Chance Rain Showers"],["2026-12-22T10",72,16,9,"Slight Chance Rain Showers"],["2026-12-22T11",74,16,10,"Slight Chance Rain Showers"],["2026-12-22T12",77,16,12,"Slight Chance Rain Showers"],["2026-12-22T13",78,21,12,"Slight Chance Showers And Thunderstorms"],["2026-12-22T14",78,21,12,"Slight Chance Showers And Thunderstorms"],["2026-12-22T15",78,21,10,"Slight Chance Showers And Thunderstorms"],["2026-12-22T16",77,21,10,"Slight Chance Showers And Thunderstorms"],["2026-12-22T17",77,21,10,"Slight Chance Showers And Thunderstorms"],["2026-12-22T18",76,21,9,"Slight Chance Showers And Thunderstorms"],["2026-12-22T19",74,16,8,"Slight Chance Rain Showers"],["2026-12-22T20",74,16,8,"Slight Chance Rain Showers"],["2026-12-22T21",73,16,8,"Slight Chance Rain Showers"],["2026-12-22T22",73,16,8,"Slight Chance Rain Showers"],["2026-12-22T23",73,16,8,"Slight Chance Rain Showers"],["2026-12-23T00",72,16,8,"Slight Chance Rain Showers"],["2026-12-23T01",72,11,8,"Partly Cloudy"],["2026-12-23T02",72,11,8,"Partly Cloudy"],["2026-12-23T03",72,11,9,"Partly Cloudy"],["2026-12-23T04",72,11,9,"Partly Cloudy"],["2026-12-23T05",72,11,9,"Partly Cloudy"],["2026-12-23T06",72,11,10,"Mostly Sunny"],["2026-12-23T07",72,7,10,"Mostly Sunny"],["2026-12-23T08",73,7,12,"Mostly Sunny"],["2026-12-23T09",74,7,12,"Mostly Sunny"],["2026-12-23T10",76,7,13,"Mostly Sunny"],["2026-12-23T11",78,7,14,"Mostly Sunny"],["2026-12-23T12",79,7,15,"Mostly Sunny"],["2026-12-23T13",80,5,15,"Sunny"],["2026-12-23T14",80,5,15,"Sunny"],["2026-12-23T15",80,5,14,"Sunny"],["2026-12-23T16",80,5,13,"Sunny"],["2026-12-23T17",79,5,12,"Sunny"],["2026-12-23T18",78,5,10,"Mostly Clear"],["2026-12-23T19",77,13,9,"Mostly Clear"],["2026-12-23T20",76,13,8,"Mostly Clear"],["2026-12-23T21",76,13,8,"Mostly Clear"],["2026-12-23T22",75,13,8,"Mostly Clear"],["2026-12-23T23",75,13,8,"Mostly Clear"],["2026-12-24T00",74,13,9,"Mostly Clear"],["2026-12-24T01",74,15,9,"Slight Chance Rain Showers"],["2026-12-24T02",74,15,9,"Slight Chance Rain Showers"],["2026-12-24T03",74,15,10,"Slight Chance Rain Showers"],["2026-12-24T04",74,15,10,"Slight Chance Rain Showers"],["2026-12-24T05",74,15,10,"Slight Chance Rain Showers"],["2026-12-24T06",74,15,10,"Slight Chance Rain Showers"],["2026-12-24T07",74,22,10,"Slight Chance Showers And Thunderstorms"],["2026-12-24T08",75,22,12,"Slight Chance Showers And Thunderstorms"],["2026-12-24T09",77,22,13,"Slight Chance Showers And Thunderstorms"],["2026-12-24T10",78,22,14,"Slight Chance Showers And Thunderstorms"],["2026-12-24T11",79,22,15,"Slight Chance Showers And Thunderstorms"],["2026-12-24T12",79,22,15,"Slight Chance Showers And Thunderstorms"],["2026-12-24T13",79,34,15,"Chance Showers And Thunderstorms"],["2026-12-24T14",79,34,15,"Chance Showers And Thunderstorms"],["2026-12-24T15",79,34,15,"Chance Showers And Thunderstorms"],["2026-12-24T16",79,34,14,"Chance Showers And Thunderstorms"],["2026-12-24T17",78,34,13,"Chance Showers And Thunderstorms"],["2026-12-24T18",76,34,10,"Chance Showers And Thunderstorms"],["2026-12-24T19",75,60,9,"Showers And Thunderstorms Likely"],["2026-12-24T20",74,60,9,"Showers And Thunderstorms Likely"],["2026-12-24T21",74,60,9,"Showers And Thunderstorms Likely"],["2026-12-24T22",74,60,10,"Showers And Thunderstorms Likely"],["2026-12-24T23",74,60,10,"Showers And Thunderstorms Likely"],["2026-12-25T00",74,60,12,"Showers And Thunderstorms Likely"],["2026-12-25T01",73,62,12,"Rain Showers Likely"],["2026-12-25T02",71,62,13,"Rain Showers Likely"],["2026-12-25T03",70,62,14,"Rain Showers Likely"],["2026-12-25T04",68,62,15,"Rain Showers Likely"],["2026-12-25T05",67,62,16,"Rain Showers Likely"],["2026-12-25T06",67,62,16,"Rain Showers Likely"],["2026-12-25T07",67,40,17,"Chance Rain Showers"],["2026-12-25T08",67,40,18,"Chance Rain Showers"],["2026-12-25T09",66,40,20,"Chance Rain Showers"],["2026-12-25T10",66,40,20,"Chance Rain Showers"],["2026-12-25T11",66,40,18,"Chance Rain Showers"],["2026-12-25T12",67,40,18,"Chance Rain Showers"],["2026-12-25T13",67,35,17,"Chance Rain Showers"],["2026-12-25T14",67,35,17,"Chance Rain Showers"],["2026-12-25T15",67,35,18,"Chance Rain Showers"],["2026-12-25T16",66,35,18,"Chance Rain Showers"],["2026-12-25T17",65,35,17,"Chance Rain Showers"],["2026-12-25T18",63,35,15,"Chance Rain Showers"],["2026-12-25T19",62,16,14,"Slight Chance Rain Showers"],["2026-12-25T20",61,16,13,"Slight Chance Rain Showers"],["2026-12-25T21",61,16,13,"Slight Chance Rain Showers"]]};
+
+const BINS=[['overnight',0,6],['morning',6,12],['afternoon',12,18],['evening',18,24]];
+let FC={};
+function buildFC(){
+  FC={};const by={};
+  for(const [t,temp,p,w,sf] of WX.h){const k=t.slice(0,10),hr=+t.slice(11,13);(by[k]=by[k]||[]).push({hr,temp,p,w,sf})}
+  for(const k in by){
+    const H=by[k],day=H.filter(h=>h.hr>=7&&h.hr<=19);
+    const hi=Math.max(...(day.length?day:H).map(h=>h.temp));
+    const nk=Object.keys(by).find(x=>x>k);const lo=Math.min(...H.filter(h=>h.hr>=18).concat(nk?by[nk].filter(h=>h.hr<7):[]).map(h=>h.temp).concat(H.length<6?[Infinity]:[]));
+    const bins={};for(const [n,a,b] of BINS){const hs=H.filter(h=>h.hr>=a&&h.hr<b);if(hs.length)bins[n]={p:Math.max(...hs.map(h=>h.p)),th:hs.some(h=>h.p>=30&&/thunder/i.test(h.sf))}}
+    const cnt={};for(const h of (day.length?day:H)){const c=h.sf.replace(/^(Slight )?Chance (of )?/i,'').replace(/ then .*/i,'');if(!/rain|shower|thunder|storm/i.test(c))cnt[c]=(cnt[c]||0)+1}
+    const sky=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0]?.[0]||'';
+    const wmax=Math.max(...H.map(h=>h.w));
+    FC[k]={hi,lo:isFinite(lo)?lo:null,bins,sky,wmax};
+  }
+}
+function rainText(f){
+  const parts=[];let th=false,max=0;
+  for(const [n] of BINS){const b=f.bins[n];if(!b)continue;max=Math.max(max,b.p);if(b.p>=30){th=th||b.th;parts.push({lk:b.p>=55,when:n==='overnight'?'overnight':'in the '+n,p:b.p})}}
+  if(parts.length){const w=th?'storms':'showers',W=w[0].toUpperCase()+w.slice(1);
+    const t=parts.map((x,i)=>i===0?(x.lk?`${W} likely ${x.when} (${x.p}%)`:`Chance of ${w} ${x.when} (${x.p}%)`):`${x.lk?'likely':'chance'} ${x.when} (${x.p}%)`).join(', ');
+    return {t,dry:false}}
+  if(max>=20)return {t:`Slight chance of a shower (${max}%)`,dry:false};
+  return {t:'Dry',dry:true};
+}
+function fcHTML(k){
+  const f=FC[k];if(!f)return '<p class="fc">Forecast not out yet</p>';
+  const r=rainText(f);const wind=f.wmax>=20?'Windy':f.wmax>=15?'Breezy':'';
+  return `<p class="fc"><span class="hi">${f.hi}°${f.lo!=null?' / '+f.lo+'°':''}</span>${f.sky?`<span>${esc(f.sky)}</span>`:''}<span class="rn ${r.dry?'dry':''}">${esc(r.t)}</span>${wind?`<span>${wind}</span>`:''}</p>`;
+}
+function wxWarn(a,k){
+  const f=FC[k];if(!f||a.tags.includes('rain'))return '';
+  const day=Math.max(f.bins.morning?.p||0,f.bins.afternoon?.p||0),eve=f.bins.evening?.p||0;
+  if(a.tags.includes('night')&&!a.tags.includes('sun')&&eve>=55)return `Rain likely that evening (${eve}%)`;
+  if(!a.tags.includes('night')&&day>=55)return `Rain likely that day (${day}%)`;
+  return '';
+}
+function wxStamp(){const d=new Date(WX.u);return 'Forecast: National Weather Service, updated '+d.toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit',timeZone:'America/New_York'})+' ET'}
+async function liveWX(){
+  try{
+    const r=await fetch('https://api.weather.gov/gridpoints/MFL/45,60/forecast/hourly',{headers:{Accept:'application/geo+json'}});
+    if(!r.ok)return;const d=(await r.json()).properties;
+    const h=d.periods.map(p=>[p.startTime.slice(0,13),p.temperature,(p.probabilityOfPrecipitation||{}).value||0,+(String(p.windSpeed).match(/\d+/g)||[0]).pop(),p.shortForecast]);
+    if(h.length){WX={u:d.updateTime||d.generatedAt||new Date().toISOString(),h};buildFC();renderDays()}
+  }catch(e){}
+}
+buildFC();
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pic=a=>a.img.startsWith('svg:')?SVG[a.img.slice(4)]:`<img src="img/${a.img}.webp" alt="" loading="lazy" draggable="false">`;
@@ -221,7 +275,7 @@ function warn(a,k){
   const dow=new Date(k+'T12:00:00').getDay();
   if(a.dow&&!a.dow.includes(dow))return a.dowMsg;
   if(a.range&&(k<a.range[0]||k>a.range[1]))return a.rangeMsg;
-  return '';
+  return wxWarn(a,k);
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function useCount(id){let c=0;for(const k of keys())c+=(S.plan[k]||[]).filter(x=>x===id).length;return c}
@@ -238,8 +292,8 @@ function renderBank(){
 }
 function renderDays(){
   const ks=keys();
-  $('#days').innerHTML=ks.map(k=>{const items=S.plan[k]||[];return `<div class="day" data-k="${k}">
-    <h3>${dlab(k)}${NOTES[k]?`<small>${NOTES[k]}</small>`:''}</h3>
+  $('#days').innerHTML=`<p class="wxsrc">${esc(wxStamp())}</p>`+ks.map(k=>{const items=S.plan[k]||[];return `<div class="day" data-k="${k}">
+    <h3>${dlab(k)}${NOTES[k]?`<small>${NOTES[k]}</small>`:''}</h3>${fcHTML(k)}
     <div class="drop">${items.length?items.map((id,i)=>{const a=byId[id];if(!a)return '';const w=warn(a,k);return `<div class="item" data-drag="day" data-id="${id}" data-k="${k}" data-i="${i}">
       <div class="t">${pic(a)}</div><div><b>${esc(a.name)}</b>${w?`<span class="w">${esc(w)}</span>`:`<span class="m">${esc(a.time)}</span>`}</div>
       <button class="x" data-rm="${k}|${i}" aria-label="Remove ${esc(a.name)}">×</button></div>`}).join(''):'<div class="ph0">Drop activities here</div>'}</div></div>`}).join('')+
@@ -373,7 +427,7 @@ $('#credits').innerHTML=[...new Set(Object.values(CREDIT))].map(f=>`<li>${esc(f.
 function start(data){
   if(data&&data.plan)S=Object.assign(S,data);
   else{try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.plan)S=Object.assign(S,s)}catch(e){}}
-  render();
+  render();liveWX();
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
