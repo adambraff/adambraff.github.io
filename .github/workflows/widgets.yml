@@ -1,0 +1,53 @@
+# Refreshes the data behind Adam's iPhone widgets (MABEL portfolio, Crime near home,
+# Contest countdown). Writes tools/widgets/*.json, which the widgets fetch themselves,
+# so no Claude scheduled task is needed. Commits only when a number changed.
+name: Widget data
+
+on:
+  schedule:
+    - cron: '17 11 * * *'   # about 6:17 AM ET, after the 5:45 MABEL price pull
+    - cron: '17 23 * * *'   # about 6:17 PM ET
+  workflow_dispatch:         # "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: widget-data
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/widgets
+            tools/mabel
+            tools/crime-map
+            tools/contest-tracker
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Fetch the last 7 days of city data
+        run: |
+          S=$(date -u -d '7 days ago' +%F)
+          curl -sSf --retry 3 -o "$RUNNER_TEMP/city.json" \
+            "https://data.providenceri.gov/resource/rz3y-pz8v.json?\$select=case_number,location,arrest_date,offense_desc,statute_desc&\$where=arrest_date>='${S}T00:00:00'&\$limit=50000"
+
+      - name: Build the widget files
+        run: node tools/widgets/build.mjs "$RUNNER_TEMP/city.json"
+
+      - name: Commit if anything changed
+        if: always()
+        run: |
+          git add tools/widgets/*.json
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Widget data $(date -u +%F)"
+          git pull --rebase
+          git push
