@@ -1,1 +1,107 @@
-{"at": "2026-12-22T14:08:29Z", "asof": "2026-12-22T10:46:01Z", "paper": {"pnl": 2596.16, "staked": 17788.97, "open": 42, "resolved": 51}, "real": {"pnl": 11.56, "staked": 191.61, "open": 11, "resolved": 5}, "history": [515.93, 350.32, -1116.37, -276.98, 703.23, 2260.21, 1861.54, 1297.74, 1344.15, 1521.38, 1616.48, 1475.5, 980.85, 943.85, 1046.92, 599, 1114.3, 819.49, 705.84, 437.7, 392.38, 605.76, 466.21, 519.01, 2768.8, 2599.45, 2645.95, 2722.71, 2582.11, 2596.16], "books": [{"name": "Washington", "pnl": 1880.02, "staked": 3070.05, "open": 3, "resolved": 11}, {"name": "Conflict", "pnl": 1073.39, "staked": 1442.7, "open": 6, "resolved": 2}, {"name": "Foreign politics", "pnl": 269.45, "staked": 1415.03, "open": 6, "resolved": 6}, {"name": "Culture", "pnl": 90.48, "staked": 3802.31, "open": 10, "resolved": 7}, {"name": "Courts", "pnl": -73.13, "staked": 1018.44, "open": 6, "resolved": 0}, {"name": "US elections", "pnl": -106.02, "staked": 208.65, "open": 7, "resolved": 0}, {"name": "Central banks", "pnl": -210.27, "staked": 4636.02, "open": 4, "resolved": 17}, {"name": "Business", "pnl": -327.77, "staked": 2195.77, "open": 0, "resolved": 8}], "url": "https://adambraff.github.io/tools/mabel/#book"}
+{
+ "at": "2026-12-23T17:56:08Z",
+ "asof": "2026-12-23T10:45:48Z",
+ "paper": {
+  "pnl": 2539.31,
+  "staked": 17788.97,
+  "open": 42,
+  "resolved": 51
+ },
+ "real": {
+  "pnl": 10.32,
+  "staked": 191.61,
+  "open": 11,
+  "resolved": 5
+ },
+ "history": [
+  350.32,
+  -1116.37,
+  -276.98,
+  703.23,
+  2260.21,
+  1861.54,
+  1297.74,
+  1344.15,
+  1521.38,
+  1616.48,
+  1475.5,
+  980.85,
+  943.85,
+  1046.92,
+  599,
+  1114.3,
+  819.49,
+  705.84,
+  437.7,
+  392.38,
+  605.76,
+  466.21,
+  519.01,
+  2768.8,
+  2599.45,
+  2645.95,
+  2722.71,
+  2582.11,
+  2607.56,
+  2539.31
+ ],
+ "books": [
+  {
+   "name": "Washington",
+   "pnl": 1828.31,
+   "staked": 3070.05,
+   "open": 3,
+   "resolved": 11
+  },
+  {
+   "name": "Conflict",
+   "pnl": 1073.39,
+   "staked": 1442.7,
+   "open": 6,
+   "resolved": 2
+  },
+  {
+   "name": "Foreign politics",
+   "pnl": 270.18,
+   "staked": 1415.03,
+   "open": 6,
+   "resolved": 6
+  },
+  {
+   "name": "Culture",
+   "pnl": 48.94,
+   "staked": 3802.31,
+   "open": 10,
+   "resolved": 7
+  },
+  {
+   "name": "Courts",
+   "pnl": -59.31,
+   "staked": 1018.44,
+   "open": 6,
+   "resolved": 0
+  },
+  {
+   "name": "US elections",
+   "pnl": -104.1,
+   "staked": 208.65,
+   "open": 7,
+   "resolved": 0
+  },
+  {
+   "name": "Central banks",
+   "pnl": -190.35,
+   "staked": 4636.02,
+   "open": 4,
+   "resolved": 17
+  },
+  {
+   "name": "Business",
+   "pnl": -327.77,
+   "staked": 2195.77,
+   "open": 0,
+   "resolved": 8
+  }
+ ],
+ "url": "https://adambraff.github.io/tools/mabel/#book"
+}
