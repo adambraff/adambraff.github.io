@@ -1,25 +1,16 @@
 {
- "at": "2026-12-23T17:56:09Z",
+ "at": "2026-12-24T03:14:20Z",
  "days": 7,
- "within1": 18,
+ "within1": 15,
  "within025": 0,
- "high": 1,
+ "high": 0,
  "bands": [
   0,
-  6,
-  12
+  5,
+  10
  ],
  "newest": "2026-12-23",
  "top": [
-  {
-   "offense": "Burglary",
-   "place": "300 Hope St",
-   "dist": 0.69,
-   "date": "2026-12-16",
-   "high": true,
-   "dx": -0.32,
-   "dy": 0.59
-  },
   {
    "offense": "Larceny, Building",
    "place": "Wayland Ave",
@@ -28,15 +19,6 @@
    "high": false,
    "dx": 0.36,
    "dy": 0.16
-  },
-  {
-   "offense": "Weapons",
-   "place": "300 Hope St",
-   "dist": 0.69,
-   "date": "2026-12-16",
-   "high": false,
-   "dx": -0.32,
-   "dy": 0.59
   },
   {
    "offense": "Assault, Simple",
@@ -75,13 +57,31 @@
    "dy": -0.36
   },
   {
-   "offense": "Vandalism",
-   "place": "East Dr",
-   "dist": 0.36,
-   "date": "2026-12-16",
+   "offense": "Larceny, Motor",
+   "place": "George M Cohan",
+   "dist": 0.56,
+   "date": "2026-12-22",
    "high": false,
-   "dx": 0,
-   "dy": -0.36
+   "dx": -0.1,
+   "dy": -0.55
+  },
+  {
+   "offense": "Assault, Simple",
+   "place": "300 Hope St",
+   "dist": 0.69,
+   "date": "2026-12-22",
+   "high": false,
+   "dx": -0.32,
+   "dy": 0.59
+  },
+  {
+   "offense": "Larceny, Other",
+   "place": "100 Transit St",
+   "dist": 0.44,
+   "date": "2026-12-22",
+   "high": false,
+   "dx": -0.05,
+   "dy": -0.41
   }
  ],
  "url": "https://adambraff.github.io/tools/crime-map/?days=7"
