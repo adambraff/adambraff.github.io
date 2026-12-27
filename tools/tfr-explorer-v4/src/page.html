@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fewer babies: a fertility rate explorer</title>
+<meta name="description" content="See what falling fertility does to a country, test eight explanations against the data, and try to beat the UN’s forecast.">
+<style>
+@font-face{font-family:Any;src:url(data:font/woff2;base64,__ANY__) format("woff2");font-weight:100 900;font-stretch:50% 150%}
+@font-face{font-family:Atk;src:url(data:font/woff2;base64,__ATK__) format("woff2");font-weight:200 800}
+:root{--pink:#D6336C;--blue:#0080A3;--ink:#12313F;--soft:#4C6570;--blush:#FBDDE6;--mint:#CFEDEA;--deep:#0A4254;--line:#C5D3D8}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 18px/1.55 Atk,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2{font-family:Any,Impact,sans-serif;font-weight:850;line-height:.98;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(30px,4.3vw,58px);font-stretch:82%;max-width:20ch;min-height:1.96em}
+p{max-width:62ch;text-wrap:pretty}
+a{color:inherit;text-underline-offset:3px}
+b{font-weight:700}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+section{padding:clamp(56px,8vw,112px) 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.side{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(28px,5vw,72px);align-items:start}
+.stack>*+*{margin-top:18px}
+.small{font-size:15px;line-height:1.5;color:var(--soft)}
+.hem{height:26px;background:repeating-linear-gradient(90deg,var(--pink) 0 12px,#fff 12px 20px,var(--blue) 20px 32px,#fff 32px 40px)}
+/* blanket */
+#hero{position:relative;padding:0;height:min(100svh,980px);min-height:660px;overflow:hidden}
+#cloth{position:absolute;inset:0 0 44px;width:100%;height:calc(100% - 44px);display:block;touch-action:pan-y;cursor:crosshair}
+#years{position:absolute;left:0;right:0;bottom:0;height:44px;background:#fff;border-top:2px dashed var(--ink);font-weight:600;font-size:16px}
+#years span{position:absolute;top:9px;transform:translateX(-50%);white-space:nowrap}
+#today{position:absolute;top:0;bottom:44px;width:0;border-left:3px dashed var(--ink);pointer-events:none}
+.label{background:#fff;padding:26px 30px 28px;position:relative;box-shadow:0 1px 0 rgba(18,49,63,.35),0 14px 26px -12px rgba(18,49,63,.55)}
+.label:before{content:"";position:absolute;inset:7px;border:2px dashed var(--line);pointer-events:none}
+#hero .label{padding-top:34px;position:absolute;left:clamp(14px,4vw,56px);bottom:84px;width:min(590px,calc(100vw - 28px))}
+h1{font-size:clamp(52px,7.4vw,104px);line-height:.86;margin-bottom:16px;transition:font-stretch .25s}
+#tip{position:absolute;top:18px;background:var(--ink);color:#fff;padding:6px 12px;font-weight:600;font-size:16px;pointer-events:none;transform:translateX(-50%);white-space:nowrap;opacity:0}
+/* wristband */
+.band{display:inline-flex;align-items:center;gap:12px;background:var(--mint);border-radius:40px;padding:3px 16px 3px 14px;border:1.5px solid var(--blue);max-width:100%}
+.band:before{content:"";width:11px;height:11px;border-radius:50%;background:#fff;border:1.5px solid var(--blue);box-shadow:17px 0 0 -1.5px #fff,17px 0 0 0 var(--blue);margin-right:17px;flex:none}
+.band select{font:700 18px Atk,sans-serif;color:var(--ink);background:none;border:0;height:42px;min-width:0;max-width:100%;cursor:pointer}
+/* controls */
+.ctl{display:block;position:relative}
+.ctl>span{display:flex;justify-content:space-between;gap:16px;font-weight:600;font-size:17px}
+.ctl output{font:800 24px/1 Any;font-stretch:90%;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;cursor:pointer;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:8px;background:repeating-linear-gradient(90deg,var(--ink) 0 10px,transparent 10px 16px) center/100% 3px no-repeat}
+input[type=range]::-moz-range-track{height:3px;background:repeating-linear-gradient(90deg,var(--ink) 0 10px,transparent 10px 16px)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-12px;border-radius:50%;background:radial-gradient(circle,#fff 0 4px,var(--ink) 4.8px 7px,var(--pink) 7.8px);border:2px solid var(--ink)}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:radial-gradient(circle,#fff 0 4px,var(--ink) 4.8px 7px,var(--pink) 7.8px);border:2px solid var(--ink)}
+button{font:700 17px Atk,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);min-height:46px;padding:8px 20px;cursor:pointer}
+button.go,button[aria-pressed=true]{background:var(--ink);color:#fff}
+button:hover{background:var(--blush);color:var(--ink)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#futH{font-size:clamp(28px,3.6vw,48px);max-width:24ch}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:Atk,sans-serif;font-size:16px;fill:var(--ink)}
+svg .big{font-weight:700}
+canvas.dots{width:100%;height:500px;display:block}
+.babies{display:grid;gap:14px}
+.babies>div{display:grid;grid-template-columns:128px 1fr;gap:16px;align-items:start}
+.babies strong{font:850 40px/.9 Any;font-stretch:80%;display:block}
+.babies .kids{display:flex;flex-wrap:wrap;gap:3px}
+.babies svg{width:19px;height:27px;flex:none}
+#delay{background:var(--blush)}
+#game .label .small{color:var(--soft)}#game button.go{background:var(--pink);border-color:var(--pink);color:#fff}#game button.go:hover{background:#fff;color:var(--ink)}
+#game .label{color:var(--ink);padding:26px 22px 20px}
+#game .label .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:0 10px}
+#game .label h3{font:850 34px/1 Any;font-stretch:85%}
+#gsvg{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#game .side,#game .wrap{grid-template-rows:auto 1fr;row-gap:24px}.g3{grid-column:2;grid-row:1/3}
+#gres{font-size:20px;font-weight:600}
+#game :focus-visible{outline-color:#fff}#game .label :focus-visible{outline-color:var(--pink)}
+#gap{background:var(--mint)}
+.toggles{display:grid;gap:10px}
+.toggles button{display:flex;justify-content:space-between;width:100%;text-align:left}
+.rib{margin-top:26px}.rib p{font-weight:700;margin-bottom:6px}
+.rib .r{display:grid;grid-template-columns:62px 1fr;align-items:center;margin-bottom:4px;font-size:15px}
+.rib .bar{display:flex;gap:2px;height:34px}
+.rib .bar i{font-style:normal;font-weight:600;font-size:14px;color:#fff;overflow:hidden;white-space:nowrap;padding:6px 7px;min-width:0}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;margin-top:6px}
+.key i{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px}
+.gapbars .g{margin-bottom:12px;font-weight:600}.gapbars span{display:flex;align-items:center;gap:10px;font-weight:700}
+.gapbars i{height:32px;background:var(--ink);transition:width .2s}
+details{border-top:2px dashed var(--ink);padding:16px 0}
+summary{font-weight:700;cursor:pointer;min-height:32px}
+details p,details li{margin-top:12px;max-width:74ch;font-size:16px}
+table{border-collapse:collapse;font-size:15px;margin-top:12px}td,th{text-align:right;padding:5px 12px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left;padding-left:0}
+.scroll{overflow-x:auto}
+.site-footer{display:flex;gap:22px;font-size:15px;color:var(--soft);padding:22px 0 40px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:860px){.two,.side{grid-template-columns:minmax(0,1fr)}h2{min-height:0}.g3{grid-column:1;grid-row:2}#game .wrap{grid-template-rows:auto}#game .label{padding:22px 12px 14px}#pyr text{font-size:23px}.babies>div>span{font-size:14px}#hero{min-height:720px}#hero .label{bottom:62px;padding:22px 22px 16px}.babies>div{grid-template-columns:92px 1fr}canvas.dots{height:430px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+#chap{position:sticky;top:0;z-index:20;background:#fff;border-bottom:2px dashed var(--ink)}
+#chap .wrap{display:flex;gap:clamp(10px,3vw,34px);overflow-x:auto;scrollbar-width:none}
+#chap a{font-weight:700;font-size:16px;text-decoration:none;padding:11px 0 9px;white-space:nowrap;border-bottom:5px solid transparent}
+#chap a[aria-current=true]{border-color:var(--pink)}
+section{scroll-margin-top:46px}
+h3{font:800 clamp(24px,2.5vw,34px)/1.08 Any;font-stretch:84%;max-width:30ch;text-wrap:balance}
+.scene{margin-top:clamp(56px,7vw,96px)}
+.seg{display:flex;flex-wrap:wrap}.seg button{margin:0 -2px -2px 0;padding:8px 14px;font-size:16px}
+.lead{font-size:20px;font-weight:600;line-height:1.42}
+.tbl{width:100%;font-variant-numeric:tabular-nums}.tbl td,.tbl th{padding:7px 8px}.tbl th{font-weight:600}
+.act{padding-bottom:clamp(56px,8vw,112px)}.act h2{max-width:24ch;min-height:0}
+.act2{background:var(--blush)}.act3{background:var(--deep);color:#fff}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.chips button{text-align:left;min-height:64px;line-height:1.2}
+.chips button:disabled{opacity:.5;cursor:default}
+.how{border-top:0;border-bottom:2px dashed var(--line);padding:12px 0;margin-top:22px}.how summary{font-size:16px}
+.ladder button{display:block;width:100%;text-align:left;margin-bottom:-2px}
+.checks{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:16px}.checks label{display:flex;align-items:center;gap:7px;min-height:36px}.checks input{width:20px;height:20px;accent-color:var(--pink)}
+.nums{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:0 8px}.nums label{font-size:14px}.nums input{width:100%;font:700 16px Atk;padding:6px;border:2px solid var(--ink);color:var(--ink)}
+svg [data-k]{cursor:pointer}
+.act3 .small{color:#CFE3E8}.act3 a{color:#fff}.act3 svg text{fill:#fff}#game svg text{fill:var(--ink)}
+.act3 button{border-color:#fff;background:transparent;color:#fff}.act3 button.go,.act3 button[aria-pressed=true]{background:var(--pink);border-color:var(--pink)}.act3 button:hover{background:#fff;color:var(--ink)}
+.act3 .how{border-color:#fff}
+.warn{border-left:6px solid var(--pink);padding:4px 0 4px 14px}
+@media(max-width:860px){.chips{grid-template-columns:1fr 1fr}.nums{grid-template-columns:repeat(3,1fr)}.scene{margin-top:56px}#hero .label{bottom:58px}}
+</style></head><body><main>
+<section id="hero" aria-label="Births by year">
+<canvas id="cloth" role="img" tabindex="0" aria-label="Striped blanket"></canvas><div id="today"></div><div id="tip" role="status"></div>
+<div class="label stack"><h1 id="h1">Fewer babies</h1><p id="herotext"></p>
+<div class="band"><select id="country" aria-label="Country"></select></div>
+<label class="ctl"><span><span id="when"></span><output id="tfrOut"></output></span><input type="range" id="tfr" min="0.5" step="0.01" aria-label="Children per woman"></label>
+<p style="font-size:16px"><a href="#why">Why are we having fewer children?</a></p></div>
+<div id="years" aria-hidden="true"></div></section>
+<nav id="chap" aria-label="Chapters"><div class="wrap"><a href="#what">What changed?</a><a href="#why">Why?</a><a href="#uncertainty">Does insecurity delay births?</a><a href="#survey">US families</a><a href="#next">What comes next?</a></div></nav>
+
+<section id="what"><div class="wrap">
+<div class="two"><h2 id="futH"></h2><div class="stack"><p id="world"></p>
+<p>The fertility rate used here adds up births at every age in one year. It says how many children a woman would have if that year’s rates lasted her whole life.</p></div></div>
+<div class="two" style="margin-top:44px"><div><svg id="pyr" viewBox="0 0 600 560" role="img" aria-label="Population by age and sex"></svg>
+<div class="row" style="margin-top:8px;flex-wrap:nowrap"><button class="go" id="play">Play</button><label style="flex:1"><span class="sr">Year</span><input type="range" id="yr" min="2025" max="2100" step="5"></label></div></div>
+<div class="stack">
+<label class="ctl"><span>Children per woman<output id="tfrOut2"></output></span><input type="range" id="tfr2" min="0.5" step="0.01"></label>
+<div class="seg" id="ramp" role="group" aria-label="When the new rate starts"><button data-v="now">Starting now</button><button data-v="2040">Reached in 2040–45</button></div>
+<div id="migB"><p style="font-weight:600;margin-bottom:6px">Migration</p><div class="seg" id="migM" role="group" aria-label="Migration"><button data-v="un">As the UN projects</button><button data-v="zero">None</button><button data-v="rate">Set a rate</button></div>
+<label class="ctl" id="migR" style="margin-top:12px"><span>Net migrants a year per 1,000 residents<output id="migOut"></output></span><input type="range" id="mig" min="-10" max="20" step="0.5"></label>
+<p class="small" id="migT" style="margin-top:6px"></p></div>
+<button id="reset">Reset this country</button>
+<div class="scroll"><table class="tbl" id="ptab"></table></div></div></div>
+<div style="margin-top:36px"><svg id="tot" viewBox="0 0 720 270" role="img" aria-label="Total population to 2100"></svg></div>
+<details class="how"><summary>How we know</summary><div id="howP"></div></details>
+
+<div class="scene"><div class="two"><h3 id="cmpH"></h3><div class="stack"><p>South Korea, the United States and Niger get the same fertility rate and no migration. What differs is the age of the people they start with, and how many girls survive to have children of their own.</p>
+<div class="row"><div class="seg" id="cmpT"><button data-v="2.1">2.10 children each</button><button data-v="rep">Exact replacement</button></div><div class="seg" id="cmpR"><button data-v="now">Starting now</button><button data-v="2040">Reached in 2040–45</button></div></div></div></div>
+<svg id="cmp" viewBox="0 0 720 380" role="img" aria-label="Population of three countries, 2025 equals 100" style="margin-top:28px"></svg><p class="small" id="cmpN"></p></div>
+
+<div class="scene"><h3 id="genT"></h3><div class="babies" id="babies" style="margin-top:22px"></div><p class="small" id="genK" style="margin-top:12px"></p></div>
+</div></section>
+<div class="hem"></div>
+<section id="delay"><div class="wrap"><div class="two"><h2 id="delH"></h2><div class="stack"><p>When women wait longer to have children, births move into later years, and the yearly fertility rate falls even if every woman ends up with the same number.</p><p>Each row below is a group of women born in the same years, and each dot is one of their babies.</p>
+<div class="seg" id="dm"><button data-v="later">Later, same number</button><button data-v="catch">Later, then back</button><button data-v="fewer">Fewer children</button></div></div></div>
+<div class="side" style="margin-top:36px"><div class="stack"><label class="ctl"><span id="cL">Children each woman ends up with<output id="cOut"></output></span><input type="range" id="cfr" min="1" max="3" step="0.1"></label>
+<label class="ctl" id="rL"><span>Years older mothers get, per decade<output id="rOut"></output></span><input type="range" id="rate" min="0" max="3" step="0.1"></label><p class="lead" id="delTxt"></p></div>
+<canvas class="dots" id="dots" role="img" aria-label="Births by group of women and year, with the measured rate below"></canvas></div>
+<div class="side scene"><div class="stack"><h3 id="adjH"></h3><p>The hollow end is the 2023 rate. The solid end removes a rough estimate of the effect of mothers getting older from 2013 to 2023. The percentage is the share of the gap up to 2.1 that closes.</p>
+<div class="row"><button id="p72"></button><button id="p90"></button></div></div><svg id="adj" viewBox="0 0 720 470" role="img" aria-label="Reported and adjusted fertility rates"></svg></div>
+<details class="how"><summary>How we know</summary><p>If all ages shift together, the measured rate equals lifetime births times one minus the yearly rise in the average age at birth. Dividing by that factor gives the adjusted rate (Bongaarts and Feeney). The average age also moves when the mix of first and later births changes, so this is a sensitivity check and does not measure lifetime births.</p></details></div></section>
+
+<section id="why" class="act act2"><div class="wrap"><div class="two"><h2>Why are we having fewer children?</h2><div class="stack"><p>Many things changed while births fell, so almost any of them can be drawn next to fertility and look like the reason. The test is what happens when the comparison gets harder.</p><p>Pick up to three explanations you find convincing. You’ll come back to them at the end.</p></div></div>
+<div class="chips" id="chips" style="margin-top:28px"></div><p class="small" id="chipT" style="margin-top:12px;min-height:3em"></p>
+
+<div class="scene"><div class="two"><h3 id="allH"></h3><div class="stack"><p>Each row shows how fertility differs when that factor is one standard deviation higher. Lines are 95% ranges, and a solid dot means the range excludes zero. Choose a comparison and watch the rows move.</p>
+<div class="seg" id="smp"><button data-v="all">All countries</button><button data-v="oecd">30 richer countries</button></div></div></div>
+<div class="side" style="margin-top:28px"><div class="ladder" id="lad"></div><svg id="all" viewBox="0 0 720 470" role="img" aria-label="All explanations compared"></svg></div><p class="lead" id="allT" style="margin-top:14px"></p></div>
+
+<div class="scene"><h3 id="focH"></h3><div class="row" style="margin:18px 0"><label style="font-weight:600">Investigate <span class="band"><select id="foc" aria-label="Explanation"></select></span></label></div>
+<p id="focM"></p>
+<div class="two" style="margin-top:26px"><div><svg id="hist" viewBox="0 0 600 420" role="img" aria-label="Fertility and the chosen factor in one country"></svg><button id="else">What else changed?</button></div>
+<div class="stack"><p style="font-weight:600">What the comparison uses</p><div class="ladder" id="lad2"></div></div></div>
+<div class="side" style="margin-top:30px"><div class="stack"><p class="lead" id="coT"></p><p class="small" id="coD"></p><div id="ctlB"><p style="font-weight:600">Hold these fixed</p><div class="checks" id="ctl"></div></div><svg id="coS" viewBox="0 0 420 210" role="img" aria-label="Estimate and remaining variation"></svg></div>
+<svg id="sca" viewBox="0 0 720 440" role="img" aria-label="Scatterplot for the chosen comparison"></svg></div>
+<details class="how"><summary>How we know</summary><p id="focD"></p></details></div>
+
+<div class="scene"><div class="two"><h3 id="spH"></h3><p id="spT"></p></div><svg id="spec" viewBox="0 0 960 460" role="img" aria-label="Every model specification, sorted by estimate" style="margin-top:22px"></svg><p class="small">Each dot is one defensible set of controls. Select a dot to load it in the scatterplot above.</p></div>
+
+<div class="scene side"><div class="stack"><h3 id="magH"></h3><p>The black bar is the average change in fertility since 2008. The others are the change that each factor’s estimate implies, given how much the factor itself moved. These are associations. A hidden cause could make a factor look more or less important than it is.</p></div><svg id="mag" viewBox="0 0 720 470" role="img" aria-label="Actual change in fertility and the change implied by each factor"></svg></div>
+
+<div class="scene side"><div class="stack"><h3>None of these factors improves a five-year forecast</h3><p id="prT"></p></div><svg id="pred" viewBox="0 0 720 260" role="img" aria-label="Forecast errors by method"></svg></div>
+<details class="how"><summary>Which factors should be held fixed?</summary><svg id="dag" viewBox="0 0 720 240" role="img" aria-label="Insecurity can affect births directly, or through partnership and housing"></svg><p id="pathT"></p></details>
+</div></section>
+
+<section id="uncertainty"><div class="wrap"><div class="two"><h2>Does insecurity delay births?</h2><div class="stack"><p>Suppose the bond market suddenly gets nervous about the economy, and the extra interest that risky companies pay jumps by a point. If that insecurity makes couples wait, when would it show up in birth records?</p><p>A pregnancy takes about nine months, so births in the first few months were mostly conceived before the shock.</p></div></div>
+<svg id="ser" viewBox="0 0 960 400" role="img" aria-label="US birth rate and credit spread since 1968" style="margin-top:30px"></svg>
+<div class="side scene"><div class="stack"><h3 id="lpH"></h3><label class="ctl"><span>Your guess for the biggest drop<output id="gsO"></output></span><input type="range" id="gs" min="0" max="60" step="1" value="6"></label><button class="go" id="gsB">Show the births</button><p class="lead" id="lpT"></p>
+<div class="seg" id="ex"><button data-v="spread">Credit spread</button><button data-v="unemp">Unemployment</button><button data-v="epu">Policy news</button><button data-v="curve">Yield curve</button></div></div><svg id="lp" viewBox="0 0 720 430" role="img" aria-label="Change in births by month after the shock"></svg></div>
+<div class="two scene"><div><h3>The drop is there whichever crisis is left out</h3><svg id="omit" viewBox="0 0 600 330" role="img" aria-label="Estimates leaving out each crisis" style="margin-top:18px"></svg></div><div><h3 id="grH"></h3><svg id="grp" viewBox="0 0 600 330" role="img" aria-label="Response by birth order and age" style="margin-top:18px"></svg></div></div>
+<div class="side scene"><div class="stack"><h3>But it can’t explain the long decline</h3><p id="ctT"></p></div><svg id="contr" viewBox="0 0 720 380" role="img" aria-label="Actual change in births and the part traced to credit shocks"></svg></div>
+<details class="how"><summary>How we know</summary><div id="howM"></div></details></div></section>
+<div class="hem"></div>
+<section id="survey" style="background:var(--mint)"><div class="wrap"><div class="two"><h2>In the US, the big drop in family size was over by the 1990s</h2><div class="stack"><p id="svT"></p></div></div>
+<svg id="dec" viewBox="0 0 960 360" role="img" aria-label="Average children of US women 40 to 55 by survey decade" style="margin-top:28px"></svg>
+<div class="scene"><div class="two"><h3 id="mxH"></h3><div class="stack"><p>Women in the 2020s were less likely to be married, more likely to have been to college and less likely to have a religion than women in the 1970s. How much of the drop goes with those changes depends on whose behavior you hold fixed.</p>
+<div class="seg" id="mx"><button data-v="mar">Marriage</button><button data-v="ed">Schooling</button><button data-v="re">Religion</button></div></div></div>
+<svg id="mxs" viewBox="0 0 960 250" role="img" aria-label="Share of the decline that goes with the change in mix" style="margin-top:24px"></svg><p class="small" id="mxN"></p>
+<div class="two" id="ribs"></div></div>
+<div class="scene side"><div class="stack"><h3>Family size fell at every level of schooling</h3><p>More schooling can’t be the whole story, because women with the same years of schooling also had fewer children. The groups themselves changed, too: women without 12 years of school went from 36% to 10% of the total.</p></div><svg id="edu" viewBox="0 0 720 400" role="img" aria-label="Children by years of schooling"></svg></div>
+<div class="scene"><div class="two"><h3 id="gapH"></h3><div class="stack"><p>The survey asks, “What do you think is the ideal number of children for a family to have?” That is a view about families in general and may differ from what someone wants for herself.</p><p class="warn" id="many"></p></div></div>
+<div class="side" style="margin-top:28px"><div class="stack"><div class="seg" id="sex"><button data-v="2">Women</button><button data-v="1">Men</button><button data-v="0">Both</button></div>
+<label class="ctl"><span>Youngest<output id="a0o"></output></span><input type="range" id="a0" min="0" max="12"></label><label class="ctl"><span>Oldest<output id="a1o"></output></span><input type="range" id="a1" min="1" max="13"></label>
+<div class="seg" id="by"><button data-v="s">By survey decade</button><button data-v="b">By birth decade</button></div><p class="small" id="gapN"></p></div><svg id="gsv" viewBox="0 0 720 400" role="img" aria-label="General ideal and number of children"></svg></div>
+<div class="side" style="margin-top:26px"><p class="lead" id="gbT"></p><div class="gapbars" id="gbars"></div></div></div>
+<details class="how"><summary>How we know</summary><div id="howS"></div></details></div></section>
+
+<section id="next" class="act3"><div class="wrap">
+<div id="game" class="side" style="grid-template-rows:auto 1fr;row-gap:24px"><div class="stack g1"><h2>It’s 2001. Can you beat the UN?</h2><p>These are the figures forecasters had at the time. Drag the points or type numbers to forecast children per woman, then compare your forecast with the one the UN had just published.</p></div>
+<div class="stack g2"><div class="row"><button id="gshow" class="go">Show what happened</button><button id="gnext">Next country</button></div><p id="gres" class="lead" aria-live="polite"></p><p id="gtally" style="font-weight:700"></p></div>
+<div class="label g3"><div class="top"><h3 id="gname"></h3><span class="small">Children per woman</span></div><svg id="gsvg" viewBox="0 0 720 470"></svg><div class="nums" id="nums"></div></div></div>
+<div class="scene side"><div class="stack"><h3 id="bmH"></h3><p id="bmT"></p><div class="seg" id="bmS"><button data-v="low">Below 2.5 children</button><button data-v="high">2.5 or more</button><button data-v="all">All 156</button></div></div><svg id="bm" viewBox="0 0 720 230" role="img" aria-label="Average forecast error by method"></svg></div>
+<div class="scene side"><div class="stack"><h3 id="erH"></h3><p id="erT"></p></div><svg id="err" viewBox="0 0 720 420" role="img" aria-label="UN forecast error against starting fertility"></svg></div>
+<details class="how"><summary>How we know</summary><div id="howF"></div></details>
+<div class="scene"><h2>What would change your mind?</h2><div id="rev" class="two" style="margin-top:26px"></div>
+<p class="lead" style="margin-top:36px">A close fit to the past, a good forecast and a cause are three different things. Nothing here passes all three tests, so the rate you set at the top is an assumption.</p><p style="margin-top:12px"><a href="#what">Go back and set a rate you believe</a></p></div>
+</div></section>
+
+<section style="padding-bottom:0"><div class="wrap"><details><summary>Download the data</summary><ul style="padding-left:20px"><li><a href="data/country_panel.csv">Country panel, 1990 to 2023</a></li><li><a href="data/model_specifications.csv">Every model specification</a></li><li><a href="data/us_monthly_births.csv">US monthly births, 1968 to 2025</a></li><li><a href="data/us_birth_response.csv">US birth response by month</a></li><li><a href="data/gss_reweighting.csv">US survey reweighting</a></li><li><a href="data/un_forecast_scores.csv">UN forecast scores by country</a></li><li><button id="dl">This country’s projection</button></li></ul></details>
+<details><summary>Sources</summary><div id="src"></div></details>
+<footer class="site-footer"><span>Adam Braff</span><a href="https://braff.co/advice">Blog</a><a href="https://adambraff.github.io/">More tools</a></footer></div></section>
+</main><script>__BLOB__</script><script>__JS__</script></body></html>

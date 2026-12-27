@@ -1,0 +1,10 @@
+// Browser regression code against models.py on real rows, plus synthetic identification tests.
+const OUT=(process.env.DATA||__dirname+'/../work')+'/out/',fs=require('fs'),{fwl,ols,t975}=require('../src/stats.js'),{familyRows,CT,DEFC}=require('../src/panel.js');let bad=0;const ok=(n,v,x='')=>{console.log((v?'pass ':'FAIL ')+n,x);if(!v)bad++};
+const D=JSON.parse(fs.readFileSync(OUT+'blob.json'));let mx=0,ms=0,n=0,rows=0;
+for(const key in D.M.fam){const[f,s]=key.split('|'),F=D.M.fam[key],R=familyRows(D,f,s,1);if(R.n!=F.n){rows++;console.log('rows differ',key,R.n,F.n)}
+  for(const[st,fe,cs]of[['c','c',[]],['cy','cy',[]],['adj','cy',DEFC.filter(c=>c!=f)],['full','cy',R.ctl]]){const p=F.steps[st];if(!p)continue;const r=fwl(R.y,R.x,cs.map(c=>R.C[c]),R.ci,R.yi,fe);mx=Math.max(mx,Math.abs(r.b-p.b)/p.se);ms=Math.max(ms,Math.abs(r.se/p.se-1),Math.abs((r.hi-r.lo)/(p.hi-p.lo)-1));n++}}
+ok('same rows as the Python fit in every family',rows==0);ok('slopes agree ('+n+' fits), largest gap in standard errors',mx<.02,mx);ok('intervals agree, largest relative gap',ms<.02,ms);
+let sd=9;const rnd=()=>(sd=sd*16807%2147483647)/2147483647-.5,ci=[],yi=[],x=[],y=[],g=[],w=[];for(let c=0;c<30;c++)for(let t=0;t<20;t++){ci.push(c);yi.push(t);const a=rnd(),b=rnd();w.push(b);x.push(a+c*.1);g.push(t*t);y.push(2*a+c+t*.3+.5*b+rnd()*.1)}
+ok('a series common to all countries is absorbed by year effects',fwl(y,g,[],ci,yi,'cy').none=='absorbed');ok('a duplicate control is reported, not estimated',fwl(y,x,[x.slice()],ci,yi,'cy').none=='collinear');
+const near=fwl(y,x,[x.map(v=>v+rnd()*.05)],ci,yi,'cy'),one=fwl(y,x,[],ci,yi,'cy');ok('a near duplicate leaves little variation',near.rem<.02,near.rem);ok('planted slope of 2 recovered',Math.abs(one.b-2)<.1,one.b);
+const r=fwl(y,x,[w],ci,yi,'cy');let sxy=0,sxx=0;r.xs.forEach((v,i)=>{sxy+=v*r.ys[i];sxx+=v*v});ok('partial scatter slope equals the full model slope',Math.abs(sxy/sxx-r.b)<1e-8);ok('t quantile',Math.abs(t975(27)-2.0518)<.001&&Math.abs(t975(12)-2.1788)<.002);process.exit(bad?1:0)

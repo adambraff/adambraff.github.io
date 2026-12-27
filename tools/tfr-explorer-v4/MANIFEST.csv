@@ -1,0 +1,26 @@
+provider,series,address,retrieved,license,use,sha256
+UN DESA,WPP 2024 demographic indicators,population.un.org/wpp,2026-12-27,CC BY 3.0 IGO,"fertility, births, population, mean age at birth; 1950 to 2023 estimates, later years projections",286ac36bb1415e2e
+UN DESA,WPP 2024 fertility by age,population.un.org/wpp,2026-12-27,CC BY 3.0 IGO,"age pattern of births, 2025",c0d3b5b7e992902d
+UN DESA,WPP 2024 population by age and sex,population.un.org/wpp,2026-12-27,CC BY 3.0 IGO,starting population; inferred migration; US women by age,a04d7d1486a5eb28
+UN DESA,WPP 2024 life tables,population.un.org/wpp,2026-12-27,CC BY 3.0 IGO,survival,3aa9b324ba654ae6
+UN DESA,WPP 2000 revision,population.un.org/wpp (archive),2026-12-27,CC BY 3.0 IGO,published 2001 forecasts and history,141a94b3e1746bed
+NCHS/CDC,Natality public-use files 1968 to 2025,ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/DVS/natality,2026-12-27,"US government, public use",monthly resident births by age and birth order; only totals kept,monthly totals in data/us_monthly_births.csv
+NORC,GSS 1972-2024 release 3a,gss.norc.org,2026-12-27,free public file; not redistributed here,"children, ideals, marriage, schooling, religion; weight WTSSPS",d4fd4e5057d53d60
+FRED/Moody’s,BAA10YM,fred.stlouisfed.org/series/BAA10YM,2026-12-27,"Moody’s copyright; series shown on the page and in one CSV, check terms before publishing","credit spread, percentage points, monthly",0323e688faf65f82
+FRED/BLS,UNRATE,fred.stlouisfed.org/series/UNRATE,2026-12-27,public domain,US unemployment,2e01edb288c3e74a
+FRED/Board,GS10,fred.stlouisfed.org/series/GS10,2026-12-27,public domain,control,8c689104d326b3d2
+FRED,T10Y3MM,fred.stlouisfed.org/series/T10Y3MM,2026-12-27,public,"yield curve, sign reversed",9dae2de3afce9bb6
+FRED/BLS,CPIAUCSL,fred.stlouisfed.org/series/CPIAUCSL,2026-12-27,public domain,control,4e5106a77e46ea48
+FRED/NBER,USREC,fred.stlouisfed.org/series/USREC,2026-12-27,public,recession shading,30b9e2eab8edc85b
+"Baker, Bloom and Davis","EPU, country indexes",policyuncertainty.com,2026-12-27,free with attribution,annual mean of 12 months,6183c14b3e067e70
+"Baker, Bloom and Davis","EPU, US news",policyuncertainty.com,2026-12-27,free with attribution,"monthly, from 1960",62797c0d11bbf77e
+"Ahir, Bloom and Furceri",World Uncertainty Index T2,worlduncertaintyindex.com,2026-12-27,free with attribution,annual mean of quarters,db73e1e2a59fee18
+World Bank,SL.UEM.TOTL.ZS,data.worldbank.org,2026-12-27,CC BY 4.0,"unemployment, modeled ILO",83466360783666a3
+World Bank,IT.NET.USER.ZS,data.worldbank.org,2026-12-27,CC BY 4.0,internet users,2b9430198f172961
+World Bank,SE.TER.ENRR.FE,data.worldbank.org,2026-12-27,CC BY 4.0,women in tertiary education,8a9ee7ea234bce99
+World Bank,NY.GDP.PCAP.PP.KD,data.worldbank.org,2026-12-27,CC BY 4.0,log,113d3b9b88d212a9
+World Bank,SP.URB.TOTL.IN.ZS,data.worldbank.org,2026-12-27,CC BY 4.0,urban share,65d772ce4ad78e10
+World Bank,SH.DYN.MORT,data.worldbank.org,2026-12-27,CC BY 4.0,log,36c4060062ef1d8f
+OECD,HPI_YDH,data-explorer.oecd.org,2026-12-27,CC BY 4.0,"price-to-income, 2015=100",6302a47668d45bcd
+Eurostat,demo_nind FAGEMAR1,ec.europa.eu/eurostat,2026-12-27,CC BY 4.0,women’s mean age at first marriage,70cdde9c657ce142
+WVS/EVS via Our World in Data,importance of religion,ourworldindata.org,2026-12-27,CC BY,"very plus rather important, survey rounds",7adf3a8e3360005c

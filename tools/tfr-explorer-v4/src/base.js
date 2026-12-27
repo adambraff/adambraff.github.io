@@ -1,0 +1,20 @@
+const $=i=>document.getElementById(i),$$=(q,r=document)=>[...r.querySelectorAll(q)],PINK='#D6336C',BLUE='#0080A3',INK='#12313F',LINE='#C5D3D8',SOFT='#4C6570';
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const nar=()=>innerWidth<=860,vb=(i,w,h)=>$(i).setAttribute('viewBox',`0 0 ${w} ${h}`),sgn=(v,d=1)=>(v<0&&Math.abs(v)>=.5*10**-d?'−':'')+Math.abs(v).toFixed(d),plus=(v,d=1)=>(Math.abs(v)<.5*10**-d?'':v>0?'+':'−')+Math.abs(v).toFixed(d);
+const people=k=>k>=1e6?(k/1e6).toFixed(2)+' billion':k>=1e4?Math.round(k/1e3)+' million':k>=1e3?(k/1e3).toFixed(1)+' million':Math.round(k).toLocaleString('en-US')+',000';
+const unz=async b=>new Response(new Blob([Uint8Array.from(atob(b),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+const T=(x,y,t,o='')=>`<text x="${x}" y="${y}" ${o}>${esc(t)}</text>`,L=(x,y,X,Y,o='')=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" ${o}/>`,path=p=>p.length?'M'+p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L'):'',Pth=(p,c,w=4,o='')=>`<path d="${path(p)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" ${o}/>`,Dot=(x,y,r,c,o='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${o}/>`,MID='text-anchor="middle"',END='text-anchor="end"',BIG='class="big"';
+function ticks(a,b,n=5){const r=(b-a)/n,m=10**Math.floor(Math.log10(r)),s=[1,2,2.5,5,10].map(k=>k*m).find(k=>k>=r)||10*m,o=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+1e-9*s;v+=s)o.push(Math.abs(v)<1e-9*s?0:+v.toPrecision(10));return o}
+const fmt=v=>{const a=Math.abs(v);return(v<0?'−':'')+(a>=100?Math.round(a):+a.toPrecision(2))};
+const list=a=>a.length<2?a[0]||'':a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+const press=(id,at,val)=>$$('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset[at]===String(val)));
+const sepLabels=(a,g)=>{a.sort((p,q)=>p.y-q.y);for(let k=0;k<40;k++)for(let i=1;i<a.length;i++){const d=g-(a[i].y-a[i-1].y);if(d>0){a[i].y+=d/2;a[i-1].y-=d/2}}return a};
+const WN=n=>['zero','one','two','three','four','five','six','seven','eight','nine'][n]||String(n);
+let D;
+/* ---- state, kept in the address ---- */
+const DEF={c:'KOR',t:null,r:'2040',m:'un',g:0,y:2100,q:'2.1',qr:'now',d:'later',dc:2,dr:1,s:'all',f:'unemp',l:0,k:'gdp.mort.urb',ly:1,al:0,e:'spread',mx:'mar',bs:'low',sx:'2',a0:5,a1:7,by:'s'};
+let st={...DEF};
+const HK={c:v=>D.C[v]&&v,t:v=>+v>=.3&&+v<=9?+v:undefined,r:v=>['now','2040'].includes(v)&&v,m:v=>['un','rate'].includes(v)&&v,g:v=>Math.abs(+v)<=25?+v:undefined,y:v=>+v>=2025&&+v<=2100?Math.round(+v/5)*5:undefined,q:v=>['2.1','rep'].includes(v)&&v,qr:v=>['now','2040'].includes(v)&&v,d:v=>['later','catch','fewer'].includes(v)&&v,dc:v=>+v>=1&&+v<=3?+v:undefined,dr:v=>+v>=0&&+v<=3?+v:undefined,s:v=>['all','oecd'].includes(v)&&v,f:v=>FOC[v]&&v,l:v=>+v>=0&&+v<=4?+v:undefined,k:v=>v.split('.').filter(x=>CT.includes(x)).join('.'),ly:v=>[0,1].includes(+v)?+v:undefined,al:v=>+v>=0&&+v<=3?+v:undefined,e:v=>['spread','unemp','epu','curve'].includes(v)&&v,mx:v=>v.split('.').filter(x=>['mar','ed','re'].includes(x)).join('.')||undefined,bs:v=>['low','high','all'].includes(v)&&v,sx:v=>['0','1','2'].includes(v)&&v,a0:v=>+v>=0&&+v<=12?+v:undefined,a1:v=>+v>=1&&+v<=13?+v:undefined,by:v=>['s','b'].includes(v)&&v};
+function read(h){const o={...DEF};h=h.replace(/^#/,'');const old=h.match(/^([A-Z]{3})-(\d(?:\.\d+)?)$/);if(old&&D.C[old[1]]){o.c=old[1];o.t=+old[2]}else if(h.startsWith('v4&'))for(const p of h.slice(3).split('&')){const[k,v]=p.split('=');if(HK[k]&&v!==undefined){const r=HK[k](decodeURIComponent(v));if(r!==undefined&&r!==false)o[k]=r}}if(o.t==null)o.t=nowT(o.c);if(o.c=='WLD'){o.m='un';o.g=0}if(o.a1<=o.a0)o.a1=Math.min(13,o.a0+1);return o}
+const nowT=c=>Math.round(D.C[c].t[75]*20)/20,hash=()=>'#v4&'+Object.keys(DEF).filter(k=>k=='c'||k=='t'||st[k]!==DEF[k]).map(k=>k+'='+encodeURIComponent(st[k])).join('&');
+let wr=0;function save(push){const h=hash();if(h==location.hash)return;clearTimeout(wr);if(push){try{history.pushState(null,'',h)}catch(e){}}else wr=setTimeout(()=>{try{history.replaceState(null,'',h)}catch(e){}},120)}
