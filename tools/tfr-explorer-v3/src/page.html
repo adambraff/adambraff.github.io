@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fertility Rate Explorer</title>
+<meta name="description" content="Set a country’s fertility rate and watch its population change through 2100, then test yourself against the UN’s forecasts.">
+<style>
+@font-face{font-family:Any;src:url(data:font/woff2;base64,__ANY__) format("woff2");font-weight:100 900;font-stretch:50% 150%}
+@font-face{font-family:Atk;src:url(data:font/woff2;base64,__ATK__) format("woff2");font-weight:200 800}
+:root{--pink:#D6336C;--blue:#0080A3;--ink:#12313F;--soft:#4C6570;--blush:#FBDDE6;--mint:#CFEDEA;--deep:#0A4254;--line:#C5D3D8}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 18px/1.55 Atk,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2{font-family:Any,Impact,sans-serif;font-weight:850;line-height:.98;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(30px,4.3vw,58px);font-stretch:82%;max-width:20ch;min-height:1.96em}
+p{max-width:62ch;text-wrap:pretty}
+a{color:inherit;text-underline-offset:3px}
+b{font-weight:700}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+section{padding:clamp(56px,8vw,112px) 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.side{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(28px,5vw,72px);align-items:start}
+.stack>*+*{margin-top:18px}
+.small{font-size:15px;line-height:1.5;color:var(--soft)}
+.hem{height:26px;background:repeating-linear-gradient(90deg,var(--pink) 0 12px,#fff 12px 20px,var(--blue) 20px 32px,#fff 32px 40px)}
+/* blanket */
+#hero{position:relative;padding:0;height:min(100svh,980px);min-height:660px;overflow:hidden}
+#cloth{position:absolute;inset:0 0 44px;width:100%;height:calc(100% - 44px);display:block;touch-action:pan-y;cursor:crosshair}
+#years{position:absolute;left:0;right:0;bottom:0;height:44px;background:#fff;border-top:2px dashed var(--ink);font-weight:600;font-size:16px}
+#years span{position:absolute;top:9px;transform:translateX(-50%);white-space:nowrap}
+#today{position:absolute;top:0;bottom:44px;width:0;border-left:3px dashed var(--ink);pointer-events:none}
+.label{background:#fff;padding:26px 30px 28px;position:relative;box-shadow:0 1px 0 rgba(18,49,63,.35),0 14px 26px -12px rgba(18,49,63,.55)}
+.label:before{content:"";position:absolute;inset:7px;border:2px dashed var(--line);pointer-events:none}
+#hero .label{padding-top:34px;position:absolute;left:clamp(14px,4vw,56px);bottom:92px;width:min(590px,calc(100vw - 28px))}
+h1{font-size:clamp(52px,7.4vw,104px);line-height:.86;margin-bottom:16px;transition:font-stretch .25s}
+#tip{position:absolute;top:18px;background:var(--ink);color:#fff;padding:6px 12px;font-weight:600;font-size:16px;pointer-events:none;transform:translateX(-50%);white-space:nowrap;opacity:0}
+/* wristband */
+.band{display:inline-flex;align-items:center;gap:12px;background:var(--mint);border-radius:40px;padding:3px 16px 3px 14px;border:1.5px solid var(--blue);max-width:100%}
+.band:before{content:"";width:11px;height:11px;border-radius:50%;background:#fff;border:1.5px solid var(--blue);box-shadow:17px 0 0 -1.5px #fff,17px 0 0 0 var(--blue);margin-right:17px;flex:none}
+.band select{font:700 18px Atk,sans-serif;color:var(--ink);background:none;border:0;height:42px;min-width:0;max-width:100%;cursor:pointer}
+/* controls */
+.ctl{display:block;position:relative}
+.ctl>span{display:flex;justify-content:space-between;gap:16px;font-weight:600;font-size:17px}
+.ctl output{font:800 24px/1 Any;font-stretch:90%;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;cursor:pointer;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:8px;background:repeating-linear-gradient(90deg,var(--ink) 0 10px,transparent 10px 16px) center/100% 3px no-repeat}
+input[type=range]::-moz-range-track{height:3px;background:repeating-linear-gradient(90deg,var(--ink) 0 10px,transparent 10px 16px)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-12px;border-radius:50%;background:radial-gradient(circle,#fff 0 4px,var(--ink) 4.8px 7px,var(--pink) 7.8px);border:2px solid var(--ink)}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:radial-gradient(circle,#fff 0 4px,var(--ink) 4.8px 7px,var(--pink) 7.8px);border:2px solid var(--ink)}
+button{font:700 17px Atk,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);min-height:46px;padding:8px 20px;cursor:pointer}
+button.go,button[aria-pressed=true]{background:var(--ink);color:#fff}
+button:hover{background:var(--blush);color:var(--ink)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#futH{font-size:clamp(28px,3.6vw,48px);max-width:24ch}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:Atk,sans-serif;font-size:16px;fill:var(--ink)}
+svg .big{font-weight:700}
+canvas.dots{width:100%;height:500px;display:block}
+.babies{display:grid;gap:14px}
+.babies>div{display:grid;grid-template-columns:128px 1fr;gap:16px;align-items:start}
+.babies strong{font:850 40px/.9 Any;font-stretch:80%;display:block}
+.babies .kids{display:flex;flex-wrap:wrap;gap:3px}
+.babies svg{width:19px;height:27px;flex:none}
+#delay{background:var(--blush)}
+#game{background:var(--deep);color:#fff}
+#game .small{color:#CFE3E8}
+#game .label .small{color:var(--soft)}#game button.go{background:var(--pink);border-color:var(--pink);color:#fff}#game button.go:hover{background:#fff;color:var(--ink)}
+#game .label{color:var(--ink);padding:26px 22px 20px}
+#game .label .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:0 10px}
+#game .label h3{font:850 34px/1 Any;font-stretch:85%}
+#gsvg{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#game .side,#game .wrap{grid-template-rows:auto 1fr;row-gap:24px}.g3{grid-column:2;grid-row:1/3}
+#gres{font-size:20px;font-weight:600}
+#game :focus-visible{outline-color:#fff}#game .label :focus-visible{outline-color:var(--pink)}
+#gap{background:var(--mint)}
+.toggles{display:grid;gap:10px}
+.toggles button{display:flex;justify-content:space-between;width:100%;text-align:left}
+.rib{margin-top:26px}.rib p{font-weight:700;margin-bottom:6px}
+.rib .r{display:grid;grid-template-columns:62px 1fr;align-items:center;margin-bottom:4px;font-size:15px}
+.rib .bar{display:flex;gap:2px;height:34px}
+.rib .bar i{font-style:normal;font-weight:600;font-size:14px;color:#fff;overflow:hidden;white-space:nowrap;padding:6px 7px;min-width:0}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;margin-top:6px}
+.key i{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px}
+.gapbars .g{margin-bottom:12px;font-weight:600}.gapbars span{display:flex;align-items:center;gap:10px;font-weight:700}
+.gapbars i{height:32px;background:var(--ink);transition:width .2s}
+details{border-top:2px dashed var(--ink);padding:16px 0}
+summary{font-weight:700;cursor:pointer;min-height:32px}
+details p,details li{margin-top:12px;max-width:74ch;font-size:16px}
+table{border-collapse:collapse;font-size:15px;margin-top:12px}td,th{text-align:right;padding:5px 12px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left;padding-left:0}
+.scroll{overflow-x:auto}
+.site-footer{display:flex;gap:22px;font-size:15px;color:var(--soft);padding:22px 0 40px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:860px){.two,.side{grid-template-columns:minmax(0,1fr)}h2{min-height:0}.g3{grid-column:1;grid-row:2}#game .wrap{grid-template-rows:auto}#game .label{padding:22px 12px 14px}#pyr text{font-size:23px}.babies>div>span{font-size:14px}#hero{min-height:720px}#hero .label{bottom:62px;padding:22px 22px 16px}.babies>div{grid-template-columns:92px 1fr}canvas.dots{height:430px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section id="hero" aria-label="Births by year">
+  <canvas id="cloth" role="img" aria-label="A striped blanket with one stripe for each year of births"></canvas>
+  <div id="today"></div><div id="tip"></div>
+  <div class="label stack">
+    <h1 id="h1">Fewer babies</h1>
+    <p id="herotext"></p>
+    <div class="band"><select id="country" aria-label="Country"></select></div>
+    <label class="ctl"><span>Children per woman after 2040 <output id="tfrOut"></output></span><input type="range" id="tfr" min="0.5" step="0.05"></label>
+  </div>
+  <div id="years" aria-hidden="true"></div>
+</section>
+
+<section id="future"><div class="wrap">
+  <div class="two">
+    <h2 id="futH"></h2>
+    <div class="stack">
+      <p>Two-thirds of the world’s people are in countries where women have fewer than 2.1 children on average, about the number needed to replace a generation. Worldwide births peaked in 2012.</p>
+      <p>Rebounds tend to be small. Of the 36 countries that had dropped below 1.5 by 2010, 28 got back to 1.5 at some point, but only nine were there in 2023.</p>
+    </div>
+  </div>
+  <div class="two" style="margin-top:48px">
+    <div>
+      <svg id="pyr" viewBox="0 0 600 560" role="img" aria-label="Population by age and sex"></svg>
+      <div class="row" style="margin-top:8px;flex-wrap:nowrap"><button class="go" id="play">Play</button><label style="flex:1"><span class="sr">Year</span><input type="range" id="yr" min="2025" max="2100" step="1" value="2100"></label></div>
+    </div>
+    <div class="stack">
+      <label class="ctl"><span>Children per woman after 2040 <output id="tfrOut2"></output></span><input type="range" id="tfr2" min="0.5" step="0.05"></label>
+      <label class="ctl" id="migL"><span>Net migrants a year per 1,000 people <output id="migOut"></output></span><input type="range" id="mig" step="0.5"></label>
+      <button id="reset">Reset to today’s rates</button>
+      <svg id="tot" viewBox="0 0 560 270" role="img" aria-label="Total population to 2100" style="margin-top:26px"></svg>
+    </div>
+  </div>
+  <div style="margin-top:64px" class="stack">
+    <p style="font-size:20px"><b id="genT"></b></p>
+    <div class="babies" id="babies"></div>
+  </div>
+</div></section>
+
+<div class="hem"></div>
+<section id="delay"><div class="wrap">
+  <div class="two">
+    <h2 id="delH"></h2>
+    <div class="stack">
+      <p>The usual fertility rate adds up the births in a single year. When women wait longer to have children, births move into later years and the yearly count falls, even if every woman ends up with the same number.</p>
+      <p>Here every row is a group of women born in the same years, and every dot is one of their babies.</p>
+    </div>
+  </div>
+  <div class="side" style="margin-top:40px">
+    <div class="stack">
+      <label class="ctl"><span>Children each woman ends up with <output id="cOut"></output></span><input type="range" id="cfr" min="1" max="3" step="0.1" value="2"></label>
+      <label class="ctl"><span>Years older mothers get, per decade <output id="rOut"></output></span><input type="range" id="rate" min="0" max="3" step="0.1" value="1"></label>
+      <p id="delTxt" style="font-size:20px;font-weight:600"></p>
+    </div>
+    <canvas class="dots" id="dots" role="img" aria-label="Births by group of women and year, with the measured fertility rate below"></canvas>
+  </div>
+  <div class="side" style="margin-top:56px">
+    <div class="stack"><p style="font-size:22px;font-weight:700;line-height:1.3">Waiting explains part of today’s low rates, but nowhere near all of South Korea’s.</p>
+    <p>The hollow end of each line is the reported rate for 2023. The solid end is an estimate of the rate if mothers had not been getting older over the previous decade.</p></div>
+    <svg id="adj" viewBox="0 0 720 470" role="img" aria-label="Reported and delay-adjusted fertility rates by country"></svg>
+  </div>
+</div></section>
+
+<section id="game"><div class="wrap side">
+  <div class="stack g1">
+    <h2>It’s 2000. Can you beat the UN?</h2>
+    <p>Drag the five points to forecast the number of children per woman through 2023. Then compare your line with the forecast that the UN published in 2001.</p>
+  </div><div class="stack g2">
+    <div class="row"><button id="gshow" class="go">Show what happened</button><button id="gnext">Next country</button></div>
+    <p id="gres" aria-live="polite"></p>
+    <p id="gtally" style="font-weight:700"></p>
+    <p class="small" id="gfact"></p>
+  </div>
+  <div class="label g3"><div class="top"><h3 id="gname"></h3><span class="small">Children per woman</span></div>
+    <svg id="gsvg" viewBox="0 0 720 470"></svg></div>
+</div></section>
+
+<section id="freeze"><div class="wrap">
+  <div class="two"><h2 id="frH"></h2>
+    <div class="stack"><p>American women aged 40 to 55 had 3.2 children on average in the 1970s and 2.1 in the 2020s. Over the same years they became less likely to be married, more likely to have a degree and less likely to have a religion.</p>
+    <p>Choose what to hold at its 1970s mix, and the pink line shows how many children women would have had, on average.</p></div></div>
+  <div class="side" style="margin-top:44px">
+    <div><div class="toggles" id="tog"><button data-k="mar" aria-pressed="true"><span>Marriage</span><span></span></button><button data-k="ed" aria-pressed="false"><span>Education</span><span></span></button><button data-k="rel" aria-pressed="false"><span>Religion</span><span></span></button></div>
+      <p class="small" id="frci" style="margin-top:16px"></p></div>
+    <svg id="frz" viewBox="0 0 720 400" role="img" aria-label="Average children per woman by decade, actual and with the mix held"></svg>
+  </div>
+  <div class="two" id="ribs"></div>
+</div></section>
+
+<div class="hem"></div>
+<section id="gap"><div class="wrap">
+  <div class="two"><h2 id="gapH"></h2>
+    <div class="stack"><p>A US survey has asked adults since 1972 how many children would be ideal for a family. Comparing that answer with the number of children they have is misleading if the group includes 20-year-olds, most of whom aren’t parents yet.</p>
+    <div class="row" id="pre"><button data-p="w">Women 40 to 55</button><button data-p="all">All adults</button><button data-p="y">Under 30</button></div></div></div>
+  <div class="side" style="margin-top:44px">
+    <div class="stack">
+      <div class="row" id="sex"><button data-s="1">Women</button><button data-s="0">Men</button><button data-s="2">Both</button></div>
+      <label class="ctl"><span>Youngest <output id="a0o"></output></span><input type="range" id="a0" min="18" max="85"></label>
+      <label class="ctl"><span>Oldest <output id="a1o"></output></span><input type="range" id="a1" min="22" max="89"></label>
+      <div class="row" id="by"><button data-b="0">By survey decade</button><button data-b="1">By birth decade</button></div>
+    </div>
+    <svg id="gsv" viewBox="0 0 720 400" role="img" aria-label="Ideal and actual number of children over time"></svg>
+  </div>
+  <div class="side" style="margin-top:36px"><p id="gbT" style="font-size:22px;font-weight:700;line-height:1.3"></p><div class="gapbars" id="gbars"></div></div>
+</div></section>
+
+<section style="padding-bottom:0"><div class="wrap">
+  <details><summary>How the population projection works</summary>
+    <p>Each country’s 2025 population is aged forward in five-year steps by sex and five-year age group. Survival improves at the pace in the UN’s 2024 forecast. The fertility rate moves in a straight line from its 2025 level to the level you choose, reaches it in the early 2040s and stays there. The ages at which women have children stay as they were in 2025. The 162 choices are the world and the 161 countries and territories with at least one million people.</p>
+    <p>Migration starts from the UN’s forecast, including its age pattern, which was inferred from the UN’s population tables. Moving the slider adds or removes migrants, mostly young adults. Given the UN’s own fertility path, this simplified model lands within 1.2 percent of the UN’s 2100 population for the median country and within 3.3 percent for nine in ten.</p>
+    <p>Births through 2023 are UN estimates and those for 2024 and 2025 are UN projections made in 2024, so they can differ from later national counts. South Korea, for example, has since reported a rate of 0.80 for 2025, against the UN’s 0.75. The generation counts multiply the chosen rate by the share of births that are girls and by their chance of surviving to 30.</p></details>
+  <details><summary>How the delay estimate works</summary>
+    <p>In the diagram, waiting starts in year 20 and stops in year 50, and all ages shift together. The measured rate then equals the number of children each woman has, multiplied by one minus the yearly rise in the average age at birth. The country chart divides the 2023 rate by that same factor (the Bongaarts and Feeney adjustment), using the change in average age at birth from 2013 to 2023. This simple version does not separate first births from later ones, so treat the adjusted rates as rough.</p></details>
+  <details><summary>How the forecasting game is scored</summary>
+    <p>The UN line is the medium variant of World Population Prospects: The 2000 Revision. The band is its low-to-high range. Points are averages for 2000–04, 2005–09, 2010–14, 2015–19 and 2020–23. “What happened” is the UN’s 2024 estimate, so the starting level sometimes differs from what forecasters believed in 2000. Your score is your average miss over the five points.</p></details>
+  <details><summary>How the US survey comparisons work</summary>
+    <p>Both sections use the General Social Survey, 1972 to 2024, without survey weights, because the extract used here has none. The 2020s rounds moved partly online, which may affect comparisons with earlier decades.</p>
+    <p>To hold a mix constant, each later decade’s respondents are reweighted until the chosen characteristics match the 1970s. This is arithmetic about who is in the group and does not show that marriage or schooling causes people to have more or fewer children. Ranges come from 1,000 resamples of the 1970s and 2020s respondents.</p>
+    <p>Ideal family size leaves out people who answered “as many as you want.” Survey answers of eight or more children count as eight. Shaded bands are 95 percent ranges, and groups under 100 people are left out.</p>
+    <div class="scroll" id="tbl"></div></details>
+  <details><summary>Sources</summary>
+    <p><a href="https://population.un.org/wpp/">UN World Population Prospects 2024</a> and its <a href="https://population.un.org/wpp/">archived 2000 edition</a>; <a href="https://gss.norc.org/">General Social Survey, NORC at the University of Chicago</a>. Replacement and rebound counts cover countries with at least one million people.</p></details>
+  <footer class="site-footer"><span>Adam Braff</span><a href="https://braff.co/advice">Blog</a><a href="https://adambraff.github.io/">More tools</a></footer>
+</div></section>
+</main>
+<script>__BLOB__</script>
+<script>__ENGINE__</script>
+<script>__APP__</script>
+</body></html>
