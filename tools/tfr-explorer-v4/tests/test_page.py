@@ -31,10 +31,11 @@ with sync_playwright() as p:
     ok('all babies wear pink',g.evaluate("!$('babies').innerHTML.includes(BLUE)"));h=page('#v4&c=USA&t=1.6&fo=2010&fh=7&fv=r&ms=tfr');ok('forecast settings come back from a link',h.evaluate("st.fo==2010&&st.fh==7&&st.fv=='r'&&$('foO').textContent=='2010'&&$('fhO').textContent=='2017'"))
     for f in g.evaluate("Object.keys(FOC)"):
         for s in('all','oecd'):
-            g.evaluate("([f,s])=>{st.f=f;st.s=s;for(const l of[0,1,2,3,4]){st.l=l;st.al=Math.min(l,3);allRows();focal()}magnitude()}",[f,s]);n+=5
+            g.evaluate("([f,s])=>{st.f=f;st.s=s;for(const l of[0,1,2,3,4,5]){st.l=l;st.al=Math.min(l,3);allRows();focal()}magnitude()}",[f,s]);n+=6
             if g.evaluate("/NaN|undefined|Infinity/.test(document.getElementById('why').innerText+document.getElementById('sca').innerHTML+document.getElementById('spec').innerHTML)"):ok(f'no broken numbers {f} {s}',False)
     ok(f'{n} explanation views draw without broken numbers',True);d=g.evaluate("(()=>{st.f='unemp';st.s='oecd';st.l=4;st.k='gdp.mort.urb';const r=fitNow();let a=0,b=0;r.xs.forEach((v,i)=>{a+=v*r.ys[i];b+=v*v});return[Math.abs(a/b-r.b),r.b,D.M.fam['unemp|oecd'].steps.adj.b]})()");ok('scatter slope = model slope = Python',d[0]<1e-8 and abs(d[1]-d[2])<1e-5,d)
-    g.evaluate("st.f='net';allRows();focal()");g.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)");g.locator('#spec [data-k]').nth(70).click();ok('a dot in the model chart loads the scatterplot',g.evaluate("st.l>=1"),g.evaluate("st.k"))
+    z=g.evaluate("(()=>{const o=[];for(const k in D.M.fam){const[f,s]=k.split('|');st.f=f;st.s=s;const r=fitNow(5),p=D.M.fam[k].steps.start;o.push(Math.abs(r.b-p.b)/p.se,Math.abs(r.lo-p.lo)/p.se)}return Math.max(...o)})()");ok('start-alike comparison matches Python for every factor',z<.02,z)
+    g.evaluate("st.f='net';st.s='all';allRows();focal()");g.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)");g.locator('#spec [data-k]').nth(70).click();ok('a dot in the model chart loads the scatterplot',g.evaluate("st.l>=1"),g.evaluate("st.k"))
     for e in('unemp','epu','curve','spread'):g.click(f'#ex [data-v={e}]')
     ok('births response shows and compares the guess','guessed' in txt(g,'lpT'))
     for m in('ed','re','mar'):g.click(f'#mx [data-v={m}]')

@@ -28,7 +28,7 @@ for key,F in M['fam'].items():
     if f=='rel':continue
     q=P[P.c.isin(OECD)] if s=='oecd' else P;L=q[['c','y',f]].copy();L['y']+=1;q=q[['c','y','tfr']].merge(L,on=['c','y']).dropna();a,b=2008,2023;z=q[q.y==a].merge(q[q.y==b],on='c')
     if len(z)<8:continue
-    st=F['steps']['adj'];dx=float((z[f+'_y']-z[f+'_x']).mean());mag[key]=dict(n=len(z),dx=round(dx,3),act=round(float((z.tfr_y-z.tfr_x).mean()),3),fit=round(st['b']*dx,3),lo=round(min(st['lo']*dx,st['hi']*dx),3),hi=round(max(st['lo']*dx,st['hi']*dx),3))
+    st=F['steps']['start'];dx=float((z[f+'_y']-z[f+'_x']).mean());mag[key]=dict(n=len(z),dx=round(dx,3),act=round(float((z.tfr_y-z.tfr_x).mean()),3),fit=round(st['b']*dx,3),lo=round(min(st['lo']*dx,st['hi']*dx),3),hi=round(max(st['lo']*dx,st['hi']*dx),3))
 print({k:(v['act'],v['fit'],v['lo'],v['hi'],v['n']) for k,v in mag.items()})
 cols=['tfr','gdp','mort','urb','unemp','educ','net','wui','epu','house','marry','par'];dg=dict(tfr=3,gdp=3,mort=3,urb=1,unemp=2,educ=1,net=1,wui=3,epu=1,house=1,marry=1,par=2);cs=sorted(P.c.unique());Q=P[P.y>=1990].set_index(['c','y']).sort_index()
 pan=dict(c=cs,n=[NM.get(c,names[c]) for c in cs],y0=1990,y1=2023,oecd=OECD,cols=cols,d={v:[[None if pd.isna(z) else round(float(z),dg[v]) for z in Q.loc[c][v].reindex(range(1990,2024))] for c in cs] for v in cols})

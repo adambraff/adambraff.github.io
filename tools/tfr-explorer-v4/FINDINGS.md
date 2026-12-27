@@ -16,7 +16,7 @@
 - Across 28 richer countries, one more point of unemployment goes with 0.015 fewer children per woman (0.004 to 0.025), and all 64 sets of controls agree on the sign. Unemployment was the third measure named. The two text-based uncertainty indexes show no clear link.
 
 ## Phones: contradicted, with a weak measure
-Countries with more internet use have fewer births, but the sign reverses once shared years are removed. No open yearly series of smartphone ownership by country was found, so this tests internet use only.
+Countries with more internet use have fewer births. With country and year held fixed, the sign turns positive, but that mostly reflects starting points: countries with small families went online first and had little further to fall. Compared with countries that began at a similar rate, 10 more people in 100 online goes with 0.03 more children (range -0.005 to +0.063), which is no clear link. No open yearly series of smartphone ownership by country was found, so this tests internet use only.
 
 ## Religion: unavailable at the needed quality
 More religious countries have more children. Within countries, the estimate is close to zero with a wide range, from two to six survey rounds per country.

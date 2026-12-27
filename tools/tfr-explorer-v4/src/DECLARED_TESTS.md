@@ -39,6 +39,7 @@ Written before any v4 estimate was computed. Later changes are listed at the end
 - Survey resampling was corrected during the work: the first version drew as many sampling units as each stratum holds, which understates the ranges when a stratum has two. The final version draws one fewer and rescales.
 - Added after seeing the main monthly result: the random-date check, the planted-response check and the historical contribution.
 - NY Fed job-loss expectations are described but not plotted.
+- Added on 27 December after publication, when a reader asked why the internet line slopes up: a comparison that lets 1991 fertility have its own effect in every year. It was applied to every factor. The positive links for internet use (+0.11 to +0.03 children per 10 points, range -0.005 to +0.063) and women's college enrollment mostly vanish across all countries. Unemployment keeps its negative link in both samples. Internet use stays positive among the 30 richer countries. The chart of implied change since 2008 now uses this comparison.
 
 ## Best forecasting model (declared 27 December 2026, before fitting, after the first five-block forecast above)
 - Question: which model best predicts a country's fertility rate, and its number of births, 1 to 10 years ahead from information available at the origin?

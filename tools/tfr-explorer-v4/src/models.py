@@ -37,6 +37,9 @@ def frame(f,lag,sample,ctl):
 def frozen(f,sample):  # rows with every control present at lag 0 and lag 1, and at least five years per country
     ctl=[c for c in CT if c!=f];a=frame(f,1,sample,ctl).dropna();b=frame(f,0,sample,ctl).dropna();k=a.merge(b[['c','y']],on=['c','y']);n=k.groupby('c').y.transform('size');return k[n>=5][['c','y']],ctl
 def idx(s):return np.unique(s,return_inverse=True)[1]
+T91=P[P.y==1991].set_index('c').tfr
+def start(D,f):  # country and year effects, plus a separate effect of 1991 fertility in every year
+    t=D.c.map(T91).values;return r5(fit(D.tfr.values,D[f].values,pd.get_dummies(D.y).values.astype(float)[:,1:]*(t-t.mean())[:,None],idx(D.c),idx(D.y),'cy'))
 OUT={}
 if __name__=='__main__':
   for f in FOC:
@@ -48,7 +51,7 @@ if __name__=='__main__':
         m=D1.groupby('c')[['tfr',f]].mean();lr=stats.linregress(m[f],m.tfr);tq=stats.t.ppf(.975,len(m)-2)
         steps={'between':dict(b=lr.slope,se=lr.stderr,lo=lr.slope-tq*lr.stderr,hi=lr.slope+tq*lr.stderr,n=len(m),gc=len(m),gy=None)}
         F=lambda D,fe,cs:fit(D.tfr.values,D[f].values,D[cs].values if cs else None,ci,yi,fe)
-        steps['c']=r5(F(D1,'c',[]));steps['cy']=r5(F(D1,'cy',[]));steps['adj']=r5(F(D1,'cy',[c for c in DEF if c!=f]));steps['full']=r5(F(D1,'cy',ctl))
+        steps['c']=r5(F(D1,'c',[]));steps['cy']=r5(F(D1,'cy',[]));steps['adj']=r5(F(D1,'cy',[c for c in DEF if c!=f]));steps['full']=r5(F(D1,'cy',ctl));steps['start']=start(D1,f)
         # five-year changes, year effects
         A=D1[['c','y','tfr',f]];B=A.copy();B['y']+=5;d=A.merge(B,on=['c','y'],suffixes=('','_0'));d['dy']=d.tfr-d.tfr_0;d['dx']=d[f]-d[f+'_0'];d=d[d.y%5==3]
         steps['d5']=r5(fit(d.dy.values,d.dx.values,None,idx(d.c),idx(d.y),'y')) if d.c.nunique()>=8 and d.y.nunique()>1 else None
@@ -84,7 +87,7 @@ if __name__=='__main__':
     D=rr[rr.c.isin(OECD)] if s=='oecd' else rr;ci,yi=idx(D.c),idx(D.y);m=D.groupby('c')[['tfr','rel']].mean();lr=stats.linregress(m.rel,m.tfr);tq=stats.t.ppf(.975,len(m)-2)
     st={'between':dict(b=round(lr.slope,6),se=round(lr.stderr,6),lo=lr.slope-tq*lr.stderr,hi=lr.slope+tq*lr.stderr,n=len(m),gc=len(m),gy=None)}
     for k,fe,cs in(('c','c',[]),('cy','cy',[]),('adj','cy',DEF)):st[k]=r5(fit(D.tfr.values,D.rel.values,D[cs].values if cs else None,ci,yi,fe))
-    st['full']=None;st['d5']=None
+    st['start']=start(D,'rel');st['full']=None;st['d5']=None
     cv=[]
     for fe in('c','cy'):
       for k in range(4):
