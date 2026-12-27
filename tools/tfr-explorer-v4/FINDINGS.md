@@ -29,6 +29,14 @@ House prices, women's college enrollment, age at marriage and the size of the pa
 - **New:** nearly all of the drop in children among women 40 to 55, from 3.30 in the 1970s to 2.26 in the 2020s, had happened by the 1990s.
 - **Replicated, with a warning:** women 40 to 54 went from having 0.5 more children than their general family ideal to 0.3 fewer. In the 2020s, 34% answered "as many as you want" and are left out, against 13% in the 2010s.
 
+## Best forecast without later information
+- The recommended model uses three things: how the fertility rate has moved over the last 1, 3, 5 and 10 years, its level, and the number of women already born who will be of childbearing age. It is refitted at every starting year on data through that year.
+- Fertility rate, forecasts made 2005 to 2022, 1 to 10 years ahead, 155 countries: average miss 0.139 children, against 0.249 for no change and 0.200 for repeating the trend. Adding income, unemployment, schooling, internet use and other factors raises the miss to 0.202 in the same kind of model, and leaves machine learning unchanged at 0.146.
+- Births: average miss 6.7%, against 8.7% for no change. The rate forecast alone (11.4%) and the count of women alone (8.9%) are both worse than no change.
+- On the figures printed in seven old UN editions (2000 to 2019), five years ahead: 0.252 for this model, 0.256 for the UN and 0.283 for no change. The difference from the UN is within error.
+- The declared rule had picked the machine-learning model on 1985 to 1999 forecasts. It lost to the simple one afterward, so the choice shown was made after seeing the later scores.
+- Largest failure: from 2013, South Korea's births in 2023 are forecast 79% too high.
+
 ## Projection and UN forecast
 - **Revised:** migration of zero now means none. With 2.10 children and zero migration, the US has about 356 million people in 2100.
 - **Replicated:** the model matches the UN's 2100 population to 1.3% at the median and 3.3% for nine in ten. Migration is inferred from the same UN tables, so this is copying accuracy.
@@ -38,4 +46,4 @@ House prices, women's college enrollment, age at marriage and the size of the pa
 - NY Fed job-loss expectations start in 2013, too late to test.
 - The legacy "interest-rate spread" was not found in the repository, so nothing here is labeled as a replication of it.
 - The stored version 2 policy-uncertainty models were replaced with matched-row versions and not reproduced, because their scripts are missing.
-- Country fertility figures are today's UN estimates, so the forecasting test does not use the figures available at each origin.
+- Country fertility figures are today's UN estimates, so the main forecasting test does not use the figures available at each origin. The archived-edition test does.

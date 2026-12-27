@@ -2,9 +2,19 @@
 from paths import *
 import json,gzip,base64,pandas as pd,numpy as np,csv
 B=OUT;O=OUT;D=PUBLIC
-C=json.load(open(B+'countries_raw.json'));P=pd.read_pickle(O+'panel.pkl');NM={k:v['n'] for k,v in C.items()};names=json.load(open(O+'names.json'));M=json.load(open(O+'models.json'));U=json.load(open(O+'unfc.json'));SV=json.load(open(O+'survey.json'));MO=json.load(open(O+'monthly.json'));CK=json.load(open(O+'checks.json'));PR=json.load(open(O+'predict.json'))
+C=json.load(open(B+'countries_raw.json'));P=pd.read_pickle(O+'panel.pkl');NM={k:v['n'] for k,v in C.items()};names=json.load(open(O+'names.json'));M=json.load(open(O+'models.json'));U=json.load(open(O+'unfc.json'));SV=json.load(open(O+'survey.json'));MO=json.load(open(O+'monthly.json'));CK=json.load(open(O+'checks.json'));BF=json.load(open(O+'best.json'))
 from models import OECD,DEF,CT
 co={k:dict(n=c['n'],m=c['m'],f=c['f'],b=c['b'],t=c['t'],mac=[c['mac'][63],c['mac'][73]],P=c['P'],o50=c['o50'][0],o00=c['o00'][0],mm=c['mm'],srb=c['srb'],a=c['a'],g=c['g'],s0=c['s0'],s1=c['s1']) for k,c in C.items()}
+def measure():
+    f=OUT+'measure.json'
+    if os.path.exists(f):return json.load(open(f))
+    rd=lambda n,c,q:pd.concat([q(x) for x in pd.read_csv(WPP+f'WPP2024_{n}.csv.gz',usecols=['LocID','Time']+c,chunksize=10**6,low_memory=False)]);ids={c['id']:k for k,c in C.items()}
+    F=rd('Fertility_by_Age5',['Variant','AgeGrpStart','ASFR'],lambda x:x[(x.Variant=='Medium')&(x.Time==2023)&x.LocID.isin(ids)&x.AgeGrpStart.between(10,50)]);W=rd('PopulationByAge5GroupSex_Medium',['AgeGrpStart','PopFemale','PopTotal'],lambda x:x[(x.Time==2023)&x.LocID.isin(ids)]);W=W[W.LocID.isin([32,250])];o=dict(a={},p={})
+    for i,g in F.groupby('LocID'):
+        v=g.sort_values('AgeGrpStart').ASFR.values;v=np.r_[v[0]+v[1],v[2:7],v[7]+v[8]];o['a'][ids[i]]=[round(float(z),1) for z in v]
+    for i,g in W.groupby('LocID'):o['p'][ids[i]]=[round(float(g.PopTotal.sum())),round(float(g[g.AgeGrpStart.isin([20,25,30])].PopFemale.sum()/g.PopTotal.sum()*100),1)]
+    json.dump(o,open(f,'w'));return o
+ME=measure();print('measure',ME['p'],ME['a']['USA'],sum(ME['a']['USA'])*5/1000)
 w=C['WLD'];R={k:c for k,c in C.items() if k!='WLD'}
 def first(c):return next((i for i,x in enumerate(c['t'][:74]) if x<1.5),None)
 lo=[(k,first(c)) for k,c in R.items() if first(c) is not None and first(c)<=60];reb=[];five=0
@@ -25,7 +35,7 @@ pan=dict(c=cs,n=[NM.get(c,names[c]) for c in cs],y0=1990,y1=2023,oecd=OECD,cols=
 rr=pd.read_pickle(O+'relpanel.pkl');rel=[[r.c,int(r.y),round(r.rel,1),round(r.tfr,3),round(r.gdp,3),round(r.mort,3),round(r.urb,1)] for r in rr.itertuples()]
 sg=lambda v:None if v is None else float(f'{v:.3g}')
 for F in M['fam'].values():F['curve']=[z[:3]+[sg(v) for v in z[3:]] for z in F['curve']]
-blob=dict(C=co,pan=pan,rel=rel,M=M,mag=mag,U=U,SV=SV,MO=MO,CK=CK,PR=PR,cl=cl,bench=json.load(open(O+'bench.json')),build='2026-12-27')
+blob=dict(C=co,pan=pan,rel=rel,M=M,mag=mag,U=U,SV=SV,MO=MO,CK=CK,BF={k:v for k,v in BF.items()},ME=ME,cl=cl,bench=json.load(open(O+'bench.json')),build='2026-12-27')
 j=json.dumps(blob,separators=(',',':'),default=float).replace('NaN','null');z=base64.b64encode(gzip.compress(j.encode(),9)).decode();open(OUT+'blob.js','w').write(f'const DATA_GZ="{z}";');open(OUT+'blob.json','w').write(j);print('blob',len(z))
 def out(n,h,rows):
     with open(D+n,'w',newline='') as f:x=csv.writer(f);x.writerow(h);x.writerows(rows)
@@ -39,3 +49,6 @@ s=MO['series'];ym=[f'{1968+i//12}-{i%12+1:02d}' for i in range(len(s['all']))];o
 out('us_birth_response.csv',['exposure','months_after','percent_change_in_birth_rate','low95','high95'],[[k]+r for k,v in MO['path'].items() for r in v])
 out('un_forecast_scores.csv',['iso3','country','start_1995_99_as_published','un_2000_04','un_2005_09','un_2010_14','un_2015_19','later_2000_04','later_2005_09','later_2010_14','later_2015_19','trend_2015_19'],[[r['c'],r['n'],r['start']]+r['un']+r['act']+[r['trend'][3]] for r in U['rows']])
 out('gss_reweighting.csv',['held','late_at_1970s_mix','early_at_2020s_mix','share_late_pct','share_early_pct','share_average_pct','eff_n_late','eff_n_early'],[[k,v['late'],v['early']]+v['s']+v['ess'] for k,v in SV['combo'].items()])
+
+nm=dict(same='no change',trend='repeat the last five years',damped='recent change, faded',r_own='formula: own level and recent changes',r_ages="formula plus mothers' ages",r_near='formula plus ages and similar countries',r_eco='formula plus everything, including income and jobs',g_near='decision trees: own past, ages, similar countries',g_eco='decision trees with everything',mix='average of formula and trees');rows=[[p,nm[k],q]+BF[t][k] for t,p,q in(('sel','1985-1999','children per woman'),('test','2005-2022','children per woman')) for k in nm]+[['2005-2022',dict(same='no change',trend='repeat the last five years',rate='rate forecast only',women='count of women only',formula='formula: rate and women')[k],'percent of births']+v for k,v in BF['births'].items()]
+out('best_model_scores.csv',['forecast_made','model','unit','average_1_to_10_years']+[f'{h}_years_ahead' for h in range(1,11)],rows)
