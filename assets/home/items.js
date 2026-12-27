@@ -5,7 +5,7 @@ const items=[
 [17,2,'Simulation',4,"Will AI put analysts out of work?","Double the team’s productivity. Now put yourself in the boss’s shoes."],
 [1,0,'Explorer',5,"When you say 80%, how often are you right?","Eleven years of guesses from the Narcissist Forecasting Contest.",'Forecasting'],
 [13,1,'Data story',5,"When should the year begin?","Seven calendars, from the spring equinox to the end of the rains."],
-[2,1,'Data story',12,"Why are people having fewer children?","One clue is the gap between how many children people want and how many they have.",'Explorer'],
+[2,1,'Data story',15,"Why are people having fewer children?","Put eight explanations to the test, then try to beat the UN’s forecast.",'Explorer'],
 [14,1,'Explorer',5,"Do expensive gyms attract wealthier members?","Equinox and Planet Fitness leave very different footprints on the map."],
 [12,1,'Explorer',5,"How can unemployment and employment both fall?","Rhode Island’s numbers make more sense once you count the people who stopped looking."],
 [9,2,'Simulation',4,"Which career would you bet on?","A lawyer and a startup founder walk into the 90th percentile."],
