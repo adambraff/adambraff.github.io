@@ -1,12 +1,12 @@
 {
- "at": "2026-12-26T02:58:22Z",
+ "at": "2026-12-27T02:33:18Z",
  "days": 7,
- "within1": 9,
+ "within1": 7,
  "within025": 0,
  "high": 0,
  "bands": [
   0,
-  5,
+  3,
   4
  ],
  "newest": "2026-12-23",
@@ -28,24 +28,6 @@
    "high": false,
    "dx": 0.16,
    "dy": -0.25
-  },
-  {
-   "offense": "Larceny, Other",
-   "place": "Williams St",
-   "dist": 0.34,
-   "date": "2026-12-19",
-   "high": false,
-   "dx": -0.24,
-   "dy": -0.29
-  },
-  {
-   "offense": "Vandalism",
-   "place": "East St",
-   "dist": 0.36,
-   "date": "2026-12-19",
-   "high": false,
-   "dx": 0,
-   "dy": -0.36
   },
   {
    "offense": "Larceny, Motor",
@@ -82,6 +64,15 @@
    "high": false,
    "dx": -0.84,
    "dy": -0.13
+  },
+  {
+   "offense": "DUI",
+   "place": "100 India St",
+   "dist": 0.67,
+   "date": "2026-12-22",
+   "high": false,
+   "dx": -0.11,
+   "dy": -0.66
   }
  ],
  "url": "https://adambraff.github.io/tools/crime-map/?days=7"
