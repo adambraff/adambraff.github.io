@@ -1,0 +1,19 @@
+chain_a,chain_b,national_difference,minimum_clubs,metros,sa,sb,equal,lo,hi,pooled,shared_market_raw,median,wins
+Equinox,Life Time,4.93,1,17,121,110,-0.51,-4.3,3.57,-0.59,2.06,-0.95,6
+Equinox,Life Time,4.93,3,7,101,71,-2.11,-4.55,0.18,-1.7,-0.44,-1.78,2
+Equinox,Life Time,4.93,5,5,71,54,-1.24,-4.61,1.41,-0.75,1.01,-0.54,2
+Life Time,Planet Fitness,13.76,1,46,195,1518,11.03,9.63,12.52,11.32,10.33,10.33,46
+Life Time,Planet Fitness,13.76,3,21,165,1113,10.43,8.72,12.27,11.05,9.74,10.32,21
+Life Time,Planet Fitness,13.76,5,13,137,816,9.81,8.12,11.35,10.73,9.37,9.87,13
+Club Pilates,Orangetheory,0.48,1,201,1254,1132,0.41,-0.17,0.98,0.23,0.21,0.03,102
+Club Pilates,Orangetheory,0.48,3,74,1049,954,0.33,-0.2,0.87,0.19,0.16,0.17,38
+Club Pilates,Orangetheory,0.48,5,45,931,855,0.6,0.06,1.21,0.23,0.25,0.65,24
+Crunch Fitness,Planet Fitness,2.3,1,181,558,2265,0.32,-0.13,0.75,0.95,0.91,0.11,93
+Crunch Fitness,Planet Fitness,2.3,3,48,391,1545,1.15,0.33,1.98,1.56,1.86,1.31,31
+Crunch Fitness,Planet Fitness,2.3,5,29,323,1198,2.08,0.95,3.21,2.06,1.9,1.81,23
+Onelife Fitness,Life Time,-3.35,1,5,52,21,-3.82,-6.36,-0.25,-4.09,-2.45,-5.0,1
+Onelife Fitness,Life Time,-3.35,3,2,45,14,-4.46,-5.32,-3.6,-4.24,-2.76,-4.46,0
+Onelife Fitness,Life Time,-3.35,5,2,45,14,-4.46,-5.32,-3.6,-4.24,-2.76,-4.46,0
+Onelife Fitness,Planet Fitness,10.41,1,12,73,217,4.7,2.69,7.06,5.81,6.4,4.79,12
+Onelife Fitness,Planet Fitness,10.41,3,5,63,177,3.58,1.05,6.29,5.38,6.84,1.38,5
+Onelife Fitness,Planet Fitness,10.41,5,4,59,150,4.13,0.97,7.3,5.97,7.19,3.92,4

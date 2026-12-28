@@ -1,0 +1,16 @@
+outcome,sample,model,per_10_points,se,lo,hi,n,metros,wild_p
+Life Time starting price ($),all available clubs,"Neighborhood income only, by census tract",28.7,5.7,17.0,40.4,175,26,0.006
+Life Time starting price ($),all available clubs,"+ household density, by census tract",36.5,6.4,23.3,49.8,175,26,0.002
+Life Time starting price ($),all available clubs,"Neighborhood income only, by block group",27.6,5.9,15.4,39.7,175,26,0.008
+Life Time starting price ($),all available clubs,+ household density and jobs,35.5,6.3,22.6,48.4,175,26,0.003
+Life Time starting price ($),all available clubs,+ club age,26.2,6.0,13.8,38.6,175,26,0.001
+Life Time starting price ($),all available clubs,+ nearby full-size rivals and own clubs,31.5,6.6,17.9,45.1,158,24,0.001
+Life Time starting price ($),same clubs in every row,"Neighborhood income only, by block group",39.4,7.1,24.1,54.7,67,14,0.018
+Life Time starting price ($),same clubs in every row,+ household density and jobs,53.3,9.9,31.9,74.6,67,14,0.008
+Life Time starting price ($),same clubs in every row,+ club age,33.3,10.7,10.1,56.5,67,14,0.014
+Life Time starting price ($),same clubs in every row,+ nearby full-size rivals and own clubs,39.2,11.4,14.5,63.9,67,14,0.035
+Life Time starting price ($),same clubs in every row,+ building size,39.7,11.9,14.0,65.4,67,14,0.031
+base,Crunch Fitness,Neighborhood income only,5.2,2.2,0.8,9.6,457,82,0.033
+steady,Crunch Fitness,Neighborhood income only,5.3,2.2,0.8,9.8,457,82,0.033
+base,EoS Fitness,Neighborhood income only,0.6,0.8,-1.1,2.3,182,17,0.669
+steady,EoS Fitness,Neighborhood income only,0.6,0.8,-1.1,2.3,182,17,0.663

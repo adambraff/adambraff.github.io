@@ -1,0 +1,15 @@
+step,count
+"Interviews, April 2023 to March 2026 (none in October or November 2025)",51306.0
+Separate households in those interviews,23516.0
+Household-by-income-band combinations (a household can change bands between interviews),30407.0
+Interviews with some income imputed by BLS,20849.0
+Interviews missing income after imputation,0.0
+Health club records (item 830),9376.0
+"Records bought for someone outside the household, excluded",47.0
+Own-use records with the same amount every month,7988.0
+Own-use records with one-time or varying amounts,1341.0
+Zero or negative amounts,0.0
+Interviews with a recurring payment,7467.0
+Interviews with more than one recurring record,476.0
+Interviews with any payment,8185.0
+Average weighted households (millions),136.2
