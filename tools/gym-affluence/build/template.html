@@ -153,10 +153,17 @@ details .sc{overflow-x:auto}th,td{padding:5px 14px 5px 0;text-align:right;border
 <figure><figcaption>Advertised monthly price range, and the share of households within three miles earning $200,000 or more</figcaption><svg class="scat" id="scat" role="img" aria-label="Price range against neighborhood affluence for 11 chains"></svg>
 <p class="note">Prices are from Gymdesk’s December 2026 comparison, on a logarithmic scale. Those for Equinox, Anytime Fitness, Orangetheory and F45 are its estimates, because the chains don’t publish national prices.</p></figure>
 
+<h2>Life Time charges more where people earn more</h2>
+<p>Comparing chains mixes price with everything else that differs between them, so it helps to hold the brand constant. On December 27, 2026, Life Time’s posted starting prices for one adult ran from $99 to $399 a month at 195 US clubs. When each club is compared only with others in its metro area, 10 percentage points more high-income households nearby go with a price about $29 higher (95 percent confidence interval: $17 to $40).</p>
+<p>That complicates the word “attract.” If a company sets its price by the neighborhood, then rich surroundings are partly the reason for the high price, and the price is not necessarily what brings rich members in. The pattern is strong in Chicago, Detroit and Minneapolis, and it is absent or reversed in New York, Atlanta, Denver and Washington.</p>
+<figure><figcaption>Life Time starting price per month, and the share of households within three miles earning $200,000 or more</figcaption>
+<div class="mapctl"><label>Highlight<select id="lM"></select></label></div>
+<div class="mapbox" style="background:none"><svg class="scat" id="lt" role="img"></svg><div class="tip" id="ltip"></div></div>
+<p class="mapsay" id="lsay" aria-live="polite"></p></figure>
+
 <h2>What this can’t tell you yet</h2>
-<p>“Attract” is a claim about cause. A premium club could draw rich members because of its price, its amenities or its address, and chains choose all three together. The neighborhood around a club is also a rough guide to its members, especially in Manhattan, where many people join a gym near work. Four kinds of data would help:</p>
+<p>“Attract” is a claim about cause. A premium club could draw rich members because of its price, its amenities or its address, and chains choose all three together. The neighborhood around a club is also a rough guide to its members, especially in Manhattan, where many people join a gym near work. Three kinds of data would help:</p>
 <ul>
-<li><b>Prices club by club.</b> Life Time sets its rates club by club. If its more expensive clubs are in richer places even within one metro area, the company is pricing to the neighborhood.</li>
 <li><b>Visitors’ home neighborhoods.</b> Anonymized phone-location panels estimate where a club’s visitors live. If premium members are richer than the neighbors who don’t join, then price is sorting people as well as location.</li>
 <li><b>A price change.</b> In the summer of 2024 Planet Fitness raised its basic membership for new members from $10 to $15. If price does the sorting, new members’ home neighborhoods should have become slightly richer afterward, compared with those of nearby Crunch clubs.</li>
 <li><b>Openings.</b> When a premium club opens near a cheap one, the change in who visits the cheap one would show how many of its richer members were there only for lack of an alternative.</li>
@@ -168,17 +175,18 @@ details .sc{overflow-x:auto}th,td{padding:5px 14px 5px 0;text-align:right;border
 <li><a href="https://www.bls.gov/tus/data.htm">American Time Use Survey</a>, 2003 to 2025 file, using diary entries located at a “gym/health club.”</li>
 <li><a href="https://www.census.gov/programs-surveys/acs">American Community Survey</a>, 2020 to 2024 five-year estimates, table B19001, by census tract.</li>
 <li>Club locations from <a href="https://alltheplaces.xyz">All the Places</a> (chains’ own store locators, December 2026), except for Planet Fitness, which comes from <a href="https://overturemaps.org">Overture Maps</a>. Equinox addresses were placed with the Census geocoder.</li>
-<li><a href="https://gymdesk.com/blog/best-gyms-in-the-usa">Gymdesk</a> for prices.</li></ul></details>
+<li><a href="https://gymdesk.com/blog/best-gyms-in-the-usa">Gymdesk</a> for chain prices. Life Time’s prices are from its own club pages.</li></ul></details>
 <details><summary>Method and limits</summary><ul>
 <li>A club’s surroundings are all census tracts whose center is within the given distance, weighted by households. When none is, the nearest tract is used.</li>
 <li>Chain averages count every location once, so a chain’s figure is dominated by the places where it has the most clubs.</li>
 <li>Overture lists about 2,990 Planet Fitness clubs in the United States, somewhat more than the company reports, so a few are probably closed or duplicated. Store locators can also include clubs that haven’t opened yet.</li>
+<li>The Life Time estimate is a regression of price on the three-mile share with a separate average for each of the 26 metro areas that have at least two clubs (175 clubs), with standard errors clustered by metro area. It doesn’t account for a club’s age, size or amenities. Adding household density raises the estimate to $37.</li>
 <li>Larger households spend more and earn more. Among people living alone, the gradient is similar: 4 percent of those who spend less than $35 a month earn $200,000 or more, against 25 percent of those who spend $250 or more (80 people).</li></ul></details>
 <details><summary>What changed from the February 2026 version</summary><ul>
 <li>State averages were replaced with neighborhood measures. The state income figures for chains had been labeled weighted averages but gave each state equal weight.</li>
 <li>Google Trends charts were dropped. The Crunch and Planet Fitness series measured share of searches among four chains, while the Equinox and Life Time series measured interest across states, so they couldn’t be compared. People also search for gyms that exist nearby, so the charts partly measured where the clubs were.</li>
 <li>The spending section used “fees and admissions,” which also includes movies, concerts and sporting events. It now uses health club payments alone.</li></ul></details>
-<details><summary>Chain table</summary><div class="sc" id="tbl"></div><p><a href="data/clubs.csv" download>Download all club locations (CSV)</a></p></details>
+<details><summary>Chain table</summary><div class="sc" id="tbl"></div><p><a href="data/clubs.csv" download>Download all club locations (CSV)</a>, or <a href="data/lifetime_prices.csv" download>Life Time prices (CSV)</a></p></details>
 
 <footer class="site-footer"><span>Adam Braff</span><a href="https://braff.co/advice">Blog</a><a href="https://adambraff.github.io/">More tools</a></footer>
 </main>
@@ -225,7 +233,7 @@ function draw(){const m=D.metros[$('mM').value],A=$('mA').value,B=$('mB').value,
  $('mapsay').textContent=`In the ${$('mM').value} metro area, ${m.s.toFixed(1)} percent of households earn $200,000 or more. Within three miles, the ${d(A)}${A===B?'':`; the ${d(B)}`}.`;
  cv.setAttribute('aria-label',$('mapsay').textContent)}
 ['mM','mA','mB'].forEach(i=>$(i).onchange=()=>{if(i==='mM')chains();draw()});chains();draw();
-let rz,lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rz);rz=setTimeout(()=>{draw();scat()},120)});
+let rz,lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rz);rz=setTimeout(()=>{draw();scat();lt()},120)});
 const tip=$('tip');function hov(e){const b=$('map').getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let best=null,bd=1e9;pts.forEach(p=>{const d=Math.hypot(p[0]-x,p[1]-y)-(p[3]?8:0);if(d<bd){bd=d;best=p}});if(best&&bd<12){tip.innerHTML=best[2];tip.style.display='block';tip.style.left=Math.min(best[0]+12,b.width-tip.offsetWidth-4)+'px';tip.style.top=Math.max(4,best[1]-tip.offsetHeight-10)+'px'}else tip.style.display='none'}
 $('map').onpointermove=hov;$('map').onpointerdown=hov;$('map').onpointerleave=()=>tip.style.display='none';
 // price scatter
@@ -238,6 +246,19 @@ function scat(){const s=$('scat'),W=s.parentNode.clientWidth,mob=W<600,H=mob?440
  const short={'Planet Fitness':'Planet','Crunch Fitness':'Crunch','Anytime Fitness':'Anytime','LA Fitness':'LA','24 Hour Fitness':'24 Hour'};
  D.price.forEach(p=>{const X0=x(p.x),a=y(p.lo),b=y(p.hi),[w,an]=pos[p.c],m=(a+b)/2,lx=w=='r'?X0+10:w=='l'?X0-10:an=='end'?X0+4:X0,ly=w=='t'?b-12:w=='b'?a+22:m+5;h+=`<g><title>${p.c}: $${p.lo} to $${p.hi} a month; ${p.x}% within 3 miles</title><line x1="${X0}" x2="${X0}" y1="${a}" y2="${b}" stroke="#0f4256" stroke-width="7" stroke-linecap="round"/><text x="${lx}" y="${ly}" text-anchor="${an}" font-size="${mob?13:16}" font-weight="600" stroke="#fff" stroke-width="4" paint-order="stroke">${ap(mob&&short[p.c]||p.c)}</text></g>`});s.innerHTML=h}
 scat();
+// Life Time clubs
+D.ltm.forEach(m=>$('lM').add(new Option(m)));$('lM').value='Chicago';
+function lt(){const s=$('lt'),W=s.parentNode.clientWidth,H=W<600?400:480,L=52,B=52,M=$('lM').value,x=v=>L+10+(v-5)/57*(W-L-20),y=p=>H-B-(p-75)/350*(H-B-14);s.setAttribute('viewBox',`0 0 ${W} ${H}`);let h='';
+ [100,200,300,400].forEach(p=>h+=`<line x1="${L}" x2="${W}" y1="${y(p)}" y2="${y(p)}" stroke="#e1e8ea"/><text x="${L-8}" y="${y(p)+5}" text-anchor="end" font-size="14">$${p}</text>`);
+ [10,20,30,40,50,60].forEach(v=>h+=`<text x="${x(v)}" y="${H-B+24}" text-anchor="middle" font-size="14">${v}%</text>`);
+ h+=`<text x="${W}" y="${H-4}" text-anchor="end" font-size="14">of households within 3 miles earn $200,000 or more</text>`;
+ const on=D.lt.filter(c=>c[3]===M),mean=a=>a.reduce((p,q)=>p+q,0)/a.length;
+ [...D.lt.filter(c=>c[3]!==M),...on].forEach(c=>{const o=c[3]===M;h+=`<circle cx="${x(c[0])}" cy="${y(c[1])}" r="${o?7.5:5.5}" fill="${o?'#d3263a':'#96b3be'}" fill-opacity="${o?1:.75}" stroke="#fff" stroke-width="1.5" data-t="<b>${ap(c[2])}</b>${c[3]?', '+c[3]:''}<br>$${c[1]} a month; ${c[0]}% nearby"/>`});s.innerHTML=h;
+ const lo=on.reduce((a,b)=>b[1]<a[1]?b:a),hi=on.reduce((a,b)=>b[1]>a[1]?b:a),srt=[...on].sort((a,b)=>a[0]-b[0]),k=Math.floor(on.length/2),p0=mean(srt.slice(0,k).map(c=>c[1])),p1=mean(srt.slice(-k).map(c=>c[1]));
+ $('lsay').textContent=`${M} has ${on.length} Life Time clubs, priced from $${lo[1]} to $${hi[1]}. The ${k} with the richest surroundings average $${Math.round(p1)} a month, and the ${k} with the least rich average $${Math.round(p0)}.`;s.setAttribute('aria-label',$('lsay').textContent)}
+lt();$('lM').onchange=lt;
+const lt2=$('ltip'),lh=e=>{const t=e.target.dataset&&e.target.dataset.t;if(!t){lt2.style.display='none';return}const b=$('lt').getBoundingClientRect(),c=e.target.getBoundingClientRect();lt2.innerHTML=t;lt2.style.display='block';lt2.style.left=Math.min(c.left-b.left+14,b.width-lt2.offsetWidth-4)+'px';lt2.style.top=Math.max(4,c.top-b.top-lt2.offsetHeight-6)+'px'};
+$('lt').onpointermove=lh;$('lt').onpointerdown=lh;$('lt').onpointerleave=()=>lt2.style.display='none';
 $('tbl').innerHTML='<table><thead><tr><th>Chain</th><th>Locations</th><th>States</th><th>Within 1 mile</th><th>Within 3 miles</th><th>Metro areas</th><th>States’ share</th></tr></thead><tbody>'+D.chains.map(c=>`<tr><td>${ap(c.c)}</td><td>${c.n.toLocaleString()}</td><td>${c.st}</td><td>${c.v[3].toFixed(1)}%</td><td>${c.v[2].toFixed(1)}%</td><td>${c.v[1].toFixed(1)}%</td><td>${c.v[0].toFixed(1)}%</td></tr>`).join('')+'</tbody></table>';
 </script>
 </body>
