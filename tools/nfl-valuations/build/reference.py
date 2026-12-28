@@ -26,6 +26,7 @@ SOURCES={
 'gb19':('247Sports','Packers’ profit tumbles as expenses soar','https://247sports.com/nfl/green-bay-packers/Article/Packers-profit-tumbles-expenses-soar-133620151/','2019-07'),
 'gb16':('ESPN','Packers raked in $222.6M in national revenue in fiscal 2015','http://www.espn.com/nfl/story/_/id/16486925','2016-07'),
 'gb17':('Green Bay Packers','2017 annual report (via Rodney Fort)','https://sites.google.com/site/rodswebpages/codes','2017'),
+'logos':('NFL','Club logos, from NFL.com (Bears primary mark from ESPN)','https://www.nfl.com/teams/','2026'),
 'cbs26':('CBS Sports','NFL team valuations for 2026','https://www.cbssports.com/nfl/news/nfl-team-valuations-for-2026-cowboys/','2026-08'),
 }
 def w(slug): return 'https://en.wikipedia.org/wiki/'+slug

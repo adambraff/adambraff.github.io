@@ -10,7 +10,7 @@ const items=[
 [12,1,'Explorer',5,"How can unemployment and employment both fall?","Rhode Island’s numbers make more sense once you count the people who stopped looking."],
 [9,2,'Simulation',4,"Which career would you bet on?","A lawyer and a startup founder walk into the 90th percentile."],
 [11,2,'Data story',15,"Who gains from rent control?","A 4% cap in Providence looks different on either side of a lease.",'Simulation'],
-[4,2,'Explorer',5,"What’s an NFL win worth?","Try pricing the Cowboys on their record alone."],
+[4,2,'Data story',8,"What’s an NFL win worth?","The Bengals nearly doubled in value. The Eagles won a Super Bowl and didn’t.",'Explorer'],
 [3,2,'Simulation',7,"How many jobs will AI eliminate?","A model of US employment through 2035. You set the pace of automation."],
 [6,3,'Assessment',10,"Where did all those hours go?","Rank your skills, then compare the order with the time you spent practicing."],
 [5,3,'Assessment',8,"What kind of analyst are you?","Rate your command of the business, the statistics and the code."],

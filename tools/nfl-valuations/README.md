@@ -8,7 +8,7 @@ An illustrated analysis and data explorer built on all 29 editions of Forbes's N
 
 - `index.html`: the published page. Generated, so edit `build/page.html` instead.
 - `data/`: downloadable CSVs, with `data_dictionary.csv` and `sources.csv`.
-- `build/`: the pipeline and tests.
+- `build/`: the pipeline and tests. `build/logos/` holds the club logos embedded in the page (NFL.com; the Bears mark is from ESPN because NFL.com serves a throwback). They are trademarks of the clubs, used to identify teams.
 
 ## Rebuild
 
