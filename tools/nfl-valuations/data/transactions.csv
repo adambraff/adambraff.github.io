@@ -1,0 +1,16 @@
+id,team,first_public_month,deal,price_or_implied_value_usd_m,prior_edition,prior_value_usd_m,months_elapsed,premium_pct,premium_after_league_growth_pct,stake,stage,in_accuracy_summary,note,sources
+NYJ00,NYJ,2000-01,Jets to Woody Johnson,635,1999,363,4,74.9311,70.0646,100%,closed,1,,https://sites.google.com/site/rodswebpages/codes
+ATL01,ATL,2001-12,Falcons to Arthur Blank,545,2001,338,3,61.2426,56.1895,100%,closed,1,,https://sites.google.com/site/rodswebpages/codes https://en.wikipedia.org/wiki/Atlanta_Falcons
+MIN05,MIN,2005-05,Vikings to the Wilf group,600,2004,604,8,-0.662252,-7.81723,100%,closed,1,,https://sites.google.com/site/rodswebpages/codes https://en.wikipedia.org/wiki/Zygi_Wilf
+CLE12,CLE,2012-08,Browns to Jimmy Haslam,1050,2011,977,11,7.47185,1.03565,"100%, in two steps",closed,1,Fort lists $1.05B; other reports round to $1B,https://sites.google.com/site/rodswebpages/codes https://en.wikipedia.org/wiki/History_of_the_Cleveland_Browns
+BUF14,BUF,2014-09,Bills to Terry and Kim Pegula,1400,2014,935,1,49.7326,46.1144,100%,closed,1,,https://sites.google.com/site/rodswebpages/codes https://en.wikipedia.org/wiki/Buffalo_Bills
+CAR18,CAR,2018-05,Panthers to David Tepper,2275,2017,2300,8,-1.08696,-2.35318,100%,closed,1,Price includes the stadium,https://sites.google.com/site/rodswebpages/codes https://en.wikipedia.org/wiki/Carolina_Panthers
+DEN22,DEN,2022-06,Broncos to the Walton-Penner group,4650,2021,3750,10,24,0.749591,100%,closed,1,,https://www.forbes.com/sites/justinteitelbaum/2026/09/09/the-nfls-most-valuable-teams-2026 https://en.wikipedia.org/wiki/Denver_Broncos
+WAS23,WAS,2023-05,Commanders to Josh Harris,6050,2022,5600,9,8.03571,-2.50669,100%,closed,1,Price includes the stadium and land,https://www.cbssports.com/nfl/news/nfl-team-valuations-for-2026-cowboys/ https://en.wikipedia.org/wiki/Washington_Commanders
+SEA26,SEA,2026-07,Seahawks to the Khosla group,9612,2025,6700,11,43.4627,12.0903,100%,closed,1,,https://www.forbes.com/sites/justinteitelbaum/2026/09/09/the-nfls-most-valuable-teams-2026 https://www.cbssports.com/nfl/news/nfl-team-valuations-for-2026-cowboys/ https://en.wikipedia.org/wiki/Seattle_Seahawks
+WAS99,WAS,1999-05,Redskins to Daniel Snyder,800,1998,403,6,98.5112,67.3483,100%,closed,0,Bundled with the stadium and its debt; Forbes put the team alone at $590M,https://sites.google.com/site/rodswebpages/codes https://www.forbes.com/forbes/1999/0920/6407170s3.html
+JAX11,JAX,2011-11,Jaguars to Shahid Khan,710,2011,725,2,-2.06897,-3.13794,100%,closed,0,Published prices conflict,https://sites.google.com/site/rodswebpages/codes
+MIA24,MIA,2024-12,"Dolphins, 13% to Ares and others",8100,2024,6200,4,30.6452,21.232,minority,closed,0,Valuation implied by a minority stake,https://en.wikipedia.org/wiki/Miami_Dolphins
+BUF24,BUF,2024-12,"Bills, 20.6% to Arctos and others",5600,2024,4200,4,33.3333,23.9036,minority,closed,0,Valuation implied by a minority stake,https://en.wikipedia.org/wiki/Buffalo_Bills
+SF25,SF,2025-05,"49ers, 9.2% in two deals",8500,2024,6800,9,25,5.76883,minority,closed,0,Valuation implied by a minority stake,https://en.wikipedia.org/wiki/San_Francisco_49ers
+NYG25,NYG,2025-09,"Giants, 10% to the Koch family",10000,2025,10100,1,-0.990099,-3.24137,minority,agreed,0,“Over $10 billion”,https://en.wikipedia.org/wiki/New_York_Giants

@@ -1,0 +1,34 @@
+file,column,definition
+team_years,team,
+team_years,team_name,
+team_years,forbes_edition,Year Forbes published the list
+team_years,season_measured,"NFL season completed before that edition; records, revenue and market data are for this season"
+team_years,value_usd_m,"Forbes estimate of enterprise value (equity plus net debt), nominal $M"
+team_years,revenue_usd_m,"Forbes estimate of revenue net of stadium debt service, nominal $M; Forbes did not print revenue in the 2024 article"
+team_years,operating_income_usd_m,"Forbes estimate, roughly EBITDA, nominal $M"
+team_years,win_share,"(wins + half of ties) / games, regular season"
+team_years,wins,
+team_years,losses,
+team_years,ties,
+team_years,made_playoffs,
+team_years,bye,1 if the club skipped the wild-card round
+team_years,postseason_wins,"Games won in the postseason, byes not counted"
+team_years,super_bowl_appearance,
+team_years,super_bowl_win,
+team_years,win_share_3yr,
+team_years,win_share_5yr,
+team_years,playoff_rate_5yr,Share of the last five seasons with a playoff berth; blank unless all five are available
+team_years,super_bowls_to_date,Super Bowls won through the season measured
+team_years,super_bowls_last_10,Super Bowls won in the last 10 seasons including the season measured
+team_years,metro_population_per_club,"Metro population divided by the NFL clubs sharing it; Green Bay includes Milwaukee, the Bay Area combines San Francisco-Oakland and San Jose"
+team_years,metro_population,
+team_years,metro_income_per_capita_usd,"BEA personal income per person, nominal $"
+team_years,home_stadium,
+team_years,stadium_age,Seasons since the home building opened or was rebuilt
+team_years,national_revenue_proxy_usd_m,"National revenue per club as reported by the Packers, from the 2014 season on"
+team_years,value_source,
+team_years,edition_date,"Exact date where a source prints it, otherwise the month"
+value_bridges,revenue_effect_usd_m,Midpoint decomposition; effects sum exactly to the change in value
+value_bridges,shared_revenue_effect_usd_m,Midpoint decomposition; effects sum exactly to the change in value
+value_bridges,local_revenue_effect_usd_m,Midpoint decomposition; effects sum exactly to the change in value
+value_bridges,multiple_effect_usd_m,Midpoint decomposition; effects sum exactly to the change in value

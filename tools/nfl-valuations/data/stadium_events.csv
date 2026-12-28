@@ -1,0 +1,226 @@
+event,name,teams,type,commitment_date,commitment,first_regular_season_game,anchor,edition_offset,league_relative_index,public_usd_m_low,public_usd_m_high,note,source
+DAL,AT&T Stadium,DAL,new stadium,2004-11-02,Arlington voters approve a tax increase for the city’s share,2009-09-20,commit,-5,132.629,325,325,City of Arlington contribution,https://en.wikipedia.org/wiki/AT%26T_Stadium
+DAL,AT&T Stadium,DAL,new stadium,2004-11-02,Arlington voters approve a tax increase for the city’s share,2009-09-20,commit,-4,125.477,325,325,City of Arlington contribution,https://en.wikipedia.org/wiki/AT%26T_Stadium
+DAL,AT&T Stadium,DAL,new stadium,2004-11-02,Arlington voters approve a tax increase for the city’s share,2009-09-20,commit,-3,116.404,325,325,City of Arlington contribution,https://en.wikipedia.org/wiki/AT%26T_Stadium
+DAL,AT&T Stadium,DAL,new stadium,2004-11-02,Arlington voters approve a tax increase for the city’s share,2009-09-20,commit,-2,107.512,325,325,City of Arlington contribution,https://en.wikipedia.org/wiki/AT%26T_Stadium
+DAL,AT&T Stadium,DAL,new stadium,2004-11-02,Arlington voters approve a tax increase for the city’s share,2009-09-20,commit,-1,100,325,325,City of Arlington contribution,https://en.wikipedia.org/wiki/AT%26T_Stadium
+DAL,AT&T Stadium,DAL,new stadium,2004-11-02,Arlington voters approve a tax increase for the city’s share,2009-09-20,commit,0,103.021,325,325,City of Arlington contribution,https://en.wikipedia.org/wiki/AT%26T_Stadium
+DAL,AT&T Stadium,DAL,new stadium,2004-11-02,Arlington voters approve a tax increase for the city’s share,2009-09-20,commit,1,103.724,325,325,City of Arlington contribution,https://en.wikipedia.org/wiki/AT%26T_Stadium
+DAL,AT&T Stadium,DAL,new stadium,2004-11-02,Arlington voters approve a tax increase for the city’s share,2009-09-20,commit,2,124.353,325,325,City of Arlington contribution,https://en.wikipedia.org/wiki/AT%26T_Stadium
+DAL,AT&T Stadium,DAL,new stadium,2004-11-02,Arlington voters approve a tax increase for the city’s share,2009-09-20,commit,3,123.025,325,325,City of Arlington contribution,https://en.wikipedia.org/wiki/AT%26T_Stadium
+DAL,AT&T Stadium,DAL,new stadium,2004-11-02,Arlington voters approve a tax increase for the city’s share,2009-09-20,commit,4,125.604,325,325,City of Arlington contribution,https://en.wikipedia.org/wiki/AT%26T_Stadium
+DAL,AT&T Stadium,DAL,new stadium,2004-11-02,Arlington voters approve a tax increase for the city’s share,2009-09-20,commit,5,140.121,325,325,City of Arlington contribution,https://en.wikipedia.org/wiki/AT%26T_Stadium
+DAL,AT&T Stadium,DAL,new stadium,2004-11-02,Arlington voters approve a tax increase for the city’s share,2009-09-20,open,-5,82.0206,325,325,City of Arlington contribution,https://en.wikipedia.org/wiki/AT%26T_Stadium
+DAL,AT&T Stadium,DAL,new stadium,2004-11-02,Arlington voters approve a tax increase for the city’s share,2009-09-20,open,-4,82.5801,325,325,City of Arlington contribution,https://en.wikipedia.org/wiki/AT%26T_Stadium
+DAL,AT&T Stadium,DAL,new stadium,2004-11-02,Arlington voters approve a tax increase for the city’s share,2009-09-20,open,-3,99.0039,325,325,City of Arlington contribution,https://en.wikipedia.org/wiki/AT%26T_Stadium
+DAL,AT&T Stadium,DAL,new stadium,2004-11-02,Arlington voters approve a tax increase for the city’s share,2009-09-20,open,-2,97.9465,325,325,City of Arlington contribution,https://en.wikipedia.org/wiki/AT%26T_Stadium
+DAL,AT&T Stadium,DAL,new stadium,2004-11-02,Arlington voters approve a tax increase for the city’s share,2009-09-20,open,-1,100,325,325,City of Arlington contribution,https://en.wikipedia.org/wiki/AT%26T_Stadium
+DAL,AT&T Stadium,DAL,new stadium,2004-11-02,Arlington voters approve a tax increase for the city’s share,2009-09-20,open,0,111.557,325,325,City of Arlington contribution,https://en.wikipedia.org/wiki/AT%26T_Stadium
+DAL,AT&T Stadium,DAL,new stadium,2004-11-02,Arlington voters approve a tax increase for the city’s share,2009-09-20,open,1,112.808,325,325,City of Arlington contribution,https://en.wikipedia.org/wiki/AT%26T_Stadium
+DAL,AT&T Stadium,DAL,new stadium,2004-11-02,Arlington voters approve a tax increase for the city’s share,2009-09-20,open,2,119.906,325,325,City of Arlington contribution,https://en.wikipedia.org/wiki/AT%26T_Stadium
+DAL,AT&T Stadium,DAL,new stadium,2004-11-02,Arlington voters approve a tax increase for the city’s share,2009-09-20,open,3,124.705,325,325,City of Arlington contribution,https://en.wikipedia.org/wiki/AT%26T_Stadium
+DAL,AT&T Stadium,DAL,new stadium,2004-11-02,Arlington voters approve a tax increase for the city’s share,2009-09-20,open,4,141.624,325,325,City of Arlington contribution,https://en.wikipedia.org/wiki/AT%26T_Stadium
+DAL,AT&T Stadium,DAL,new stadium,2004-11-02,Arlington voters approve a tax increase for the city’s share,2009-09-20,open,5,128.572,325,325,City of Arlington contribution,https://en.wikipedia.org/wiki/AT%26T_Stadium
+NY,MetLife Stadium,NYG NYJ,new shared stadium,,,2010-09-12,commit,,,,,Built by the two clubs; no construction subsidy recorded here,https://en.wikipedia.org/wiki/MetLife_Stadium
+NY,MetLife Stadium,NYG NYJ,new shared stadium,,,2010-09-12,open,-5,86.4963,,,Built by the two clubs; no construction subsidy recorded here,https://en.wikipedia.org/wiki/MetLife_Stadium
+NY,MetLife Stadium,NYG NYJ,new shared stadium,,,2010-09-12,open,-4,89.1347,,,Built by the two clubs; no construction subsidy recorded here,https://en.wikipedia.org/wiki/MetLife_Stadium
+NY,MetLife Stadium,NYG NYJ,new shared stadium,,,2010-09-12,open,-3,99.2621,,,Built by the two clubs; no construction subsidy recorded here,https://en.wikipedia.org/wiki/MetLife_Stadium
+NY,MetLife Stadium,NYG NYJ,new shared stadium,,,2010-09-12,open,-2,99.2167,,,Built by the two clubs; no construction subsidy recorded here,https://en.wikipedia.org/wiki/MetLife_Stadium
+NY,MetLife Stadium,NYG NYJ,new shared stadium,,,2010-09-12,open,-1,100,,,Built by the two clubs; no construction subsidy recorded here,https://en.wikipedia.org/wiki/MetLife_Stadium
+NY,MetLife Stadium,NYG NYJ,new shared stadium,,,2010-09-12,open,0,106.992,,,Built by the two clubs; no construction subsidy recorded here,https://en.wikipedia.org/wiki/MetLife_Stadium
+NY,MetLife Stadium,NYG NYJ,new shared stadium,,,2010-09-12,open,1,109.214,,,Built by the two clubs; no construction subsidy recorded here,https://en.wikipedia.org/wiki/MetLife_Stadium
+NY,MetLife Stadium,NYG NYJ,new shared stadium,,,2010-09-12,open,2,110.433,,,Built by the two clubs; no construction subsidy recorded here,https://en.wikipedia.org/wiki/MetLife_Stadium
+NY,MetLife Stadium,NYG NYJ,new shared stadium,,,2010-09-12,open,3,119.947,,,Built by the two clubs; no construction subsidy recorded here,https://en.wikipedia.org/wiki/MetLife_Stadium
+NY,MetLife Stadium,NYG NYJ,new shared stadium,,,2010-09-12,open,4,120.699,,,Built by the two clubs; no construction subsidy recorded here,https://en.wikipedia.org/wiki/MetLife_Stadium
+NY,MetLife Stadium,NYG NYJ,new shared stadium,,,2010-09-12,open,5,109.888,,,Built by the two clubs; no construction subsidy recorded here,https://en.wikipedia.org/wiki/MetLife_Stadium
+SF,Levi’s Stadium,SF,new stadium,2012-02-02,NFL owners approve a $200M loan,2014-09-14,commit,-5,87.3587,,,The city stadium authority borrowed for construction; no net public grant recorded here,https://en.wikipedia.org/wiki/Levi%27s_Stadium
+SF,Levi’s Stadium,SF,new stadium,2012-02-02,NFL owners approve a $200M loan,2014-09-14,commit,-4,87.0639,,,The city stadium authority borrowed for construction; no net public grant recorded here,https://en.wikipedia.org/wiki/Levi%27s_Stadium
+SF,Levi’s Stadium,SF,new stadium,2012-02-02,NFL owners approve a $200M loan,2014-09-14,commit,-3,87.8461,,,The city stadium authority borrowed for construction; no net public grant recorded here,https://en.wikipedia.org/wiki/Levi%27s_Stadium
+SF,Levi’s Stadium,SF,new stadium,2012-02-02,NFL owners approve a $200M loan,2014-09-14,commit,-2,94.7023,,,The city stadium authority borrowed for construction; no net public grant recorded here,https://en.wikipedia.org/wiki/Levi%27s_Stadium
+SF,Levi’s Stadium,SF,new stadium,2012-02-02,NFL owners approve a $200M loan,2014-09-14,commit,-1,100,,,The city stadium authority borrowed for construction; no net public grant recorded here,https://en.wikipedia.org/wiki/Levi%27s_Stadium
+SF,Levi’s Stadium,SF,new stadium,2012-02-02,NFL owners approve a $200M loan,2014-09-14,commit,0,111.136,,,The city stadium authority borrowed for construction; no net public grant recorded here,https://en.wikipedia.org/wiki/Levi%27s_Stadium
+SF,Levi’s Stadium,SF,new stadium,2012-02-02,NFL owners approve a $200M loan,2014-09-14,commit,1,109.935,,,The city stadium authority borrowed for construction; no net public grant recorded here,https://en.wikipedia.org/wiki/Levi%27s_Stadium
+SF,Levi’s Stadium,SF,new stadium,2012-02-02,NFL owners approve a $200M loan,2014-09-14,commit,2,117.302,,,The city stadium authority borrowed for construction; no net public grant recorded here,https://en.wikipedia.org/wiki/Levi%27s_Stadium
+SF,Levi’s Stadium,SF,new stadium,2012-02-02,NFL owners approve a $200M loan,2014-09-14,commit,3,143.764,,,The city stadium authority borrowed for construction; no net public grant recorded here,https://en.wikipedia.org/wiki/Levi%27s_Stadium
+SF,Levi’s Stadium,SF,new stadium,2012-02-02,NFL owners approve a $200M loan,2014-09-14,commit,4,134.292,,,The city stadium authority borrowed for construction; no net public grant recorded here,https://en.wikipedia.org/wiki/Levi%27s_Stadium
+SF,Levi’s Stadium,SF,new stadium,2012-02-02,NFL owners approve a $200M loan,2014-09-14,commit,5,126.592,,,The city stadium authority borrowed for construction; no net public grant recorded here,https://en.wikipedia.org/wiki/Levi%27s_Stadium
+SF,Levi’s Stadium,SF,new stadium,2012-02-02,NFL owners approve a $200M loan,2014-09-14,open,-5,80.7339,,,The city stadium authority borrowed for construction; no net public grant recorded here,https://en.wikipedia.org/wiki/Levi%27s_Stadium
+SF,Levi’s Stadium,SF,new stadium,2012-02-02,NFL owners approve a $200M loan,2014-09-14,open,-4,85.2502,,,The city stadium authority borrowed for construction; no net public grant recorded here,https://en.wikipedia.org/wiki/Levi%27s_Stadium
+SF,Levi’s Stadium,SF,new stadium,2012-02-02,NFL owners approve a $200M loan,2014-09-14,open,-3,94.744,,,The city stadium authority borrowed for construction; no net public grant recorded here,https://en.wikipedia.org/wiki/Levi%27s_Stadium
+SF,Levi’s Stadium,SF,new stadium,2012-02-02,NFL owners approve a $200M loan,2014-09-14,open,-2,93.7199,,,The city stadium authority borrowed for construction; no net public grant recorded here,https://en.wikipedia.org/wiki/Levi%27s_Stadium
+SF,Levi’s Stadium,SF,new stadium,2012-02-02,NFL owners approve a $200M loan,2014-09-14,open,-1,100,,,The city stadium authority borrowed for construction; no net public grant recorded here,https://en.wikipedia.org/wiki/Levi%27s_Stadium
+SF,Levi’s Stadium,SF,new stadium,2012-02-02,NFL owners approve a $200M loan,2014-09-14,open,0,122.559,,,The city stadium authority borrowed for construction; no net public grant recorded here,https://en.wikipedia.org/wiki/Levi%27s_Stadium
+SF,Levi’s Stadium,SF,new stadium,2012-02-02,NFL owners approve a $200M loan,2014-09-14,open,1,114.484,,,The city stadium authority borrowed for construction; no net public grant recorded here,https://en.wikipedia.org/wiki/Levi%27s_Stadium
+SF,Levi’s Stadium,SF,new stadium,2012-02-02,NFL owners approve a $200M loan,2014-09-14,open,2,107.92,,,The city stadium authority borrowed for construction; no net public grant recorded here,https://en.wikipedia.org/wiki/Levi%27s_Stadium
+SF,Levi’s Stadium,SF,new stadium,2012-02-02,NFL owners approve a $200M loan,2014-09-14,open,3,105.912,,,The city stadium authority borrowed for construction; no net public grant recorded here,https://en.wikipedia.org/wiki/Levi%27s_Stadium
+SF,Levi’s Stadium,SF,new stadium,2012-02-02,NFL owners approve a $200M loan,2014-09-14,open,4,109.393,,,The city stadium authority borrowed for construction; no net public grant recorded here,https://en.wikipedia.org/wiki/Levi%27s_Stadium
+SF,Levi’s Stadium,SF,new stadium,2012-02-02,NFL owners approve a $200M loan,2014-09-14,open,5,111.376,,,The city stadium authority borrowed for construction; no net public grant recorded here,https://en.wikipedia.org/wiki/Levi%27s_Stadium
+MIN,U.S. Bank Stadium,MIN,new stadium,2012-05-14,Governor signs the stadium bill,2016-09-18,commit,-5,106.338,498,498,"$348M state, $150M Minneapolis",https://en.wikipedia.org/wiki/U.S._Bank_Stadium
+MIN,U.S. Bank Stadium,MIN,new stadium,2012-05-14,Governor signs the stadium bill,2016-09-18,commit,-4,105.028,498,498,"$348M state, $150M Minneapolis",https://en.wikipedia.org/wiki/U.S._Bank_Stadium
+MIN,U.S. Bank Stadium,MIN,new stadium,2012-05-14,Governor signs the stadium bill,2016-09-18,commit,-3,104.261,498,498,"$348M state, $150M Minneapolis",https://en.wikipedia.org/wiki/U.S._Bank_Stadium
+MIN,U.S. Bank Stadium,MIN,new stadium,2012-05-14,Governor signs the stadium bill,2016-09-18,commit,-2,98.5557,498,498,"$348M state, $150M Minneapolis",https://en.wikipedia.org/wiki/U.S._Bank_Stadium
+MIN,U.S. Bank Stadium,MIN,new stadium,2012-05-14,Governor signs the stadium bill,2016-09-18,commit,-1,100,498,498,"$348M state, $150M Minneapolis",https://en.wikipedia.org/wiki/U.S._Bank_Stadium
+MIN,U.S. Bank Stadium,MIN,new stadium,2012-05-14,Governor signs the stadium bill,2016-09-18,commit,0,114.695,498,498,"$348M state, $150M Minneapolis",https://en.wikipedia.org/wiki/U.S._Bank_Stadium
+MIN,U.S. Bank Stadium,MIN,new stadium,2012-05-14,Governor signs the stadium bill,2016-09-18,commit,1,112.488,498,498,"$348M state, $150M Minneapolis",https://en.wikipedia.org/wiki/U.S._Bank_Stadium
+MIN,U.S. Bank Stadium,MIN,new stadium,2012-05-14,Governor signs the stadium bill,2016-09-18,commit,2,104.859,498,498,"$348M state, $150M Minneapolis",https://en.wikipedia.org/wiki/U.S._Bank_Stadium
+MIN,U.S. Bank Stadium,MIN,new stadium,2012-05-14,Governor signs the stadium bill,2016-09-18,commit,3,105.294,498,498,"$348M state, $150M Minneapolis",https://en.wikipedia.org/wiki/U.S._Bank_Stadium
+MIN,U.S. Bank Stadium,MIN,new stadium,2012-05-14,Governor signs the stadium bill,2016-09-18,commit,4,122.483,498,498,"$348M state, $150M Minneapolis",https://en.wikipedia.org/wiki/U.S._Bank_Stadium
+MIN,U.S. Bank Stadium,MIN,new stadium,2012-05-14,Governor signs the stadium bill,2016-09-18,commit,5,123.891,498,498,"$348M state, $150M Minneapolis",https://en.wikipedia.org/wiki/U.S._Bank_Stadium
+MIN,U.S. Bank Stadium,MIN,new stadium,2012-05-14,Governor signs the stadium bill,2016-09-18,open,-5,93.6419,498,498,"$348M state, $150M Minneapolis",https://en.wikipedia.org/wiki/U.S._Bank_Stadium
+MIN,U.S. Bank Stadium,MIN,new stadium,2012-05-14,Governor signs the stadium bill,2016-09-18,open,-4,91.84,498,498,"$348M state, $150M Minneapolis",https://en.wikipedia.org/wiki/U.S._Bank_Stadium
+MIN,U.S. Bank Stadium,MIN,new stadium,2012-05-14,Governor signs the stadium bill,2016-09-18,open,-3,85.611,498,498,"$348M state, $150M Minneapolis",https://en.wikipedia.org/wiki/U.S._Bank_Stadium
+MIN,U.S. Bank Stadium,MIN,new stadium,2012-05-14,Governor signs the stadium bill,2016-09-18,open,-2,85.9667,498,498,"$348M state, $150M Minneapolis",https://en.wikipedia.org/wiki/U.S._Bank_Stadium
+MIN,U.S. Bank Stadium,MIN,new stadium,2012-05-14,Governor signs the stadium bill,2016-09-18,open,-1,100,498,498,"$348M state, $150M Minneapolis",https://en.wikipedia.org/wiki/U.S._Bank_Stadium
+MIN,U.S. Bank Stadium,MIN,new stadium,2012-05-14,Governor signs the stadium bill,2016-09-18,open,0,101.15,498,498,"$348M state, $150M Minneapolis",https://en.wikipedia.org/wiki/U.S._Bank_Stadium
+MIN,U.S. Bank Stadium,MIN,new stadium,2012-05-14,Governor signs the stadium bill,2016-09-18,open,1,99.2676,498,498,"$348M state, $150M Minneapolis",https://en.wikipedia.org/wiki/U.S._Bank_Stadium
+MIN,U.S. Bank Stadium,MIN,new stadium,2012-05-14,Governor signs the stadium bill,2016-09-18,open,2,100.516,498,498,"$348M state, $150M Minneapolis",https://en.wikipedia.org/wiki/U.S._Bank_Stadium
+MIN,U.S. Bank Stadium,MIN,new stadium,2012-05-14,Governor signs the stadium bill,2016-09-18,open,3,102.987,498,498,"$348M state, $150M Minneapolis",https://en.wikipedia.org/wiki/U.S._Bank_Stadium
+MIN,U.S. Bank Stadium,MIN,new stadium,2012-05-14,Governor signs the stadium bill,2016-09-18,open,4,102.207,498,498,"$348M state, $150M Minneapolis",https://en.wikipedia.org/wiki/U.S._Bank_Stadium
+MIN,U.S. Bank Stadium,MIN,new stadium,2012-05-14,Governor signs the stadium bill,2016-09-18,open,5,93.4441,498,498,"$348M state, $150M Minneapolis",https://en.wikipedia.org/wiki/U.S._Bank_Stadium
+ATL,Mercedes-Benz Stadium,ATL,new stadium,2013-03-19,City council approves the deal,2017-09-17,commit,-5,110.865,200,700,$200M hotel-tax bonds; reporting that counts later tax flows and parking puts the total above $700M,https://en.wikipedia.org/wiki/Mercedes-Benz_Stadium
+ATL,Mercedes-Benz Stadium,ATL,new stadium,2013-03-19,City council approves the deal,2017-09-17,commit,-4,108.554,200,700,$200M hotel-tax bonds; reporting that counts later tax flows and parking puts the total above $700M,https://en.wikipedia.org/wiki/Mercedes-Benz_Stadium
+ATL,Mercedes-Benz Stadium,ATL,new stadium,2013-03-19,City council approves the deal,2017-09-17,commit,-3,107.467,200,700,$200M hotel-tax bonds; reporting that counts later tax flows and parking puts the total above $700M,https://en.wikipedia.org/wiki/Mercedes-Benz_Stadium
+ATL,Mercedes-Benz Stadium,ATL,new stadium,2013-03-19,City council approves the deal,2017-09-17,commit,-2,103.859,200,700,$200M hotel-tax bonds; reporting that counts later tax flows and parking puts the total above $700M,https://en.wikipedia.org/wiki/Mercedes-Benz_Stadium
+ATL,Mercedes-Benz Stadium,ATL,new stadium,2013-03-19,City council approves the deal,2017-09-17,commit,-1,100,200,700,$200M hotel-tax bonds; reporting that counts later tax flows and parking puts the total above $700M,https://en.wikipedia.org/wiki/Mercedes-Benz_Stadium
+ATL,Mercedes-Benz Stadium,ATL,new stadium,2013-03-19,City council approves the deal,2017-09-17,commit,0,105.85,200,700,$200M hotel-tax bonds; reporting that counts later tax flows and parking puts the total above $700M,https://en.wikipedia.org/wiki/Mercedes-Benz_Stadium
+ATL,Mercedes-Benz Stadium,ATL,new stadium,2013-03-19,City council approves the deal,2017-09-17,commit,1,104.182,200,700,$200M hotel-tax bonds; reporting that counts later tax flows and parking puts the total above $700M,https://en.wikipedia.org/wiki/Mercedes-Benz_Stadium
+ATL,Mercedes-Benz Stadium,ATL,new stadium,2013-03-19,City council approves the deal,2017-09-17,commit,2,112.32,200,700,$200M hotel-tax bonds; reporting that counts later tax flows and parking puts the total above $700M,https://en.wikipedia.org/wiki/Mercedes-Benz_Stadium
+ATL,Mercedes-Benz Stadium,ATL,new stadium,2013-03-19,City council approves the deal,2017-09-17,commit,3,120.156,200,700,$200M hotel-tax bonds; reporting that counts later tax flows and parking puts the total above $700M,https://en.wikipedia.org/wiki/Mercedes-Benz_Stadium
+ATL,Mercedes-Benz Stadium,ATL,new stadium,2013-03-19,City council approves the deal,2017-09-17,commit,4,129.759,200,700,$200M hotel-tax bonds; reporting that counts later tax flows and parking puts the total above $700M,https://en.wikipedia.org/wiki/Mercedes-Benz_Stadium
+ATL,Mercedes-Benz Stadium,ATL,new stadium,2013-03-19,City council approves the deal,2017-09-17,commit,5,133.776,200,700,$200M hotel-tax bonds; reporting that counts later tax flows and parking puts the total above $700M,https://en.wikipedia.org/wiki/Mercedes-Benz_Stadium
+ATL,Mercedes-Benz Stadium,ATL,new stadium,2013-03-19,City council approves the deal,2017-09-17,open,-5,81.5748,200,700,$200M hotel-tax bonds; reporting that counts later tax flows and parking puts the total above $700M,https://en.wikipedia.org/wiki/Mercedes-Benz_Stadium
+ATL,Mercedes-Benz Stadium,ATL,new stadium,2013-03-19,City council approves the deal,2017-09-17,open,-4,80.2891,200,700,$200M hotel-tax bonds; reporting that counts later tax flows and parking puts the total above $700M,https://en.wikipedia.org/wiki/Mercedes-Benz_Stadium
+ATL,Mercedes-Benz Stadium,ATL,new stadium,2013-03-19,City council approves the deal,2017-09-17,open,-3,86.561,200,700,$200M hotel-tax bonds; reporting that counts later tax flows and parking puts the total above $700M,https://en.wikipedia.org/wiki/Mercedes-Benz_Stadium
+ATL,Mercedes-Benz Stadium,ATL,new stadium,2013-03-19,City council approves the deal,2017-09-17,open,-2,92.5995,200,700,$200M hotel-tax bonds; reporting that counts later tax flows and parking puts the total above $700M,https://en.wikipedia.org/wiki/Mercedes-Benz_Stadium
+ATL,Mercedes-Benz Stadium,ATL,new stadium,2013-03-19,City council approves the deal,2017-09-17,open,-1,100,200,700,$200M hotel-tax bonds; reporting that counts later tax flows and parking puts the total above $700M,https://en.wikipedia.org/wiki/Mercedes-Benz_Stadium
+ATL,Mercedes-Benz Stadium,ATL,new stadium,2013-03-19,City council approves the deal,2017-09-17,open,0,103.096,200,700,$200M hotel-tax bonds; reporting that counts later tax flows and parking puts the total above $700M,https://en.wikipedia.org/wiki/Mercedes-Benz_Stadium
+ATL,Mercedes-Benz Stadium,ATL,new stadium,2013-03-19,City council approves the deal,2017-09-17,open,1,98.3257,200,700,$200M hotel-tax bonds; reporting that counts later tax flows and parking puts the total above $700M,https://en.wikipedia.org/wiki/Mercedes-Benz_Stadium
+ATL,Mercedes-Benz Stadium,ATL,new stadium,2013-03-19,City council approves the deal,2017-09-17,open,2,96.2211,200,700,$200M hotel-tax bonds; reporting that counts later tax flows and parking puts the total above $700M,https://en.wikipedia.org/wiki/Mercedes-Benz_Stadium
+ATL,Mercedes-Benz Stadium,ATL,new stadium,2013-03-19,City council approves the deal,2017-09-17,open,3,93.5963,200,700,$200M hotel-tax bonds; reporting that counts later tax flows and parking puts the total above $700M,https://en.wikipedia.org/wiki/Mercedes-Benz_Stadium
+ATL,Mercedes-Benz Stadium,ATL,new stadium,2013-03-19,City council approves the deal,2017-09-17,open,4,91.2944,200,700,$200M hotel-tax bonds; reporting that counts later tax flows and parking puts the total above $700M,https://en.wikipedia.org/wiki/Mercedes-Benz_Stadium
+ATL,Mercedes-Benz Stadium,ATL,new stadium,2013-03-19,City council approves the deal,2017-09-17,open,5,93.7587,200,700,$200M hotel-tax bonds; reporting that counts later tax flows and parking puts the total above $700M,https://en.wikipedia.org/wiki/Mercedes-Benz_Stadium
+LAR,Move to Los Angeles,LAR,relocation,2016-01-12,NFL owners approve the move from St. Louis,2016-09-18,commit,-5,101.394,,,,https://en.wikipedia.org/wiki/SoFi_Stadium
+LAR,Move to Los Angeles,LAR,relocation,2016-01-12,NFL owners approve the move from St. Louis,2016-09-18,commit,-4,95.5562,,,,https://en.wikipedia.org/wiki/SoFi_Stadium
+LAR,Move to Los Angeles,LAR,relocation,2016-01-12,NFL owners approve the move from St. Louis,2016-09-18,commit,-3,101.791,,,,https://en.wikipedia.org/wiki/SoFi_Stadium
+LAR,Move to Los Angeles,LAR,relocation,2016-01-12,NFL owners approve the move from St. Louis,2016-09-18,commit,-2,88.3107,,,,https://en.wikipedia.org/wiki/SoFi_Stadium
+LAR,Move to Los Angeles,LAR,relocation,2016-01-12,NFL owners approve the move from St. Louis,2016-09-18,commit,-1,100,,,,https://en.wikipedia.org/wiki/SoFi_Stadium
+LAR,Move to Los Angeles,LAR,relocation,2016-01-12,NFL owners approve the move from St. Louis,2016-09-18,commit,0,168.141,,,,https://en.wikipedia.org/wiki/SoFi_Stadium
+LAR,Move to Los Angeles,LAR,relocation,2016-01-12,NFL owners approve the move from St. Louis,2016-09-18,commit,1,161.277,,,,https://en.wikipedia.org/wiki/SoFi_Stadium
+LAR,Move to Los Angeles,LAR,relocation,2016-01-12,NFL owners approve the move from St. Louis,2016-09-18,commit,2,168.828,,,,https://en.wikipedia.org/wiki/SoFi_Stadium
+LAR,Move to Los Angeles,LAR,relocation,2016-01-12,NFL owners approve the move from St. Louis,2016-09-18,commit,3,180.449,,,,https://en.wikipedia.org/wiki/SoFi_Stadium
+LAR,Move to Los Angeles,LAR,relocation,2016-01-12,NFL owners approve the move from St. Louis,2016-09-18,commit,4,178.123,,,,https://en.wikipedia.org/wiki/SoFi_Stadium
+LAR,Move to Los Angeles,LAR,relocation,2016-01-12,NFL owners approve the move from St. Louis,2016-09-18,commit,5,186.8,,,,https://en.wikipedia.org/wiki/SoFi_Stadium
+LAR,Move to Los Angeles,LAR,relocation,2016-01-12,NFL owners approve the move from St. Louis,2016-09-18,open,-5,56.831,,,,https://en.wikipedia.org/wiki/SoFi_Stadium
+LAR,Move to Los Angeles,LAR,relocation,2016-01-12,NFL owners approve the move from St. Louis,2016-09-18,open,-4,60.539,,,,https://en.wikipedia.org/wiki/SoFi_Stadium
+LAR,Move to Los Angeles,LAR,relocation,2016-01-12,NFL owners approve the move from St. Louis,2016-09-18,open,-3,52.5218,,,,https://en.wikipedia.org/wiki/SoFi_Stadium
+LAR,Move to Los Angeles,LAR,relocation,2016-01-12,NFL owners approve the move from St. Louis,2016-09-18,open,-2,59.4739,,,,https://en.wikipedia.org/wiki/SoFi_Stadium
+LAR,Move to Los Angeles,LAR,relocation,2016-01-12,NFL owners approve the move from St. Louis,2016-09-18,open,-1,100,,,,https://en.wikipedia.org/wiki/SoFi_Stadium
+LAR,Move to Los Angeles,LAR,relocation,2016-01-12,NFL owners approve the move from St. Louis,2016-09-18,open,0,95.9177,,,,https://en.wikipedia.org/wiki/SoFi_Stadium
+LAR,Move to Los Angeles,LAR,relocation,2016-01-12,NFL owners approve the move from St. Louis,2016-09-18,open,1,100.409,,,,https://en.wikipedia.org/wiki/SoFi_Stadium
+LAR,Move to Los Angeles,LAR,relocation,2016-01-12,NFL owners approve the move from St. Louis,2016-09-18,open,2,107.32,,,,https://en.wikipedia.org/wiki/SoFi_Stadium
+LAR,Move to Los Angeles,LAR,relocation,2016-01-12,NFL owners approve the move from St. Louis,2016-09-18,open,3,105.936,,,,https://en.wikipedia.org/wiki/SoFi_Stadium
+LAR,Move to Los Angeles,LAR,relocation,2016-01-12,NFL owners approve the move from St. Louis,2016-09-18,open,4,111.097,,,,https://en.wikipedia.org/wiki/SoFi_Stadium
+LAR,Move to Los Angeles,LAR,relocation,2016-01-12,NFL owners approve the move from St. Louis,2016-09-18,open,5,111.977,,,,https://en.wikipedia.org/wiki/SoFi_Stadium
+LAC,Move to Los Angeles,LAC,relocation,2017-01-12,Club announces the move from San Diego,2017-09-17,commit,-5,95.0826,,,,https://en.wikipedia.org/wiki/Los_Angeles_Chargers
+LAC,Move to Los Angeles,LAC,relocation,2017-01-12,Club announces the move from San Diego,2017-09-17,commit,-4,91.5436,,,,https://en.wikipedia.org/wiki/Los_Angeles_Chargers
+LAC,Move to Los Angeles,LAC,relocation,2017-01-12,Club announces the move from San Diego,2017-09-17,commit,-3,78.3455,,,,https://en.wikipedia.org/wiki/Los_Angeles_Chargers
+LAC,Move to Los Angeles,LAC,relocation,2017-01-12,Club announces the move from San Diego,2017-09-17,commit,-2,87.4952,,,,https://en.wikipedia.org/wiki/Los_Angeles_Chargers
+LAC,Move to Los Angeles,LAC,relocation,2017-01-12,Club announces the move from San Diego,2017-09-17,commit,-1,100,,,,https://en.wikipedia.org/wiki/Los_Angeles_Chargers
+LAC,Move to Los Angeles,LAC,relocation,2017-01-12,Club announces the move from San Diego,2017-09-17,commit,0,101.413,,,,https://en.wikipedia.org/wiki/Los_Angeles_Chargers
+LAC,Move to Los Angeles,LAC,relocation,2017-01-12,Club announces the move from San Diego,2017-09-17,commit,1,99.5261,,,,https://en.wikipedia.org/wiki/Los_Angeles_Chargers
+LAC,Move to Los Angeles,LAC,relocation,2017-01-12,Club announces the move from San Diego,2017-09-17,commit,2,98.4402,,,,https://en.wikipedia.org/wiki/Los_Angeles_Chargers
+LAC,Move to Los Angeles,LAC,relocation,2017-01-12,Club announces the move from San Diego,2017-09-17,commit,3,96.0048,,,,https://en.wikipedia.org/wiki/Los_Angeles_Chargers
+LAC,Move to Los Angeles,LAC,relocation,2017-01-12,Club announces the move from San Diego,2017-09-17,commit,4,94.2278,,,,https://en.wikipedia.org/wiki/Los_Angeles_Chargers
+LAC,Move to Los Angeles,LAC,relocation,2017-01-12,Club announces the move from San Diego,2017-09-17,commit,5,97.576,,,,https://en.wikipedia.org/wiki/Los_Angeles_Chargers
+LAC,Move to Los Angeles,LAC,relocation,2017-01-12,Club announces the move from San Diego,2017-09-17,open,-5,90.2682,,,,https://en.wikipedia.org/wiki/Los_Angeles_Chargers
+LAC,Move to Los Angeles,LAC,relocation,2017-01-12,Club announces the move from San Diego,2017-09-17,open,-4,77.254,,,,https://en.wikipedia.org/wiki/Los_Angeles_Chargers
+LAC,Move to Los Angeles,LAC,relocation,2017-01-12,Club announces the move from San Diego,2017-09-17,open,-3,86.2762,,,,https://en.wikipedia.org/wiki/Los_Angeles_Chargers
+LAC,Move to Los Angeles,LAC,relocation,2017-01-12,Club announces the move from San Diego,2017-09-17,open,-2,98.6067,,,,https://en.wikipedia.org/wiki/Los_Angeles_Chargers
+LAC,Move to Los Angeles,LAC,relocation,2017-01-12,Club announces the move from San Diego,2017-09-17,open,-1,100,,,,https://en.wikipedia.org/wiki/Los_Angeles_Chargers
+LAC,Move to Los Angeles,LAC,relocation,2017-01-12,Club announces the move from San Diego,2017-09-17,open,0,98.1395,,,,https://en.wikipedia.org/wiki/Los_Angeles_Chargers
+LAC,Move to Los Angeles,LAC,relocation,2017-01-12,Club announces the move from San Diego,2017-09-17,open,1,97.0687,,,,https://en.wikipedia.org/wiki/Los_Angeles_Chargers
+LAC,Move to Los Angeles,LAC,relocation,2017-01-12,Club announces the move from San Diego,2017-09-17,open,2,94.6672,,,,https://en.wikipedia.org/wiki/Los_Angeles_Chargers
+LAC,Move to Los Angeles,LAC,relocation,2017-01-12,Club announces the move from San Diego,2017-09-17,open,3,92.9149,,,,https://en.wikipedia.org/wiki/Los_Angeles_Chargers
+LAC,Move to Los Angeles,LAC,relocation,2017-01-12,Club announces the move from San Diego,2017-09-17,open,4,96.2165,,,,https://en.wikipedia.org/wiki/Los_Angeles_Chargers
+LAC,Move to Los Angeles,LAC,relocation,2017-01-12,Club announces the move from San Diego,2017-09-17,open,5,90.0649,,,,https://en.wikipedia.org/wiki/Los_Angeles_Chargers
+LV,Move to Las Vegas,LV,relocation and new stadium,2017-03-27,NFL owners approve the move from Oakland,2020-09-21,commit,-5,78.984,750,750,Hotel-tax bonds,https://en.wikipedia.org/wiki/Allegiant_Stadium
+LV,Move to Las Vegas,LV,relocation and new stadium,2017-03-27,NFL owners approve the move from Oakland,2020-09-21,commit,-4,78.8242,750,750,Hotel-tax bonds,https://en.wikipedia.org/wiki/Allegiant_Stadium
+LV,Move to Las Vegas,LV,relocation and new stadium,2017-03-27,NFL owners approve the move from Oakland,2020-09-21,commit,-3,75.6497,750,750,Hotel-tax bonds,https://en.wikipedia.org/wiki/Allegiant_Stadium
+LV,Move to Las Vegas,LV,relocation and new stadium,2017-03-27,NFL owners approve the move from Oakland,2020-09-21,commit,-2,80.9977,750,750,Hotel-tax bonds,https://en.wikipedia.org/wiki/Allegiant_Stadium
+LV,Move to Las Vegas,LV,relocation and new stadium,2017-03-27,NFL owners approve the move from Oakland,2020-09-21,commit,-1,100,750,750,Hotel-tax bonds,https://en.wikipedia.org/wiki/Allegiant_Stadium
+LV,Move to Las Vegas,LV,relocation and new stadium,2017-03-27,NFL owners approve the move from Oakland,2020-09-21,commit,0,105.083,750,750,Hotel-tax bonds,https://en.wikipedia.org/wiki/Allegiant_Stadium
+LV,Move to Las Vegas,LV,relocation and new stadium,2017-03-27,NFL owners approve the move from Oakland,2020-09-21,commit,1,104.861,750,750,Hotel-tax bonds,https://en.wikipedia.org/wiki/Allegiant_Stadium
+LV,Move to Las Vegas,LV,relocation and new stadium,2017-03-27,NFL owners approve the move from Oakland,2020-09-21,commit,2,113.103,750,750,Hotel-tax bonds,https://en.wikipedia.org/wiki/Allegiant_Stadium
+LV,Move to Las Vegas,LV,relocation and new stadium,2017-03-27,NFL owners approve the move from Oakland,2020-09-21,commit,3,113.377,750,750,Hotel-tax bonds,https://en.wikipedia.org/wiki/Allegiant_Stadium
+LV,Move to Las Vegas,LV,relocation and new stadium,2017-03-27,NFL owners approve the move from Oakland,2020-09-21,commit,4,109.152,750,750,Hotel-tax bonds,https://en.wikipedia.org/wiki/Allegiant_Stadium
+LV,Move to Las Vegas,LV,relocation and new stadium,2017-03-27,NFL owners approve the move from Oakland,2020-09-21,commit,5,127.2,750,750,Hotel-tax bonds,https://en.wikipedia.org/wiki/Allegiant_Stadium
+LV,Move to Las Vegas,LV,relocation and new stadium,2017-03-27,NFL owners approve the move from Oakland,2020-09-21,open,-5,88.2012,750,750,Hotel-tax bonds,https://en.wikipedia.org/wiki/Allegiant_Stadium
+LV,Move to Las Vegas,LV,relocation and new stadium,2017-03-27,NFL owners approve the move from Oakland,2020-09-21,open,-4,92.6846,750,750,Hotel-tax bonds,https://en.wikipedia.org/wiki/Allegiant_Stadium
+LV,Move to Las Vegas,LV,relocation and new stadium,2017-03-27,NFL owners approve the move from Oakland,2020-09-21,open,-3,92.4889,750,750,Hotel-tax bonds,https://en.wikipedia.org/wiki/Allegiant_Stadium
+LV,Move to Las Vegas,LV,relocation and new stadium,2017-03-27,NFL owners approve the move from Oakland,2020-09-21,open,-2,99.7583,750,750,Hotel-tax bonds,https://en.wikipedia.org/wiki/Allegiant_Stadium
+LV,Move to Las Vegas,LV,relocation and new stadium,2017-03-27,NFL owners approve the move from Oakland,2020-09-21,open,-1,100,750,750,Hotel-tax bonds,https://en.wikipedia.org/wiki/Allegiant_Stadium
+LV,Move to Las Vegas,LV,relocation and new stadium,2017-03-27,NFL owners approve the move from Oakland,2020-09-21,open,0,96.2732,750,750,Hotel-tax bonds,https://en.wikipedia.org/wiki/Allegiant_Stadium
+LV,Move to Las Vegas,LV,relocation and new stadium,2017-03-27,NFL owners approve the move from Oakland,2020-09-21,open,1,112.192,750,750,Hotel-tax bonds,https://en.wikipedia.org/wiki/Allegiant_Stadium
+LV,Move to Las Vegas,LV,relocation and new stadium,2017-03-27,NFL owners approve the move from Oakland,2020-09-21,open,2,119.21,750,750,Hotel-tax bonds,https://en.wikipedia.org/wiki/Allegiant_Stadium
+LV,Move to Las Vegas,LV,relocation and new stadium,2017-03-27,NFL owners approve the move from Oakland,2020-09-21,open,3,115.732,750,750,Hotel-tax bonds,https://en.wikipedia.org/wiki/Allegiant_Stadium
+LV,Move to Las Vegas,LV,relocation and new stadium,2017-03-27,NFL owners approve the move from Oakland,2020-09-21,open,4,106.399,750,750,Hotel-tax bonds,https://en.wikipedia.org/wiki/Allegiant_Stadium
+LV,Move to Las Vegas,LV,relocation and new stadium,2017-03-27,NFL owners approve the move from Oakland,2020-09-21,open,5,106.103,750,750,Hotel-tax bonds,https://en.wikipedia.org/wiki/Allegiant_Stadium
+LA,SoFi Stadium,LAR LAC,new shared stadium,,,2020-09-13,commit,,,,,Privately built,https://en.wikipedia.org/wiki/SoFi_Stadium
+LA,SoFi Stadium,LAR LAC,new shared stadium,,,2020-09-13,open,-5,99.2789,,,Privately built,https://en.wikipedia.org/wiki/SoFi_Stadium
+LA,SoFi Stadium,LAR LAC,new shared stadium,,,2020-09-13,open,-4,98.0879,,,Privately built,https://en.wikipedia.org/wiki/SoFi_Stadium
+LA,SoFi Stadium,LAR LAC,new shared stadium,,,2020-09-13,open,-3,99.2249,,,Privately built,https://en.wikipedia.org/wiki/SoFi_Stadium
+LA,SoFi Stadium,LAR LAC,new shared stadium,,,2020-09-13,open,-2,101.922,,,Privately built,https://en.wikipedia.org/wiki/SoFi_Stadium
+LA,SoFi Stadium,LAR LAC,new shared stadium,,,2020-09-13,open,-1,100,,,Privately built,https://en.wikipedia.org/wiki/SoFi_Stadium
+LA,SoFi Stadium,LAR LAC,new shared stadium,,,2020-09-13,open,0,101.51,,,Privately built,https://en.wikipedia.org/wiki/SoFi_Stadium
+LA,SoFi Stadium,LAR LAC,new shared stadium,,,2020-09-13,open,1,103.669,,,Privately built,https://en.wikipedia.org/wiki/SoFi_Stadium
+LA,SoFi Stadium,LAR LAC,new shared stadium,,,2020-09-13,open,2,98.9783,,,Privately built,https://en.wikipedia.org/wiki/SoFi_Stadium
+LA,SoFi Stadium,LAR LAC,new shared stadium,,,2020-09-13,open,3,103.388,,,Privately built,https://en.wikipedia.org/wiki/SoFi_Stadium
+LA,SoFi Stadium,LAR LAC,new shared stadium,,,2020-09-13,open,4,105.648,,,Privately built,https://en.wikipedia.org/wiki/SoFi_Stadium
+LA,SoFi Stadium,LAR LAC,new shared stadium,,,2020-09-13,open,5,104.86,,,Privately built,https://en.wikipedia.org/wiki/SoFi_Stadium
+IND,Lucas Oil Stadium,IND,new stadium,,,2008-09-07,commit,,,,,State and city financed; the Colts put in $100M,https://en.wikipedia.org/wiki/Lucas_Oil_Stadium
+IND,Lucas Oil Stadium,IND,new stadium,,,2008-09-07,open,-5,80.348,,,State and city financed; the Colts put in $100M,https://en.wikipedia.org/wiki/Lucas_Oil_Stadium
+IND,Lucas Oil Stadium,IND,new stadium,,,2008-09-07,open,-4,84.3839,,,State and city financed; the Colts put in $100M,https://en.wikipedia.org/wiki/Lucas_Oil_Stadium
+IND,Lucas Oil Stadium,IND,new stadium,,,2008-09-07,open,-3,90.1294,,,State and city financed; the Colts put in $100M,https://en.wikipedia.org/wiki/Lucas_Oil_Stadium
+IND,Lucas Oil Stadium,IND,new stadium,,,2008-09-07,open,-2,91.9694,,,State and city financed; the Colts put in $100M,https://en.wikipedia.org/wiki/Lucas_Oil_Stadium
+IND,Lucas Oil Stadium,IND,new stadium,,,2008-09-07,open,-1,100,,,State and city financed; the Colts put in $100M,https://en.wikipedia.org/wiki/Lucas_Oil_Stadium
+IND,Lucas Oil Stadium,IND,new stadium,,,2008-09-07,open,0,95.0175,,,State and city financed; the Colts put in $100M,https://en.wikipedia.org/wiki/Lucas_Oil_Stadium
+IND,Lucas Oil Stadium,IND,new stadium,,,2008-09-07,open,1,98.3145,,,State and city financed; the Colts put in $100M,https://en.wikipedia.org/wiki/Lucas_Oil_Stadium
+IND,Lucas Oil Stadium,IND,new stadium,,,2008-09-07,open,2,98.5837,,,State and city financed; the Colts put in $100M,https://en.wikipedia.org/wiki/Lucas_Oil_Stadium
+IND,Lucas Oil Stadium,IND,new stadium,,,2008-09-07,open,3,100.784,,,State and city financed; the Colts put in $100M,https://en.wikipedia.org/wiki/Lucas_Oil_Stadium
+IND,Lucas Oil Stadium,IND,new stadium,,,2008-09-07,open,4,99.518,,,State and city financed; the Colts put in $100M,https://en.wikipedia.org/wiki/Lucas_Oil_Stadium
+IND,Lucas Oil Stadium,IND,new stadium,,,2008-09-07,open,5,94.7715,,,State and city financed; the Colts put in $100M,https://en.wikipedia.org/wiki/Lucas_Oil_Stadium
+ARI,State Farm Stadium,ARI,new stadium,,,2006-09-10,commit,,,311.8,311.8,"$302.3M sports authority, $9.5M Glendale",https://en.wikipedia.org/wiki/State_Farm_Stadium
+ARI,State Farm Stadium,ARI,new stadium,,,2006-09-10,open,-5,79.7812,311.8,311.8,"$302.3M sports authority, $9.5M Glendale",https://en.wikipedia.org/wiki/State_Farm_Stadium
+ARI,State Farm Stadium,ARI,new stadium,,,2006-09-10,open,-4,91.4454,311.8,311.8,"$302.3M sports authority, $9.5M Glendale",https://en.wikipedia.org/wiki/State_Farm_Stadium
+ARI,State Farm Stadium,ARI,new stadium,,,2006-09-10,open,-3,85.7193,311.8,311.8,"$302.3M sports authority, $9.5M Glendale",https://en.wikipedia.org/wiki/State_Farm_Stadium
+ARI,State Farm Stadium,ARI,new stadium,,,2006-09-10,open,-2,93.4869,311.8,311.8,"$302.3M sports authority, $9.5M Glendale",https://en.wikipedia.org/wiki/State_Farm_Stadium
+ARI,State Farm Stadium,ARI,new stadium,,,2006-09-10,open,-1,100,311.8,311.8,"$302.3M sports authority, $9.5M Glendale",https://en.wikipedia.org/wiki/State_Farm_Stadium
+ARI,State Farm Stadium,ARI,new stadium,,,2006-09-10,open,0,105.516,311.8,311.8,"$302.3M sports authority, $9.5M Glendale",https://en.wikipedia.org/wiki/State_Farm_Stadium
+ARI,State Farm Stadium,ARI,new stadium,,,2006-09-10,open,1,99.9806,311.8,311.8,"$302.3M sports authority, $9.5M Glendale",https://en.wikipedia.org/wiki/State_Farm_Stadium
+ARI,State Farm Stadium,ARI,new stadium,,,2006-09-10,open,2,102.017,311.8,311.8,"$302.3M sports authority, $9.5M Glendale",https://en.wikipedia.org/wiki/State_Farm_Stadium
+ARI,State Farm Stadium,ARI,new stadium,,,2006-09-10,open,3,102.254,311.8,311.8,"$302.3M sports authority, $9.5M Glendale",https://en.wikipedia.org/wiki/State_Farm_Stadium
+ARI,State Farm Stadium,ARI,new stadium,,,2006-09-10,open,4,98.9092,311.8,311.8,"$302.3M sports authority, $9.5M Glendale",https://en.wikipedia.org/wiki/State_Farm_Stadium
+ARI,State Farm Stadium,ARI,new stadium,,,2006-09-10,open,5,94.7756,311.8,311.8,"$302.3M sports authority, $9.5M Glendale",https://en.wikipedia.org/wiki/State_Farm_Stadium
+PHI,Lincoln Financial Field,PHI,new stadium,,,2003-09-08,commit,,,188,188,"City and state contributions, approximate",https://en.wikipedia.org/wiki/Lincoln_Financial_Field
+PHI,Lincoln Financial Field,PHI,new stadium,,,2003-09-08,open,-5,83.0075,188,188,"City and state contributions, approximate",https://en.wikipedia.org/wiki/Lincoln_Financial_Field
+PHI,Lincoln Financial Field,PHI,new stadium,,,2003-09-08,open,-4,78.4504,188,188,"City and state contributions, approximate",https://en.wikipedia.org/wiki/Lincoln_Financial_Field
+PHI,Lincoln Financial Field,PHI,new stadium,,,2003-09-08,open,-3,87.6761,188,188,"City and state contributions, approximate",https://en.wikipedia.org/wiki/Lincoln_Financial_Field
+PHI,Lincoln Financial Field,PHI,new stadium,,,2003-09-08,open,-2,98.5903,188,188,"City and state contributions, approximate",https://en.wikipedia.org/wiki/Lincoln_Financial_Field
+PHI,Lincoln Financial Field,PHI,new stadium,,,2003-09-08,open,-1,100,188,188,"City and state contributions, approximate",https://en.wikipedia.org/wiki/Lincoln_Financial_Field
+PHI,Lincoln Financial Field,PHI,new stadium,,,2003-09-08,open,0,115.779,188,188,"City and state contributions, approximate",https://en.wikipedia.org/wiki/Lincoln_Financial_Field
+PHI,Lincoln Financial Field,PHI,new stadium,,,2003-09-08,open,1,118.363,188,188,"City and state contributions, approximate",https://en.wikipedia.org/wiki/Lincoln_Financial_Field
+PHI,Lincoln Financial Field,PHI,new stadium,,,2003-09-08,open,2,116.163,188,188,"City and state contributions, approximate",https://en.wikipedia.org/wiki/Lincoln_Financial_Field
+PHI,Lincoln Financial Field,PHI,new stadium,,,2003-09-08,open,3,111.884,188,188,"City and state contributions, approximate",https://en.wikipedia.org/wiki/Lincoln_Financial_Field
+PHI,Lincoln Financial Field,PHI,new stadium,,,2003-09-08,open,4,109.264,188,188,"City and state contributions, approximate",https://en.wikipedia.org/wiki/Lincoln_Financial_Field
+PHI,Lincoln Financial Field,PHI,new stadium,,,2003-09-08,open,5,109.67,188,188,"City and state contributions, approximate",https://en.wikipedia.org/wiki/Lincoln_Financial_Field
+BUF,New Highmark Stadium,BUF,new stadium,2022-03-28,"State, county and club announce the deal",2026-09-17,commit,-5,97.3666,850,850,"$600M state, $250M Erie County, before maintenance commitments",https://en.wikipedia.org/wiki/Highmark_Stadium
+BUF,New Highmark Stadium,BUF,new stadium,2022-03-28,"State, county and club announce the deal",2026-09-17,commit,-4,95.5551,850,850,"$600M state, $250M Erie County, before maintenance commitments",https://en.wikipedia.org/wiki/Highmark_Stadium
+BUF,New Highmark Stadium,BUF,new stadium,2022-03-28,"State, county and club announce the deal",2026-09-17,commit,-3,102.133,850,850,"$600M state, $250M Erie County, before maintenance commitments",https://en.wikipedia.org/wiki/Highmark_Stadium
+BUF,New Highmark Stadium,BUF,new stadium,2022-03-28,"State, county and club announce the deal",2026-09-17,commit,-2,103.336,850,850,"$600M state, $250M Erie County, before maintenance commitments",https://en.wikipedia.org/wiki/Highmark_Stadium
+BUF,New Highmark Stadium,BUF,new stadium,2022-03-28,"State, county and club announce the deal",2026-09-17,commit,-1,100,850,850,"$600M state, $250M Erie County, before maintenance commitments",https://en.wikipedia.org/wiki/Highmark_Stadium
+BUF,New Highmark Stadium,BUF,new stadium,2022-03-28,"State, county and club announce the deal",2026-09-17,commit,0,116.877,850,850,"$600M state, $250M Erie County, before maintenance commitments",https://en.wikipedia.org/wiki/Highmark_Stadium
+BUF,New Highmark Stadium,BUF,new stadium,2022-03-28,"State, county and club announce the deal",2026-09-17,commit,1,111.168,850,850,"$600M state, $250M Erie County, before maintenance commitments",https://en.wikipedia.org/wiki/Highmark_Stadium
+BUF,New Highmark Stadium,BUF,new stadium,2022-03-28,"State, county and club announce the deal",2026-09-17,commit,2,113.367,850,850,"$600M state, $250M Erie County, before maintenance commitments",https://en.wikipedia.org/wiki/Highmark_Stadium
+BUF,New Highmark Stadium,BUF,new stadium,2022-03-28,"State, county and club announce the deal",2026-09-17,commit,3,128.476,850,850,"$600M state, $250M Erie County, before maintenance commitments",https://en.wikipedia.org/wiki/Highmark_Stadium
+BUF,New Highmark Stadium,BUF,new stadium,2022-03-28,"State, county and club announce the deal",2026-09-17,commit,4,131.192,850,850,"$600M state, $250M Erie County, before maintenance commitments",https://en.wikipedia.org/wiki/Highmark_Stadium
+BUF,New Highmark Stadium,BUF,new stadium,2022-03-28,"State, county and club announce the deal",2026-09-17,open,,,850,850,"$600M state, $250M Erie County, before maintenance commitments",https://en.wikipedia.org/wiki/Highmark_Stadium

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Does winning make an NFL team more valuable?</title>
+<meta name="description" content="Twenty-nine years of Forbes estimates for every NFL team, matched to records, revenue, stadiums and sale prices.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#fbfbfa;--ink:#1b1d21;--muted:#5c6169;--rule:#d9dbdf;--grid:#e9eaed;--dot:#9aa0a9;--faint:#d3d6db;--a:#257de0;--b:#d9591a;--band:rgba(37,125,224,.13);--wash:#f1f2f4;--sel:#e4eefb;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#15171b;--ink:#e9eaec;--muted:#a3a8b1;--rule:#343941;--grid:#262a31;--dot:#7d8490;--faint:#3b414a;--a:#5ba3f0;--b:#f08048;--band:rgba(91,163,240,.17);--wash:#1e2126;--sel:#1f3350;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;padding:0 max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left))}
+main,header.top,.site-footer{max-width:860px;margin:0 auto}
+header.top{padding-top:44px}
+h1{font-size:clamp(28px,5.2vw,42px);line-height:1.12;font-weight:700;letter-spacing:-.015em;margin:0 0 18px;text-wrap:balance}
+h2{font-size:clamp(21px,3vw,26px);line-height:1.22;font-weight:700;letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
+h3{font-size:16px;line-height:1.35;font-weight:600;margin:26px 0 6px}
+p{margin:0 0 14px;max-width:68ch}
+section{padding:46px 0 8px}
+a{color:var(--a)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);max-width:860px;margin:18px auto 0;padding:9px 0;display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;font-size:14px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:14px 0 8px;font-size:14px}
+label{display:inline-flex;gap:6px;align-items:center}
+select,button,input[type=number]{font:500 14px "Libre Franklin",system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:5px;padding:6px 9px;min-height:34px;max-width:100%}
+button{cursor:pointer}button:hover,select:hover{border-color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:5px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;border-radius:0;border-right:1px solid var(--rule)}.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:disabled,option:disabled{color:var(--dot);cursor:not-allowed}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.fig{margin:6px 0 4px}
+.fig svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
+.fig svg text{font-family:"Libre Franklin",system-ui,sans-serif;fill:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums}
+.fig svg text.k{fill:var(--ink);font-weight:600}
+.read{min-height:1.6em;font-size:14px;color:var(--ink);margin:4px 0 6px;font-variant-numeric:tabular-nums}
+.note{font-size:14px;line-height:1.5;color:var(--muted);max-width:74ch}
+details{margin:8px 0 14px;font-size:15px}
+summary{cursor:pointer;font-weight:500;font-size:14.5px;padding:4px 0}
+.scroll{overflow-x:auto;max-height:420px;overflow-y:auto;margin:6px 0}
+table{border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums;width:100%}
+th,td{padding:5px 9px;border-bottom:1px solid var(--grid);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td.l,th.l{text-align:left;white-space:normal;min-width:150px}
+thead th{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--rule);font-weight:600}
+th button{border:0;padding:0;min-height:0;background:none;font-weight:600;font-size:13.5px;text-align:inherit}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+input[type=range]{accent-color:var(--a);width:min(260px,60vw)}
+.cell{border:0;border-radius:0;width:100%;min-width:44px;min-height:30px;padding:2px;font-size:12.5px;color:#14161a}
+.heat td{padding:1px;border:0}.heat th{font-weight:500;font-size:12.5px;border:0}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 14px;margin:10px 0;font-size:14px}
+.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 18px;padding:0;list-style:none;font-size:15px}
+.src{font-size:14px;line-height:1.5;padding-left:18px}
+.big{font-size:19px;line-height:1.55}
+.site-footer{border-top:1px solid var(--rule);margin-top:44px;padding:16px 0 34px;display:flex;gap:18px;font-size:14px;color:var(--muted)}
+.site-footer a{color:inherit}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13.5px;color:var(--muted);margin:2px 0 4px}
+.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
+@media (max-width:640px){body{font-size:16px}.two{grid-template-columns:1fr;gap:10px}section{padding-top:36px}.bar{padding:7px 0;gap:6px;flex-wrap:nowrap}.bar span.w,#share{display:none}.bar label{min-width:0;flex:1}.bar select{width:100%;min-width:0;padding:6px 4px;font-size:13.5px}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Does winning make an NFL team more valuable?</h1>
+  <div id="lead"></div>
+  <noscript>This page draws its charts with JavaScript. The underlying data are in the <a href="data/team_years.csv">team-year file</a>.</noscript>
+</header>
+<div class="bar" role="group" aria-label="Teams to follow through every chart">
+  <label><span class="w">Follow</span><select id="team" aria-label="Team to follow"></select></label>
+  <label>vs. <select id="team2" aria-label="Second team"></select></label>
+  <button id="reset" type="button">Reset</button><button id="share" type="button">Copy link</button><span id="shared" role="status"></span>
+</div>
+<main>
+<section id="winning">
+  <h2>Did winners appreciate faster?</h2>
+  <div class="ctl" id="winctl"></div>
+  <div class="fig" id="f-win"></div><p class="read" id="r-win" aria-live="polite"></p>
+  <p id="t-win"></p>
+  <h3 id="h-years"></h3>
+  <div class="fig" id="f-years"></div><p class="read" id="r-years" aria-live="polite"></p>
+  <p id="t-years"></p>
+  <details><summary>Other ways to measure winning</summary><p id="t-spec"></p><div id="tb-spec"></div></details>
+  <details><summary>Table behind the first chart</summary><div id="tb-win"></div></details>
+</section>
+<section id="history">
+  <h2>How much did every owner gain?</h2>
+  <p id="t-hist"></p>
+  <div class="ctl" id="histctl"></div>
+  <div class="fig" id="f-hist"></div><p class="read" id="r-hist" aria-live="polite"></p>
+  <p class="note" id="n-hist"></p>
+  <details><summary>Table</summary><div id="tb-hist"></div></details>
+</section>
+<section id="cheap">
+  <h2>Did cheaper teams catch up?</h2>
+  <p id="t-cheap"></p>
+  <div class="ctl" id="cheapctl"></div>
+  <div class="two"><div><h3>Average gain, percent</h3><div class="fig" id="f-cp"></div></div><div><h3>Average gain, dollars per team</h3><div class="fig" id="f-cd"></div></div></div>
+  <p class="note" id="n-cheap"></p>
+  <h3>Cheapest eight minus most expensive eight, points a year, for every starting year</h3>
+  <div class="fig" id="f-strip"></div><p class="read" id="r-strip" aria-live="polite"></p>
+  <p id="t-strip"></p>
+  <details><summary>Checks on this result</summary><div id="tb-cheap"></div></details>
+</section>
+<section id="money">
+  <h2>Where did the money come from?</h2>
+  <p id="t-money"></p>
+  <div class="ctl" id="moneyctl"></div>
+  <div class="fig" id="f-money"></div><p class="read" id="r-money" aria-live="polite"></p>
+  <p class="note" id="n-money"></p>
+  <details><summary>Revenue and the multiple, league-wide</summary><div id="tb-money"></div></details>
+</section>
+<section id="titles">
+  <h2>What lasts after a championship?</h2>
+  <p id="t-titles"></p>
+  <div class="ctl"><label for="hl">Half-life of a Super Bowl</label><input id="hl" type="range" min="0" max="4" step="1" aria-describedby="hlv"><output id="hlv" for="hl"></output><label><input type="checkbox" id="pre"> Add titles won before the Super Bowl</label></div>
+  <div class="two"><div><h3>Weighted championships today</h3><div class="fig" id="f-stock"></div></div><div><h3>Average miss when predicting years the model had not seen</h3><div class="fig" id="f-half"></div><p class="note" id="n-half"></p></div></div>
+  <details><summary>What a good postseason is worth the next year</summary><div id="tb-succ"></div><p class="note" id="n-succ"></p></details>
+</section>
+<section id="stadiums">
+  <h2>Who gains when a stadium opens?</h2>
+  <p id="t-stad"></p>
+  <div class="ctl" id="stadctl"></div>
+  <div class="legend" id="l-stad"></div>
+  <div class="fig" id="f-stad"></div><p class="read" id="r-stad" aria-live="polite"></p>
+  <p class="note" id="n-stad"></p>
+  <details><summary>Dates and public money</summary><div id="tb-stad"></div><p class="note">Public contributions are upfront capital in 2026 dollars, dated to the commitment, or to opening where no commitment date is listed. A rise in a team’s estimated value is not cash to its owner or a return to taxpayers.</p></details>
+</section>
+<section id="market">
+  <h2>Which teams earn more than their markets suggest?</h2>
+  <p id="t-mkt"></p>
+  <div class="fig" id="f-mkt"></div><p class="read" id="r-mkt" aria-live="polite"></p>
+  <p class="note" id="n-mkt"></p>
+  <details><summary>Does adding income, stadium age or corporate presence help?</summary><div id="tb-mkt"></div></details>
+  <h3 id="h-calc">What if one team had another’s circumstances?</h3>
+  <p id="t-calc"></p>
+  <div class="ctl" id="calcctl"></div>
+  <div id="calcout"></div>
+</section>
+<section id="sales">
+  <h2>How close are the estimates to real deals?</h2>
+  <p id="t-sales"></p>
+  <div class="legend"><span><i style="background:var(--dot);height:9px;width:9px;border-radius:50%"></i>Last Forbes estimate before the deal was public</span><span><i style="background:var(--a);height:9px;width:9px;border-radius:50%"></i>Price</span></div>
+  <div class="fig" id="f-sales"></div><p class="read" id="r-sales" aria-live="polite"></p>
+  <p class="note" id="n-sales"></p>
+  <details><summary>Minority stakes and deals left out of the averages</summary><div id="tb-sales"></div></details>
+</section>
+<section id="explore">
+  <h2>Explore the data</h2>
+  <p>These filters apply to everything in this section and to nothing above it.</p>
+  <div class="ctl" id="xctl"></div>
+  <div class="fig" id="f-x"></div><p class="read" id="r-x" aria-live="polite"></p>
+  <p id="t-x"></p>
+  <div class="ctl"><button type="button" id="xcsv">Download these points</button></div>
+  <details id="d-res"><summary>Largest gaps from the line</summary><div id="tb-res"></div></details>
+  <details><summary>Correlations</summary><p class="note">Select a cell to put that pair on the chart.</p><div id="tb-corr"></div></details>
+  <details id="d-multi"><summary>Model with several variables</summary><div class="checks" id="mchk"></div><div id="tb-multi"></div></details>
+  <details><summary>How far back should you look?</summary><p id="t-grid"></p><div id="tb-grid"></div></details>
+  <details><summary>Can any of this forecast next year’s value?</summary><p id="t-fc"></p><div id="tb-fc"></div></details>
+</section>
+<section id="methods">
+  <h2>Methods, sources and data</h2>
+  <p>The values are Forbes’s annual estimates of enterprise value, which is equity plus net debt. They are not sale prices, and gains in them leave out profits, taxes and interest. Each edition is matched to the season completed before it came out, so the 2026 edition goes with the 2025 season.</p>
+  <p id="t-cov"></p>
+  <p>Intervals cover 95 percent and are clustered by franchise where a chart uses many years. Every team is in the data, so the intervals describe how sure a model is of its estimate and not a margin of sampling error. None of these comparisons shows what caused a value to change.</p>
+  <h3>Downloads</h3>
+  <ul class="dl" id="dl"></ul>
+  <h3>Sources</h3>
+  <ul class="src" id="srcs"></ul>
+  <p class="note" id="built"></p>
+</section>
+</main>
+<footer class="site-footer"><span>Adam Braff</span><a href="https://braff.co/advice">Blog</a><a href="https://adambraff.github.io/">More tools</a></footer>
+<script>
+"use strict";
+const DATA=/*DATA*/null;
+(()=>{
+const {teams:T,releases:REL,cpi:CPI,cols,rows,M,sources}=DATA, $=id=>document.getElementById(id), KEYS=Object.keys(T);
+const nick=t=>T[t][0].split(' ').pop(), full=t=>T[t][0];
+const R=rows.map(r=>{const o={team:r[0],y:r[1],stadium:r[2]};cols.forEach((c,i)=>o[c]=r[i+3]);return o});
+const at=new Map(R.map(r=>[r.team+r.y,r])), get=(t,y)=>at.get(t+y), YS=Object.keys(REL).map(Number), LAST=YS[YS.length-1], FIRST=YS[0];
+const mean=a=>a.reduce((s,v)=>s+v,0)/a.length, sum=a=>a.reduce((s,v)=>s+v,0);
+const qtl=(a,p)=>{a=[...a].sort((x,y)=>x-y);const i=(a.length-1)*p,f=Math.floor(i);return a[f]+(a[Math.min(f+1,a.length-1)]-a[f])*(i-f)};
+const minus=s=>String(s).replace(/-/g,'−'), n1=(v,d=1)=>{const z=v.toFixed(d);return minus(+z===0?z.replace('-',''):z)}, sg=(v,d=1)=>(v>0?'+':'')+n1(v,d);
+const usd=m=>{const s=m<0?'−\u2060':'',a=Math.abs(m);return s+(a>=1000?'$'+(a/1000).toFixed(a>=9995?1:2).replace(/\.?0+$/,'')+'B':'$'+Math.round(a)+'M')};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const word=n=>['zero','one','two','three','four','five','six','seven','eight','nine','ten'][n]??String(n);
+/* ---------- statistics ---------- */
+function lg(z){const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.001208650973866179,-.000005395239384953];let x=z,y=z,t=x+5.5;t-=(x+.5)*Math.log(t);let s=1.000000000190015;for(const k of c)s+=k/++y;return -t+Math.log(2.5066282746310005*s/x)}
+function ib(x,a,b){if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(lg(a+b)-lg(a)-lg(b)+a*Math.log(x)+b*Math.log(1-x));const cf=(x,a,b)=>{let c=1,d=1-(a+b)*x/(a+1);d=1/(Math.abs(d)<1e-300?1e-300:d);let h=d;for(let m=1;m<300;m++){const m2=2*m;let aa=m*(b-m)*x/((a-1+m2)*(a+m2));d=1+aa*d;c=1+aa/c;d=1/d;h*=d*c;aa=-(a+m)*(a+b+m)*x/((a+m2)*(a+1+m2));d=1+aa*d;c=1+aa/c;d=1/d;const q=d*c;h*=q;if(Math.abs(q-1)<1e-13)break}return h};return x<(a+1)/(a+b+2)?bt*cf(x,a,b)/a:1-bt*cf(1-x,b,a)/b}
+const tcache={};function tq(df){if(tcache[df])return tcache[df];let lo=0,hi=700;for(let i=0;i<90;i++){const m=(lo+hi)/2,p=1-.5*ib(df/(df+m*m),df/2,.5);p<.975?lo=m:hi=m}return tcache[df]=(lo+hi)/2}
+/* Householder QR with column scaling; returns null when the predictors are redundant */
+function qr(X,y){const n=X.length,k=X[0].length;if(n<=k)return null;const sc=[];const A=X.map(r=>r.slice());for(let j=0;j<k;j++){const s=Math.sqrt(sum(A.map(r=>r[j]**2)));if(!s)return null;sc[j]=s;A.forEach(r=>r[j]/=s)}const b=y.slice();const diag=[];
+ for(let j=0;j<k;j++){let s=0;for(let i=j;i<n;i++)s+=A[i][j]**2;s=Math.sqrt(s);if(s<1e-8)return null;const al=A[j][j]>0?-s:s,v=[];for(let i=j;i<n;i++)v[i]=A[i][j];v[j]-=al;let vv=0;for(let i=j;i<n;i++)vv+=v[i]**2;for(let c=j;c<k;c++){let d=0;for(let i=j;i<n;i++)d+=v[i]*A[i][c];d=2*d/vv;for(let i=j;i<n;i++)A[i][c]-=d*v[i]}let d=0;for(let i=j;i<n;i++)d+=v[i]*b[i];d=2*d/vv;for(let i=j;i<n;i++)b[i]-=d*v[i];diag[j]=A[j][j]}
+ const inv=Array.from({length:k},()=>Array(k).fill(0));for(let c=0;c<k;c++)for(let i=c;i>=0;i--){let s=i===c?1:0;for(let m=i+1;m<=c;m++)s-=A[i][m]*inv[m][c];inv[i][c]=s/A[i][i]}
+ const be=[];for(let i=0;i<k;i++){let s=0;for(let m=i;m<k;m++)s+=inv[i][m]*b[m];be[i]=s/sc[i]}
+ const Ri=inv.map((r,i)=>r.map(v=>v/sc[i]));return{b:be,Ri,n,k}}
+function ols(X,y,cl){const f=qr(X,y);if(!f)return null;const{b,Ri,n,k}=f,XX=Array.from({length:k},(_,i)=>Array.from({length:k},(_,j)=>{let s=0;for(let m=0;m<k;m++)s+=Ri[i][m]*Ri[j][m];return s}));const e=y.map((v,i)=>v-sum(X[i].map((x,j)=>x*b[j]))),my=mean(y),sst=sum(y.map(v=>(v-my)**2)),sse=sum(e.map(v=>v*v));
+ const Me=Array.from({length:k},()=>Array(k).fill(0));let df=n-k,adj=1;
+ if(cl){const g={};X.forEach((r,i)=>{const u=g[cl[i]]??=Array(k).fill(0);r.forEach((x,j)=>u[j]+=x*e[i])});const G=Object.keys(g).length;for(const u of Object.values(g))for(let i=0;i<k;i++)for(let j=0;j<k;j++)Me[i][j]+=u[i]*u[j];adj=G/(G-1)*(n-1)/(n-k);df=G-1}
+ else X.forEach((r,i)=>{let h=0;for(let a=0;a<k;a++)for(let c=0;c<k;c++)h+=r[a]*XX[a][c]*r[c];const w=(e[i]/(1-h))**2;for(let a=0;a<k;a++)for(let c=0;c<k;c++)Me[a][c]+=w*r[a]*r[c]});
+ const mul=(A,B)=>A.map(r=>B[0].map((_,j)=>sum(r.map((v,m)=>v*B[m][j]))));const V=mul(mul(XX,Me),XX).map(r=>r.map(v=>v*adj));const q=tq(df);
+ return{b,V,se:V.map((r,i)=>Math.sqrt(r[i])),q,e,n,k,df:n-k,r2:sst>0?1-sse/sst:null,adj:sst>0?1-(sse/(n-k))/(sst/(n-1)):null}}
+function line(x,y,cl){if(new Set(x).size<2||new Set(y).size<2)return null;return ols(x.map(v=>[1,v]),y,cl)}
+/* ---------- state ---------- */
+const DEF={t:'DAL',u:'',win:'2024',wm:'pct',wx:0,h:'nom',cs:2024,ch:2,ma:2015,mb:2026,mt:'LG',hl:4,pre:0,st:'ALL',c1:'DAL',c2:'CIN',cv:'',xy:'2024',xx:'win_share',xv:'ev',xc:'all',xd:'all',xe:0,xw:0,mv:'win_share,pop,income,stadium_age'};
+const S={...DEF};
+{const q=new URLSearchParams(location.search);for(const k in DEF)if(q.has(k)){const v=q.get(k);S[k]=typeof DEF[k]==='number'?(Number.isFinite(+v)?+v:DEF[k]):v}
+ if(!T[S.t])S.t=DEF.t;if(!T[S.u])S.u='';if(!T[S.c1])S.c1='DAL';if(!T[S.c2])S.c2='CIN';if(!(S.mt==='LG'||T[S.mt]))S.mt='LG';S.hl=Math.max(0,Math.min(4,Math.round(S.hl)))}
+function link(){const q=new URLSearchParams();for(const k in DEF)if(S[k]!==DEF[k])q.set(k,S[k]);const s=q.toString();try{history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash)}catch(e){}}
+const paint={};const set=(o,...w)=>{Object.assign(S,o);link();(w.length?w:Object.keys(paint)).forEach(k=>paint[k]())};
+/* ---------- controls ---------- */
+function seg(name,opts,cur,on){const d=document.createElement('div');d.className='seg';d.setAttribute('role','group');d.setAttribute('aria-label',name);opts.forEach(([v,l,dis])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.setAttribute('aria-pressed',String(v)===String(cur));if(dis){b.disabled=true;b.title=dis}b.onclick=()=>{on(v);const el=[...document.querySelectorAll(`[aria-label="${name}"] button`)].find(x=>x.textContent===l);el&&el.focus()};d.append(b)});return d}
+function sel(name,opts,cur,on,show=true){const l=document.createElement('label'),s=document.createElement('select');if(show)l.append(name+' ');s.setAttribute('aria-label',name);opts.forEach(([v,t,dis])=>{const o=new Option(t+(dis?' ('+dis+')':''),v);o.disabled=!!dis;s.add(o)});s.value=cur;s.onchange=()=>{on(s.value);const e=document.querySelector(`select[aria-label="${name}"]`);e&&e.focus()};l.append(s);return l}
+function chk(name,cur,on,dis){const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=!!cur;c.disabled=!!dis;if(dis)l.title=dis;c.setAttribute('aria-label',name);c.onchange=()=>{on(c.checked?1:0);const e=document.querySelector(`input[aria-label="${name}"]`);e&&e.focus()};l.append(c,' '+name+(dis?' ('+dis+')':''));return l}
+const fill=(id,...e)=>$(id).replaceChildren(...e);
+/* ---------- tables ---------- */
+function table(id,head,body,opt={}){const w=document.createElement('div');w.className='scroll';w.tabIndex=0;w.setAttribute('role','region');w.setAttribute('aria-label',opt.name||'Data table');const t=document.createElement('table'),tr=document.createElement('tr');let dir={};
+ const draw=b=>{t.tBodies[0]&&t.tBodies[0].remove();const tb=document.createElement('tbody');b.forEach(r=>{const x=document.createElement('tr');r.forEach((c,i)=>{const d=document.createElement('td');if(opt.left&&opt.left.includes(i))d.className='l';if(c&&c.html)d.innerHTML=c.html;else d.textContent=c&&typeof c==='object'?c.s:c??'n/a';x.append(d)});tb.append(x)});t.append(tb)};
+ head.forEach((h,i)=>{const th=document.createElement('th');th.scope='col';if(opt.left&&opt.left.includes(i))th.className='l';if(opt.nosort)th.textContent=h;else{const b=document.createElement('button');b.type='button';b.textContent=h;b.onclick=()=>{dir[i]=!dir[i];const v=r=>{const c=r[i];return c&&typeof c==='object'?c.v:c};body.sort((a,c)=>{const x=v(a),y=v(c);if(x==null)return 1;if(y==null)return -1;return(typeof x==='number'?x-y:String(x).localeCompare(y))*(dir[i]?-1:1)});[...tr.children].forEach(e=>e.removeAttribute('aria-sort'));th.setAttribute('aria-sort',dir[i]?'descending':'ascending');draw(body)};th.append(b)}tr.append(th)});
+ const hd=document.createElement('thead');hd.append(tr);t.append(hd);draw(body);w.append(t);fill(id,w)}
+const c=(v,s)=>({v,s:v==null?'n/a':s});
+/* ---------- chart kit ---------- */
+const NS='http://www.w3.org/2000/svg';
+function chart(id,h,label,m){const box=$(id),W=Math.max(270,box.clientWidth||box.parentElement.clientWidth||320);const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox',`0 0 ${W} ${h}`);s.setAttribute('role','img');s.setAttribute('aria-label',label);s.style.height=h+'px';box.replaceChildren(s);
+ const el=(n,a,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;s.append(e);return e};
+ return{s,W,h,el,l:m.l,r:W-m.r,t:m.t,b:h-m.b,txt:(x,y,t,a={})=>el('text',{x,y,...a},t)}}
+const lin=(d0,d1,r0,r1)=>v=>r0+(v-d0)/((d1-d0)||1)*(r1-r0);
+function ticks(a,b,n=5){const s=(b-a)/n||1,p=10**Math.floor(Math.log10(s)),q=s/p,st=(q<1.5?1:q<3.5?2:q<7.5?5:10)*p,o=[];for(let v=Math.ceil(a/st-1e-9)*st;v<=b+st*1e-6;v+=st)o.push(+v.toFixed(10));return o}
+function pad(a,p=.07){let lo=Math.min(...a),hi=Math.max(...a);const d=(hi-lo)||Math.abs(hi)*.1||1;return[lo-d*p,hi+d*p]}
+function yaxis(g,sc,tk,f){tk.forEach(v=>{const y=sc(v);if(y<g.t-1||y>g.b+1)return;g.el('line',{x1:g.l,x2:g.r,y1:y,y2:y,stroke:'var(--grid)'});g.txt(g.l-7,y+4,f(v),{'text-anchor':'end'})})}
+function xaxis(g,sc,tk,f,title){tk.forEach(v=>{const x=sc(v);if(x<g.l-1||x>g.r+1)return;g.txt(x,g.b+17,f(v),{'text-anchor':'middle'})});g.el('line',{x1:g.l,x2:g.r,y1:g.b,y2:g.b,stroke:'var(--rule)'});if(title)g.txt((g.l+g.r)/2,g.b+36,title,{'text-anchor':'middle'})}
+/* pointer, touch and arrow keys all move through the same list of marks */
+function probe(g,pts,rid,idle,pick){const s=g.s,ring=g.el('circle',{r:9,fill:'none',stroke:'var(--ink)','stroke-width':1.5,visibility:'hidden','pointer-events':'none'}),read=$(rid);let i=-1;read.innerHTML=idle||'';if(!pts.length)return;
+ const show=k=>{i=k;const p=pts[k];ring.setAttribute('cx',p.x);ring.setAttribute('cy',p.y);ring.setAttribute('visibility','visible');read.innerHTML=p.html},hide=()=>{i=-1;ring.setAttribute('visibility','hidden');read.innerHTML=idle||''};
+ const near=e=>{const r=s.getBoundingClientRect(),k=g.W/r.width,x=(e.clientX-r.left)*k,y=(e.clientY-r.top)*k;let b=-1,d=1600;pts.forEach((p,j)=>{const q=(p.x-x)**2+(p.y-y)**2*(p.wy??1);if(q<d){d=q;b=j}});return b};
+ s.tabIndex=0;s.setAttribute('aria-describedby',rid);s.addEventListener('pointermove',e=>{const k=near(e);k<0?hide():k!==i&&show(k)});s.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hide()});s.addEventListener('click',e=>{const k=near(e);if(k>=0){show(k);pick&&pick(pts[k])}});
+ s.addEventListener('keydown',e=>{const n=pts.length;if(e.key==='ArrowRight'||e.key==='ArrowDown'){show((i+1)%n);e.preventDefault()}else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){show((i-1+n)%n);e.preventDefault()}else if(e.key==='Escape')hide();else if((e.key==='Enter'||e.key===' ')&&i>=0&&pick){pick(pts[i]);e.preventDefault()}})}
+const colr=t=>t===S.t?'var(--a)':t===S.u?'var(--b)':'var(--dot)';
+/* labels nudged apart; anything that still collides is dropped, followed teams first */
+function labels(g,L){const put=[];L.sort((a,b)=>(b.p||0)-(a.p||0)).forEach(o=>{const w=o.s.length*7.1;for(const[dx,dy,an,loose]of[[10,4,'start'],[-10,4,'end'],[0,-12,'middle'],[0,20,'middle'],[10,4,'start',1],[-10,4,'end',1]]){if(loose&&!o.p)continue;const x=o.x+dx,y=o.y+dy,x0=an==='start'?x:an==='end'?x-w:x-w/2;const bx=[x0,y-11,x0+w,y+3];if(bx[0]<g.l-2||bx[2]>g.W||bx[1]<0)continue;if(put.some(p=>bx[0]<p[2]&&bx[2]>p[0]&&bx[1]<p[3]&&bx[3]>p[1]))continue;if((o.avoid||[]).some(q=>q.x>bx[0]-3&&q.x<bx[2]+3&&q.y>bx[1]-3&&q.y<bx[3]+3&&(q.x!==o.x||q.y!==o.y))&&!loose)continue;put.push(bx);g.txt(x,y,o.s,{'text-anchor':an,class:'k'});break}})}
+function band(g,f,sx,sy,x0,x1){const up=[],dn=[];for(let i=0;i<=40;i++){const x=x0+(x1-x0)*i/40,m=f.b[0]+f.b[1]*x,s=f.q*Math.sqrt(Math.max(0,f.V[0][0]+2*x*f.V[0][1]+x*x*f.V[1][1]));up.push([sx(x),sy(m+s)]);dn.unshift([sx(x),sy(m-s)])}const cl=v=>Math.max(g.t,Math.min(g.b,v));g.el('polygon',{points:up.concat(dn).map(p=>p[0].toFixed(1)+','+cl(p[1]).toFixed(1)).join(' '),fill:'var(--band)'});const c2=y=>cl(sy(y));g.el('line',{x1:sx(x0),x2:sx(x1),y1:c2(f.b[0]+f.b[1]*x0),y2:c2(f.b[0]+f.b[1]*x1),stroke:'var(--a)','stroke-width':2})}
+/* ---------- opening ---------- */
+const lgMean=y=>M.league.find(l=>l.y===y).mean;
+const g10=M.wins.find(w=>w.id==='growth'),chkw=M.wins_checks,yrE=Object.entries(chkw.by_year).map(([y,b])=>[+y,100*(Math.exp(b)-1)]);
+const bCoef=Math.log(1+g10.est/100)/.1, posN=yrE.filter(e=>e[1]>0).length;
+{const A=(t,y)=>get(t,y).ev,gw=(t)=>A(t,2026)/A(t,2024)-1,rec=t=>sum([2025,2026].map(y=>get(t,y).w+get(t,y).t/2));
+ const swing=100*(Math.exp(bCoef*11/17)-1),avgG=100*((lgMean(2026)/lgMean(1998))**(1/27.78)-1);
+ const x=KEYS.map(t=>rec(t)),y=KEYS.map(gw),f=line(x,y);
+ $('lead').innerHTML=`<p class="big">A little, and less than it used to. In ${yrE.length} years of Forbes estimates, the gap between a 14–3 season and a 3–14 season comes to about ${n1(swing,0)} percent of a team’s value the next year. The average team has gained about ${n1(avgG,0)} percent a year regardless.</p>
+ <p>The last two years show how easily that small edge disappears. The Bengals won ${rec('CIN')} regular-season games in 2024 and 2025 and nearly doubled in value between the 2024 and 2026 editions. The Eagles won ${rec('PHI')} games and a Super Bowl, and their estimated value rose ${n1(100*gw('PHI'),0)} percent. Across all 32 teams, wins explained ${f.r2<.005?'less than half of one percent':n1(100*f.r2)+' percent'} of the variation in growth. What a team was worth at the start explained ${n1(100*line(KEYS.map(t=>A(t,2024)),y).r2,0)} percent.</p>`}
+/* ---------- section 1 ---------- */
+const WINW={2024:'2024–26',2016:'2016–26',1998:'1998–2026'};
+paint.win=()=>{const a=+S.win in WINW?+S.win:2024;S.win=String(a);if(!['pct','usd','rel'].includes(S.wm))S.wm='pct';
+ fill('winctl',seg('Period',Object.entries(WINW).reverse().sort((p,q)=>q[0]-p[0]),S.win,v=>set({win:v},'win')),seg('Measure of gain',[['pct','Percent'],['usd','Dollars'],['rel','Against the league']],S.wm,v=>set({wm:v},'win')),chk('Leave Dallas out',S.wx,v=>set({wx:v},'win')));
+ const two=a===2024,pool=KEYS.filter(t=>get(t,a)&&get(t,LAST)),lgf=mean(pool.map(t=>get(t,LAST).ev))/mean(pool.map(t=>get(t,a).ev));
+ const P=pool.filter(t=>!(S.wx&&t==='DAL')).map(t=>{const p=get(t,a).ev,q=get(t,LAST).ev;const ss=YS.filter(y=>y>a&&get(t,y));const wins=sum(ss.map(y=>{const r=get(t,y);return r.w==null?NaN:r.w+r.t/2}));const x=two?wins:100*mean(ss.map(y=>get(t,y).win_share));return{t,x,ev0:p,ev1:q,wins,pct:100*(q/p-1),usd:(q-p)/1000,rel:100*(q/p/lgf-1),mult:q/p}});
+ const long=a!==2024&&S.wm==='pct',yv=p=>long?p.mult:p[S.wm],Y=P.map(yv),f=line(P.map(p=>p.x),Y);
+ const yf=S.wm==='usd'?v=>usd(v*1000):long?v=>n1(v,v<10?1:0)+'×':v=>n1(v,0)+'%';
+ const g=chart('f-win',Math.min(480,Math.max(360,innerWidth*.6)),`Scatterplot of ${P.length} teams: regular-season winning against ${S.wm==='usd'?'dollar':'percentage'} growth in value, ${WINW[a]}. Use arrow keys to read each team.`,{l:58,r:14,t:26,b:46});
+ const[x0,x1]=pad(P.map(p=>p.x)),[y0,y1]=pad(Y,.1),sx=lin(x0,x1,g.l,g.r),sy=lin(y0,y1,g.b,g.t);yaxis(g,sy,ticks(y0,y1),yf);xaxis(g,sx,ticks(x0,x1,g.W<500?5:8),v=>two?v:v+'%',two?(g.W<500?'Wins, 2024 and 2025 seasons':'Regular-season wins, 2024 and 2025 seasons (a tie counts as half)'):g.W<500?`Games won, ${a}–2025 seasons`:`Share of regular-season games won, ${a}–2025 seasons`);
+ g.txt(g.l-50,13,{pct:long?'Value at the end as a multiple of the start':'Growth in estimated value',usd:'Gain in estimated value',rel:'Growth relative to the league average'}[S.wm]);
+ if(f)band(g,f,sx,sy,x0,x1);
+ const pts=P.map(p=>({...p,x:sx(p.x),y:sy(yv(p)),html:`<b>${full(p.t)}</b>: ${two?p.wins+' wins':n1(p.x)+'% of games won'}, ${usd(p.ev0)} to ${usd(p.ev1)}, ${sg(p.pct,0)}% (${usd(p.usd*1000)}), ${sg(p.rel,0)}% against the league`}));
+ pts.slice().sort((p,q)=>(p.t===S.t||p.t===S.u)-(q.t===S.t||q.t===S.u)).forEach(p=>g.el('circle',{cx:p.x,cy:p.y,r:p.t===S.t||p.t===S.u?6.5:5,fill:colr(p.t),stroke:'var(--bg)','stroke-width':1.5}));
+ labels(g,pts.filter(p=>['CIN','PHI','DAL','NE',S.t,S.u].includes(p.t)||(!two&&['LAR','BUF','TB'].includes(p.t))).map(p=>({x:p.x,y:p.y,s:nick(p.t),p:p.t===S.t||p.t===S.u?2:1,avoid:pts})));
+ probe(g,pts,'r-win','Point at or tap a dot to read a team, or use the arrow keys.');
+ if(f){const lo=f.b[1]-f.q*f.se[1],hi=f.b[1]+f.q*f.se[1],k=two?1:10,u=two?'Each extra win':'Each extra ten points of win share',ff=S.wm==='usd'?v=>usd(v*1000):long?v=>sg(v,2)+'×':v=>sg(v)+' points';
+  $('t-win').textContent=`${u} went with ${ff(f.b[1]*k)} of ${S.wm==='usd'?'gain':long?'growth multiple':'growth'} across these ${P.length} teams, with a 95 percent interval from ${ff(lo*k)} to ${ff(hi*k)}. R² is ${f.r2.toFixed(3)}.`+(two&&!S.wx&&S.wm!=='pct'?' Dallas, which began far above everyone else, pulls the dollar line; leave it out to see the difference.':'')+(a===1998?' Cleveland and Houston did not have 1998 estimates, so 30 teams are shown.':'')+(two?' The interval is wide enough to hide a real effect, which is why the longer record below matters more.':'')}
+ table('tb-win',['Team',two?'Wins':'Win share','Start','End','Growth','Gain','Against league'],P.map(p=>[full(p.t),c(p.x,two?String(p.x):n1(p.x)+'%'),c(p.ev0,usd(p.ev0)),c(p.ev1,usd(p.ev1)),c(p.pct,n1(p.pct,0)+'%'),c(p.usd,usd(p.usd*1000)),c(p.rel,sg(p.rel,0)+'%')]),{name:'Teams in the first chart'})};
+paint.years=()=>{$('h-years').textContent='Extra growth that went with winning ten more points of last season’s games';
+ const g=chart('f-years',250,'Column chart by edition, 1999 to 2026, of the association between win share and one-year growth.',{l:46,r:8,t:12,b:26}),lo=Math.min(...yrE.map(e=>e[1])),hi=Math.max(...yrE.map(e=>e[1])),sy=lin(lo-.15,hi+.15,g.b,g.t),bw=(g.r-g.l)/yrE.length;yaxis(g,sy,ticks(lo,hi,5),v=>sg(v,1).replace('+0.0','0')+'%');
+ const pts=yrE.map(([y,v],i)=>{const x=g.l+i*bw+1.5,yy=sy(Math.max(v,0)),h=Math.max(1,Math.abs(sy(v)-sy(0)));g.el('rect',{x,y:yy,width:Math.max(2,bw-3),height:h,fill:'var(--dot)'});if((y-1999)%(g.W<520?9:3)===0)g.txt(y===LAST?g.r+4:x+bw/2,g.b+17,y,{'text-anchor':y===LAST?'end':'middle'});return{x:x+bw/2,y:sy(v),wy:.02,html:`<b>${y}</b> edition: ${sg(v,2)}% growth for each ten points of win share in the ${y-1} season`}});
+ g.el('line',{x1:g.l,x2:g.r,y1:sy(0),y2:sy(0),stroke:'var(--muted)'});g.el('line',{x1:g.l,x2:g.r,y1:sy(g10.est),y2:sy(g10.est),stroke:'var(--a)','stroke-width':2});g.txt(g.r,g.t+8,'Line: all years together, '+sg(g10.est,2)+'%',{'text-anchor':'end',class:'k'});
+ probe(g,pts,'r-years','Point at or tap a bar to read a year.');
+ $('t-years').innerHTML=`Teams that won more grew faster in ${posN} of ${yrE.length} years. Ten points of win share, or 1.7 games in a 17-game season, went with ${n1(g10.est,2)} percent more growth the next year, and the 95 percent interval runs from ${n1(g10.lo,2)} to ${n1(g10.hi,2)}. Dropping Dallas or any single year leaves the estimate between ${n1(100*(Math.exp(chkw.drop_year[0])-1),2)} and ${n1(100*(Math.exp(chkw.drop_year[1])-1),2)}. The edge averaged ${n1(chkw.early.est,2)} percent through 2012 and ${n1(chkw.late.est,2)} percent since, and since 2013 the interval reaches zero. Winning accounts for only about ${n1(100*chkw.r2,0)} percent of the difference in growth between teams in a given year.`};
+paint.spec=()=>{const s=M.surprise;$('t-spec').innerHTML=`Betting markets help separate good news from old news. For the 2003 to 2020 seasons, each win beyond the preseason line went with ${n1(s[0].est,2)} percent more growth, and each win the market already expected went with ${n1(s[1].est,2)} percent.`;
+ table('tb-spec',['Comparison','Effect on value','95% interval','Team-years','Editions'],[...M.wins.map(w=>[w.label+', per 10 points of win share',w]),['Same team and year effects, per 10 points of win share',chkw.team_fe],['1999–2012 editions, per 10 points of win share',chkw.early],['2013–2026 editions, per 10 points of win share',chkw.late],...s.map(w=>[w.label,w])].map(([l,w])=>[l,c(w.est,sg(w.est,2)+'%'),n1(w.lo,2)+' to '+n1(w.hi,2),w.n,w.first+'–'+w.last]),{left:[0],name:'Alternative estimates of the winning effect'})};
+/* ---------- section 2 ---------- */
+paint.hist=()=>{const last=lgMean(LAST),f0=lgMean(FIRST);$('t-hist').innerHTML=`Every owner in the league did well. The average team went from ${usd(f0)} in 1998 to ${usd(last)} in 2026, or ${n1(last*1/(f0*CPI[2026]/CPI[1998]),0)} times as much after inflation. The biggest single-year jump came in 2015, the first edition to reflect the television contracts that began in 2014, and the second biggest came in 2026.`;
+ const md=[['nom','Dollars'],['real','2026 dollars'],['idx','League average = 100'],['rank','Rank']];if(!md.some(m=>m[0]===S.h))S.h='nom';fill('histctl',seg('Value measure',md,S.h,v=>set({h:v},'hist')));
+ const rk={};YS.forEach(y=>KEYS.filter(t=>get(t,y)).sort((a,b)=>get(b,y).ev-get(a,y).ev).forEach((t,i,a)=>{rk[t+y]=1+a.filter(u=>get(u,y).ev>get(t,y).ev).length}));
+ const v=(t,y)=>{const r=get(t,y);if(!r)return null;return S.h==='nom'?r.ev:S.h==='real'?r.ev*CPI[LAST]/CPI[y]:S.h==='idx'?100*r.ev/lgMean(y):rk[t+y]};
+ const all=KEYS.flatMap(t=>YS.map(y=>v(t,y))).filter(x=>x!=null),lgs=S.h==='nom'||S.h==='real',g=chart('f-hist',Math.min(470,Math.max(340,innerWidth*.6)),'Line chart of estimated value for every team, 1998 to 2026, with followed teams emphasized.',{l:54,r:g_r(),t:14,b:28});function g_r(){return innerWidth<560?64:84}
+ const sx=lin(FIRST,LAST,g.l,g.r),lo=Math.min(...all),hi=Math.max(...all),sy=lgs?(z=>v=>z(Math.log(v)))(lin(Math.log(lo*.95),Math.log(hi*1.05),g.b,g.t)):S.h==='rank'?lin(32.5,.5,g.b,g.t):lin(lo-8,hi+8,g.b,g.t);
+ yaxis(g,sy,lgs?[250,500,1000,2000,4000,8000,16000].filter(t=>t>lo*.95&&t<hi*1.05):S.h==='rank'?[1,8,16,24,32]:ticks(lo,hi,6),lgs?usd:x=>S.h==='rank'?'#'+x:x);xaxis(g,sx,(g.W<560?[2000,2010,2020]:[2000,2005,2010,2015,2020,2025]),x=>x);
+ const path=(f,a)=>{let d='',on=false;YS.forEach(y=>{const q=f(y);if(q==null){on=false;return}d+=(on?'L':'M')+sx(y).toFixed(1)+' '+sy(q).toFixed(1);on=true});g.el('path',{d,fill:'none',...a})};
+ KEYS.filter(t=>t!==S.t&&t!==S.u).forEach(t=>path(y=>v(t,y),{stroke:'var(--faint)','stroke-width':1}));
+ if(S.h!=='rank'){const q=p=>y=>qtl(KEYS.map(t=>v(t,y)).filter(x=>x!=null),p),a=YS.map(y=>sx(y).toFixed(1)+','+sy(q(.75)(y)).toFixed(1)),b=[...YS].reverse().map(y=>sx(y).toFixed(1)+','+sy(q(.25)(y)).toFixed(1));g.el('polygon',{points:a.concat(b).join(' '),fill:'var(--dot)',opacity:.28});path(q(.5),{stroke:'var(--ink)','stroke-width':1.6,'stroke-dasharray':'5 3'})}
+ [[2015,'New TV deals'],[2024,'New TV deals']].forEach(([y,s],i)=>{g.el('line',{x1:sx(y),x2:sx(y),y1:g.t,y2:g.b,stroke:'var(--muted)','stroke-dasharray':'2 4'});if(g.W>560)g.txt(sx(y)-5,g.b-6,s,{'text-anchor':'end'})});
+ const follow=[S.t,S.u].filter(Boolean);follow.forEach(t=>path(y=>v(t,y),{stroke:colr(t),'stroke-width':2.6}));
+ const ends=follow.map(t=>({y:sy(v(t,LAST)),s:nick(t)}));if(S.h!=='rank')ends.push({y:sy(qtl(KEYS.map(t=>v(t,LAST)),.5)),s:'Median'});ends.sort((a,b)=>a.y-b.y).forEach((e,i,a)=>{if(i&&e.y-a[i-1].y<14)e.y=a[i-1].y+14;g.txt(g.r+6,e.y+4,e.s,{class:'k'})});
+ const fm=x=>lgs?usd(x):S.h==='rank'?'#'+x:n1(x,0);const pts=YS.filter(y=>get(S.t,y)).map(y=>({x:sx(y),y:sy(v(S.t,y)),wy:.05,html:`<b>${y}</b>: `+follow.filter(t=>get(t,y)).map(t=>`${nick(t)} ${fm(v(t,y))}`).join(', ')+(S.h==='rank'?'':`, median ${fm(qtl(KEYS.map(t=>v(t,y)).filter(x=>x!=null),.5))}`)+`. ${nick(S.t)} played in ${esc(get(S.t,y).stadium)}.`}));probe(g,pts,'r-hist','Point at a year to read it.');
+ $('n-hist').textContent=(lgs?'The scale is logarithmic, so equal slopes are equal rates of growth. ':'')+(S.h==='rank'?'Teams with equal estimates share a rank. ':'The shaded band holds the middle half of the league. ')+'Vertical lines mark the first editions to reflect the television contracts that began in 2014 and 2023.';
+ table('tb-hist',['Edition',...follow.map(nick),'Lower quartile','Median','Upper quartile','Teams'],YS.map(y=>{const a=KEYS.map(t=>v(t,y)).filter(x=>x!=null),q=p=>{const z=qtl(a,p);return c(z,S.h==='rank'?'–':fm(z))};return[y,...follow.map(t=>c(v(t,y),v(t,y)==null?'':fm(v(t,y)))),q(.25),q(.5),q(.75),a.length]}),{name:'Value history'})};
+/* ---------- section 3 ---------- */
+const HZ=[1,2,3,5,10];
+function hbars(id,rowsB,f,lab){const g=chart(id,40*rowsB.length+14,lab,{l:4,r:4,t:4,b:4}),mx=Math.max(...rowsB.map(r=>Math.abs(r.v)),1e-9);rowsB.forEach((r,i)=>{const y=i*40+4;g.txt(0,y+11,r.l);const w=Math.max(2,r.v/mx*(g.W-74));g.el('rect',{x:0,y:y+16,width:w,height:17,rx:2,fill:r.c||'var(--a)'});g.txt(w+7,y+29,f(r.v),{class:'k'})})}
+paint.cheap=()=>{if(!HZ.includes(S.ch))S.ch=2;const has=(s,h)=>M.cohorts.find(x=>x.start===s&&x.h===h);if(!has(S.cs,S.ch))S.cs=LAST-S.ch;const k=has(S.cs,S.ch),c0=has(2024,2),sm=M.cohort_summary.cur;
+ $('t-cheap').innerHTML=`Lately they have. The eight cheapest teams in 2024 gained ${n1(c0.low.growth,0)} percent in two years while the eight most expensive gained ${n1(c0.high.growth,0)} percent. The expensive teams still added more money, ${usd(c0.high.dollars)} each against ${usd(c0.low.dollars)}.`;
+ const SR=innerWidth<600?66:46,GP=innerWidth<600?6.6:9;fill('cheapctl',sel('Start',YS.filter(y=>y+S.ch<=LAST).map(y=>[y,y]),S.cs,v=>set({cs:+v},'cheap')),sel('Hold for',HZ.map(h=>[h,h+(h>1?' years':' year')]),S.ch,v=>set({ch:+v},'cheap')));
+ const col={low:'var(--a)',high:'var(--dot)'};hbars('f-cp',[{l:'Eight cheapest',v:k.low.growth,c:col.low},{l:'Eight most expensive',v:k.high.growth,c:col.high}],v=>n1(v,0)+'%','Bar chart of average percentage gain');hbars('f-cd',[{l:'Eight cheapest',v:k.low.dollars,c:col.low},{l:'Eight most expensive',v:k.high.dollars,c:col.high}],usd,'Bar chart of average dollar gain');
+ $('n-cheap').textContent=`Teams are sorted by their ${S.cs} estimate and held to ${S.cs+S.ch}. Cheapest: ${k.low.teams.map(nick).join(', ')}. Most expensive: ${k.high.teams.map(nick).join(', ')}.`;
+ const all=M.cohorts.map(x=>({...x,gap:x.low.cagr-x.high.cagr})),[lo,hi]=pad(all.map(a=>a.gap),.04),g=chart('f-strip',HZ.length*SR+34,'Strip chart: each dot is one starting year; dots right of zero mean the cheapest teams grew faster. Enter selects a dot.',{l:62,r:10,t:4,b:30}),sx=lin(lo,hi,g.l,g.r);
+ ticks(lo,hi,g.W<500?4:7).forEach(v=>{g.el('line',{x1:sx(v),x2:sx(v),y1:g.t,y2:g.b,stroke:v===0?'var(--muted)':'var(--grid)'});g.txt(sx(v),g.b+17,sg(v,0),{'text-anchor':'middle'})});
+ const pts=[];HZ.forEach((h,i)=>{const y=g.t+SR/2+i*SR;g.txt(0,y+4,h+(h>1?' years':' year'));const hit=[];all.filter(a=>a.h===h).sort((a,b)=>a.start-b.start).forEach(a=>{const x=sx(a.gap);let l=0;while(hit.some(q=>q.l===l&&Math.abs(q.x-x)<GP))l++;hit.push({x,l});const yy=y+(l%2?-1:1)*Math.ceil(l/2)*(GP<8?6.4:8),on=a.start===S.cs&&a.h===S.ch;g.el('circle',{cx:x,cy:yy,r:on?6:GP<8?3:4,fill:on?'var(--a)':'var(--dot)',stroke:'var(--bg)'});pts.push({x,y:yy,a,html:`<b>${a.start}, held ${h} year${h>1?'s':''}</b>: cheapest ${sg(a.low.growth,0)}%, most expensive ${sg(a.high.growth,0)}%`})})});
+ probe(g,pts,'r-strip','Dots to the right of zero are starts where the cheapest teams grew faster. Select one to load it above.',p=>set({cs:p.a.start,ch:p.a.h},'cheap'));
+ const o=sm[0],ten=sm[4],two=sm[1];$('t-strip').innerHTML=`The recent run is unusual. Over single years the cheapest group won ${o.low_wins_pct} of ${o.n} times, which is what a coin would do, and over two years ${two.low_wins_pct} of ${two.n}. Over ten years it won ${ten.low_wins_pct} of ${ten.n}, but those periods overlap so heavily that only ${word(ten.nonoverlap_n)} of them are separate. In dollars the most expensive group came out ahead in ${o.n-o.low_wins_usd} of ${o.n} single years and ${ten.n-ten.low_wins_usd} of ${ten.n} ten-year holds. The 2026 list was also unusually compressed: Forbes put every team at $8 billion or more, and a common floor under estimates lifts the cheapest teams by the largest percentages.`;
+ const nm={cur:'Ranked at the start',lag:'Ranked one edition earlier',avg:'Ranked on a two-edition average'};table('tb-cheap',['Ranking rule','Years held','Starts','Cheapest won, %','Cheapest won, $','Average gap a year','Interval'],Object.entries(M.cohort_summary).flatMap(([k,a])=>a.map(s=>[nm[k],s.h,s.n,s.low_wins_pct,s.low_wins_usd,c(s.cagr_gap,sg(s.cagr_gap)+' pts'),s.h===10?'too few separate periods':n1(s.lo)+' to '+n1(s.hi)])),{left:[0],name:'Cohort checks'})};
+/* ---------- section 4 ---------- */
+paint.money=()=>{const ys=YS.map(y=>[y,y,y===2024?'no revenue':'']);if(S.ma===2024||!REL[S.ma])S.ma=2015;if(S.mb===2024||!REL[S.mb])S.mb=2026;if(S.ma>=S.mb){S.ma=2015;S.mb=2026}
+ const who=S.mt,ts=(y)=>who==='LG'?KEYS.filter(t=>get(t,S.ma)&&get(t,S.mb)):[who];if(who!=='LG'&&!get(who,S.ma))S.ma=YS.find(y=>get(who,y));
+ fill('moneyctl',sel('Team shown',[['LG','Average team'],...KEYS.map(t=>[t,full(t)])],S.mt,v=>set({mt:v},'money'),false),sel('From',ys.filter(y=>y[0]<S.mb),S.ma,v=>set({ma:+v},'money')),sel('To',ys.filter(y=>y[0]>S.ma),S.mb,v=>set({mb:+v},'money')));
+ const av=(y,k)=>mean(ts().map(t=>get(t,y)[k])),V0=av(S.ma,'ev'),V1=av(S.mb,'ev'),R0=av(S.ma,'revenue'),R1=av(S.mb,'revenue'),N0=get('GB',S.ma).national,N1=get('GB',S.mb).national,sh=N0!=null&&N1!=null,m0=V0/R0,m1=V1/R1,mm=(m0+m1)/2,rm=(R0+R1)/2;
+ const st=sh?[['Shared revenue',(N1-N0)*mm],['Local revenue',((R1-N1)-(R0-N0))*mm]]:[['Revenue',(R1-R0)*mm]];st.push(['Higher multiple',(m1-m0)*rm]);if(m1<m0)st[st.length-1][0]='Lower multiple';
+ const g=chart('f-money',330,`Waterfall from ${usd(V0)} in ${S.ma} to ${usd(V1)} in ${S.mb}.`,{l:4,r:4,t:24,b:40}),bars=[{l:String(S.ma),a:0,b:V0,tot:1}];let cur=V0;st.forEach(([l,v])=>{bars.push({l,a:cur,b:cur+v,v});cur+=v});bars.push({l:String(S.mb),a:0,b:V1,tot:1});
+ const top=Math.max(...bars.flatMap(b=>[b.a,b.b])),sy=lin(0,top,g.b,g.t),bw=(g.r-g.l)/bars.length,pts=[];g.el('line',{x1:g.l,x2:g.r,y1:g.b,y2:g.b,stroke:'var(--rule)'});
+ bars.forEach((b,i)=>{const x=g.l+i*bw+bw*.12,w=bw*.76,y=sy(Math.max(b.a,b.b)),h=Math.max(1,Math.abs(sy(b.a)-sy(b.b)));g.el('rect',{x,y,width:w,height:h,rx:2,fill:b.tot?'var(--dot)':b.v<0?'var(--b)':'var(--a)'});if(i<bars.length-1)g.el('line',{x1:x+w,x2:x+bw,y1:sy(b.b),y2:sy(b.b),stroke:'var(--muted)','stroke-dasharray':'2 3'});g.txt(x+w/2,y-7,b.tot?usd(b.b):(b.v>0?'+':'')+usd(b.v),{'text-anchor':'middle',class:'k'});const ws=b.l.split(' ');(g.W<520?ws:[b.l]).forEach((s,j)=>g.txt(x+w/2,g.b+17+j*15,s,{'text-anchor':'middle'}));pts.push({x:x+w/2,y:y+h/2,wy:.03,html:b.tot?`<b>${b.l}</b>: ${usd(b.b)}, ${n1(i?m1:m0)} times revenue of ${usd(i?R1:R0)}`:`<b>${b.l}</b>: ${usd(b.v)}, ${n1(100*b.v/(V1-V0),0)}% of the change`})});probe(g,pts,'r-money','Point at or tap a bar for its share of the change.');
+ const L0=M.league.find(l=>l.y===2015),L1=M.league.find(l=>l.y===2026);$('t-money').innerHTML=`More than half came from Forbes putting a higher price on each dollar of revenue. In 2015 Forbes valued the league at ${n1(L0.mult_agg)} times its revenue, and in 2026 at ${n1(L1.mult_agg)} times. Revenue per team roughly doubled over the same years, and most of that came from the money all 32 teams share.`;
+ $('n-money').textContent=(sh?'Shared revenue is the national revenue the Packers report each year, which every club receives in equal measure. Local revenue is whatever is left of Forbes’s revenue estimate, so it carries any mismatch between the two. ':`The split between shared and local revenue needs the Packers’ national revenue on a consistent basis, which starts with the 2015 edition. `)+'The bars divide the change exactly, with the overlap between revenue and multiple split evenly. They describe the estimate and do not identify a cause.';
+ table('tb-money',['Edition','Average value','Average revenue','Total value ÷ total revenue','Average of team multiples','Shared revenue per club'],M.league.map(l=>[l.y,c(l.mean,usd(l.mean)),c(l.rev,l.rev&&usd(l.rev/l.n)),c(l.mult_agg,l.mult_agg&&n1(l.mult_agg)+'×'),c(l.mult_mean,l.mult_mean&&n1(l.mult_mean)+'×'),c(get('GB',l.y).national,get('GB',l.y).national&&usd(get('GB',l.y).national))]),{name:'League revenue and multiples'})};
+/* ---------- section 5 ---------- */
+const HL=[['5',5,'5 years'],['10',10,'10 years'],['20',20,'20 years'],['30',30,'30 years'],['perm',null,'never']];
+paint.titles=()=>{const[k,h,lb]=HL[S.hl],set1=M.halflife[S.pre?'p':'s'],row=set1.find(r=>r.k===k),none=set1[0];$('hl').value=S.hl;$('hl').setAttribute('aria-valuetext',lb);$('hlv').textContent=h?lb:'it never fades';$('pre').checked=!!S.pre;
+ const pm=set1.find(r=>r.k==='perm');$('t-titles').innerHTML=`Possibly the whole title, but the data cannot settle it. Teams with more Super Bowls are worth more than their market size, stadium and recent record would predict. Counting every title at full weight forever predicts slightly better than letting old ones fade, but the difference is too small to tell apart from chance.`;
+ const w=t=>{const L=M.titles[t].sb.concat(S.pre?M.titles[t].pre:[]);return sum(L.map(s=>h?2**(-(2025-s)/h):1))};const A=KEYS.map(t=>({t,v:w(t)})).filter(a=>a.v>0).sort((a,b)=>b.v-a.v||nick(a.t).localeCompare(nick(b.t))),keep=A.slice(0,12);[S.t,S.u].forEach(t=>{const a=A.find(x=>x.t===t);if(a&&!keep.includes(a))keep.push(a)});
+ const g=chart('f-stock',keep.length*23+6,'Bar chart of weighted championships by team.',{l:86,r:44,t:2,b:2}),mx=keep[0].v;keep.forEach((a,i)=>{const y=i*23+3;g.txt(80,y+13,nick(a.t),{'text-anchor':'end'});const wd=Math.max(2,a.v/mx*(g.r-g.l));g.el('rect',{x:g.l,y,width:wd,height:17,rx:2,fill:colr(a.t)});g.txt(g.l+wd+6,y+13,h?n1(a.v,2):a.v,{class:'k'})});
+ const q=chart('f-half',set1.length*34+34,'Dot chart of held-out error by half-life.',{l:78,r:14,t:4,b:28}),vals=set1.flatMap(r=>[r.mae_v,r.mae_t]),[lo,hi]=pad(vals,.12),sx=lin(lo,hi,q.l,q.r);ticks(lo,hi,4).forEach(v=>{q.el('line',{x1:sx(v),x2:sx(v),y1:q.t,y2:q.b,stroke:'var(--grid)'});q.txt(sx(v),q.b+17,n1(v)+'%',{'text-anchor':'middle'})});
+ set1.forEach((r,i)=>{const y=q.t+17+i*34,on=r.k===k;if(on)q.el('rect',{x:0,y:y-15,width:q.W,height:30,fill:'var(--sel)'});q.txt(2,y+4,r.k==='none'?'No titles':r.k==='perm'?'Never':r.k+' years',on?{class:'k'}:{});q.el('line',{x1:sx(r.mae_v),x2:sx(r.mae_t),y1:y,y2:y,stroke:'var(--faint)','stroke-width':2});q.el('circle',{cx:sx(r.mae_v),cy:y,r:5,fill:'var(--dot)'});q.el('circle',{cx:sx(r.mae_t),cy:y,r:5,fill:'var(--a)'})});
+ $('n-half').innerHTML=`Blue is the final test, 2021–26; gray is 2008–20, used to compare the options. Against ignoring titles, this choice changes the test error by ${n1(row.d_t)} points, with an interval from ${n1(row.lo_t)} to ${sg(row.hi_t)}.`+(row.b?` Each full-weight title goes with ${n1(row.b,0)} percent more value, interval ${n1(row.blo,0)} to ${n1(row.bhi,0)}. That compares different clubs, and rich clubs may win more titles because they are rich.`:'');
+ table('tb-succ',['Last season','Extra growth','95% interval','Team-years'],M.success.map(r=>[r.label,c(r.est,sg(r.est)+'%'),n1(r.lo)+' to '+n1(r.hi),r.n]),{left:[0],nosort:true,name:'Postseason results and growth'});$('n-succ').textContent='Editions 2000 to 2026. Each row compares teams within the same year. A first-round bye does not count as a win.'};
+$('hl').oninput=e=>set({hl:+e.target.value},'titles');$('pre').onchange=e=>set({pre:e.target.checked?1:0},'titles');
+/* ---------- section 6 ---------- */
+paint.stad=()=>{const E=M.stadiums.filter(e=>Object.keys(e.open_path||{}).length>1||Object.keys(e.commit_path||{}).length>1);if(S.st!=='ALL'&&!E.some(e=>e.id===S.st))S.st='ALL';const av=M.aligned_avg,a=k=>av.find(x=>x.k===k);
+ $('t-stad').innerHTML=`Estimated values do rise, and most of the gain arrives before the first kickoff. Across ${av[0].n<16?16:av[0].n} new or rebuilt stadiums since 2001, teams gained about ${n1(-a(-4).mean,0)} points on comparable clubs in the three years before opening and another ${n1(a(0).mean,0)} in the year after. That gain roughly held for the next five editions. The Rams’ move from St. Louis is the largest jump in the data: their value doubled in the first edition after owners approved it.`;
+ fill('stadctl',sel('Show',[['ALL','All openings, lined up'],...E.map(e=>[e.id,(e.teams.length>1?e.teams.map(nick).join(' and '):nick(e.teams[0]))+': '+e.name])],S.st,v=>set({st:v},'stad')));
+ const lines=[],g=chart('f-stad',340,'Line chart of league-relative value from five editions before to five after the event.',{l:48,r:14,t:12,b:46});let ys=[],pts=[],leg='';
+ if(S.st==='ALL'){M.aligned.forEach(e=>lines.push({p:Object.entries(e.gap).map(([k,v])=>[+k,v]),c:'var(--faint)',w:1.2}));ys=lines.flatMap(l=>l.p.map(p=>p[1])).filter(v=>v>-60&&v<60)}
+ else{const e=E.find(x=>x.id===S.st);if(Object.keys(e.commit_path||{}).length>1)lines.push({p:Object.entries(e.commit_path).map(([k,v])=>[+k,v]),c:'var(--b)',w:2.6,n:'Lined up on the commitment, '+e.commit});if(Object.keys(e.open_path||{}).length>1)lines.push({p:Object.entries(e.open_path).map(([k,v])=>[+k,v]),c:'var(--a)',w:2.6,n:'Lined up on the first season, '+e.open.slice(0,4)});ys=lines.flatMap(l=>l.p.map(p=>p[1]));leg=lines.map(l=>`<span><i style="background:${l.c}"></i>${l.n}</span>`).join('')}
+ $('l-stad').innerHTML=S.st==='ALL'?'<span><i style="background:var(--a)"></i>Average, with 95% interval</span><span><i style="background:var(--faint)"></i>Each stadium</span>':leg;
+ const[lo,hi]=pad(ys,.06),sx=lin(-5,5,g.l,g.r),sy=lin(lo,hi,g.b,g.t),ref=S.st==='ALL'?0:100;yaxis(g,sy,ticks(lo,hi,6),v=>S.st==='ALL'?sg(v,0):v);xaxis(g,sx,[-5,-4,-3,-2,-1,0,1,2,3,4,5],v=>minus(v),g.W<500?'Editions from the event (0 = first after)':'Forbes editions from the event (0 is the first one after it)');g.txt(0,9,S.st==='ALL'?'Points against comparable clubs':'Last edition before the event = 100');g.el('line',{x1:g.l,x2:g.r,y1:sy(ref),y2:sy(ref),stroke:'var(--muted)'});g.el('line',{x1:sx(-.5),x2:sx(-.5),y1:g.t,y2:g.b,stroke:'var(--muted)','stroke-dasharray':'2 4'});
+ const P=(p,a)=>{p=p.filter(q=>q[0]>=-5&&q[0]<=5).sort((x,y)=>x[0]-y[0]);let d='';p.forEach((q,i)=>d+=(i&&q[0]-p[i-1][0]===1?'L':'M')+sx(q[0]).toFixed(1)+' '+Math.max(g.t,Math.min(g.b,sy(q[1]))).toFixed(1));g.el('path',{d,fill:'none','stroke-linejoin':'round',...a})};
+ lines.forEach(l=>P(l.p,{stroke:l.c,'stroke-width':l.w}));
+ if(S.st==='ALL'){g.el('polygon',{points:av.map(q=>sx(q.k)+','+sy(q.hi)).concat([...av].reverse().map(q=>sx(q.k)+','+sy(q.lo))).join(' '),fill:'var(--band)'});P(av.map(q=>[q.k,q.mean]),{stroke:'var(--a)','stroke-width':2.8});pts=av.map(q=>({x:sx(q.k),y:sy(q.mean),wy:.03,html:`<b>Edition ${minus(q.k)}</b>: ${sg(q.mean)} points, interval ${n1(q.lo)} to ${n1(q.hi)}, ${q.n} stadiums`}))}
+ else lines.forEach(l=>l.p.forEach(p=>{g.el('circle',{cx:sx(p[0]),cy:sy(p[1]),r:3.5,fill:l.c});pts.push({x:sx(p[0]),y:sy(p[1]),html:`${l.n}, edition ${minus(p[0])}: <b>${n1(p[1],0)}</b>`})}));probe(g,pts,'r-stad','Point at or tap a line to read it.');
+ const e=E.find(x=>x.id===S.st);$('n-stad').textContent=S.st==='ALL'?'Comparable clubs are those with no opening of their own within five years. Stadiums shared by two teams count once. The Rams, Chargers and Raiders also changed cities, which the average cannot separate from the building. The run-up before opening means the before-and-after gap is not a clean measure of what a stadium adds.':`${full(e.teams[0])}${e.teams[1]?' and '+full(e.teams[1]):''}. ${e.commit?`Commitment: ${e.commit_text}, ${e.commit}. `:''}First regular-season game: ${e.open}. ${e.note?e.note+'. ':''}Openings are lined up on the edition that follows the first season in the building.`;
+ table('tb-stad',['Stadium or move','Teams','Commitment','First game','Public money, 2026 $','Note'],M.stadiums.map(e=>[{html:`<a href="${e.url}">${esc(e.name)}</a>`,v:e.name},e.teams.map(nick).join(', '),e.commit||'not listed',e.open,c(e.public_real?e.public_real[0]:null,e.public_real?(e.public_real[0]===e.public_real[1]?usd(e.public_real[0]):usd(e.public_real[0])+' to '+usd(e.public_real[1])):''),e.note||'']),{left:[0,1,5],name:'Stadium events'})};
+/* ---------- section 7 ---------- */
+paint.mkt=()=>{const A=M.local.map(r=>({...r,d:100*(r.local/r.exp-1)})).sort((a,b)=>b.d-a.d),m=M.local_models,by=t=>A.find(a=>a.team===t),top=A.slice(0,4);
+ $('t-mkt').innerHTML=`Dallas is in a class of its own, with local revenue of about ${usd(by('DAL').local)} a year against ${usd(by('DAL').exp)} expected for its market. The ${top.filter(a=>a.team!=='DAL').map(a=>nick(a.team)).join(', the ').replace(/, the (\w+)$/,' and the $1')} are next. The ${nick(A[31].team)} and the ${nick(A[30].team)} fall furthest short.`;
+ const g=chart('f-mkt',A.length*21+34,'Dot chart of local revenue against the amount expected from market population, by team.',{l:92,r:12,t:2,b:30}),hi=Math.log(900),lo=Math.log(75),sx=v=>lin(lo,hi,g.l,g.r)(Math.max(lo,Math.min(hi,Math.log(v))));[100,200,400,800].forEach(v=>{g.el('line',{x1:sx(v),x2:sx(v),y1:g.t,y2:g.b,stroke:'var(--grid)'});g.txt(sx(v),g.b+17,usd(v),{'text-anchor':'middle'})});
+ const pts=A.map((a,i)=>{const y=12+i*21,f=a.team===S.t||a.team===S.u;g.txt(86,y+4,nick(a.team),{'text-anchor':'end',...(f?{class:'k'}:{})});g.el('line',{x1:sx(a.lo),x2:sx(a.hi),y1:y,y2:y,stroke:'var(--faint)','stroke-width':7,'stroke-linecap':'round'});g.el('line',{x1:sx(a.exp),x2:sx(a.exp),y1:y-6,y2:y+6,stroke:'var(--muted)','stroke-width':2});g.el('circle',{cx:sx(a.local),cy:y,r:5.5,fill:a.team===S.u?'var(--b)':'var(--a)',stroke:'var(--bg)'});return{x:sx(a.local),y,html:`<b>${full(a.team)}</b>: ${usd(a.local)} local, ${usd(a.exp)} expected (80% range ${usd(a.lo)} to ${usd(a.hi)}), ${sg(a.d,0)}%`}});probe(g,pts,'r-mkt','Point at or tap a dot to read a team.');
+ $('n-mkt').textContent=`Dots are average estimated local revenue for the 2022, 2024 and 2025 seasons. The tick is what a line fitted to the other markets predicts from population, and the bar is an 80 percent range. Teams that share a metro area each get half of it. Green Bay is given Milwaukee as well; without it the Packers’ expected figure drops to ${usd(M.gb_alt)}. Population is a weak guide: it cuts the average miss from ${n1(m['No market information'].mape,0)} to ${n1(m.Population.mape,0)} percent, so most teams sit inside their range.`;
+ table('tb-mkt',['Information used','Average miss','Average miss, $','Variation explained'],Object.entries(m).map(([k,v])=>[k,c(v.mape,n1(v.mape)+'%'),c(v.mae,usd(v.mae)),c(v.r2,n1(100*v.r2,0)+'%')]),{nosort:true,left:[0],name:'Local revenue models, held out by market'})};
+const CG=[['lpop','Market size',['lpop']],['linc','Income',['linc']],['age','Stadium age',['age']],['s20','Super Bowls',['s20']],['win5','Last five seasons',['win5']]];
+paint.calc=()=>{const C=M.calc,A=C.teams[S.c1],B=C.teams[S.c2],on=new Set(S.cv.split(',').filter(k=>CG.some(g=>g[0]===k)));const fv=v=>C.mlv+sum(C.vars.map((k,i)=>C.b[i]*(v[k]-C.mean[k]))),x0=fv(A.v),v1={...A.v};on.forEach(k=>v1[k]=B.v[k]);const x1=fv(v1),f0=Math.exp(x0),f1=Math.exp(x1);
+ $('t-calc').innerHTML=`This model prices five circumstances using every club since 2015. Treat it as a rough guide. When a club is held out, it misses that club’s 2026 value by ${n1(C.mape)} percent on average, and simply guessing the league average misses by ${n1(C.mape0)}.`;
+ const o=KEYS.map(t=>[t,full(t)]);fill('calcctl',sel('Start with',o,S.c1,v=>set({c1:v},'calc')),sel('Give it traits of',o,S.c2,v=>set({c2:v},'calc')),...CG.map(([k,l])=>chk(l,on.has(k),z=>{z?on.add(k):on.delete(k);set({cv:CG.map(g=>g[0]).filter(q=>on.has(q)).join(',')},'calc')})),(()=>{const b=document.createElement('button');b.type='button';b.textContent='Reset comparison';b.onclick=()=>set({c1:'DAL',c2:'CIN',cv:''},'calc');return b})());
+ const sh=(t,k)=>{const d=C.teams[t];return k==='lpop'?n1(Math.exp(d.v.lpop)/1e6)+'M people per club':k==='linc'?'$'+Math.round(d.income/1000)+'K a person':k==='age'?d.sa+' years':k==='s20'?d.titles+' won':n1(100*d.v.win5,0)+'% won'};
+ const tot=x1-x0,dl=k=>{const i=C.vars.indexOf(k),d=C.b[i]*(B.v[k]-A.v[k]);return Math.abs(tot)>1e-12?(f1-f0)*d/tot:f0*d};
+ const w=document.createElement('div');w.id='tb-calc';fill('calcout',w);table('tb-calc',['Circumstance',nick(S.c1),nick(S.c2),'Effect of the swap','95% interval on the effect'],CG.map(([k,l])=>{const i=C.vars.indexOf(k),d=B.v[k]-A.v[k],e=[C.lo[i]*d,C.hi[i]*d].sort((a,b)=>a-b).map(z=>100*(Math.exp(z)-1));return[l,sh(S.c1,k),sh(S.c2,k),on.has(k)?usd(dl(k)):'not swapped',S.c1===S.c2?'same team':n1(e[0],0)+'% to '+sg(e[1],0)+'%']}),{nosort:true,name:'Comparison calculator'});
+ const p=document.createElement('p');p.innerHTML=`The model puts the ${nick(S.c1)} at ${usd(f0)}. `+(on.size?`With the ${on.size===5?'':'selected '}circumstances of the ${nick(S.c2)} it says <b>${usd(f1)}</b>, and four times in five the true figure should fall between ${usd(f1*Math.exp(-1.31*C.sd))} and ${usd(f1*Math.exp(1.31*C.sd))}. `:'Tick a circumstance to swap it. ')+`Forbes says ${usd(A.ev)}, which is ${n1(Math.abs(100*(A.ev/f0-1)),0)} percent ${A.ev>f0?'more':'less'}; these five things do not explain that gap.`;
+ const nn=document.createElement('p');nn.className='note';nn.textContent='Dollar effects share out the total change in proportion to each trait’s effect on the log of value, so the order of the swaps does not matter. Super Bowls lose half their weight every 20 years here. Income and stadium age have intervals that include zero.';$('calcout').append(p,nn)};
+/* ---------- section 8 ---------- */
+paint.sales=()=>{const A=M.sales.filter(s=>s.ok),z=M.sales_sum;$('t-sales').innerHTML=`Buyers usually paid more. Nine control sales since 2000 can be compared cleanly, and in ${word(z.above)} of them the price beat the last estimate published before the deal became public. The median premium was ${n1(z.medprem,0)} percent. Much of that is time passing in a rising market: after allowing for how fast other clubs’ estimates grew, the median premium is about ${n1(z.adj_med,0)} percent.`;
+ const g=chart('f-sales',A.length*44+30,'Dumbbell chart of prior Forbes estimates and sale prices.',{l:4,r:54,t:2,b:26}),sx=v=>lin(Math.log(300),Math.log(10500),g.l+6,g.r)(Math.log(v));[500,1000,2000,4000,8000].forEach(v=>{g.el('line',{x1:sx(v),x2:sx(v),y1:g.t,y2:g.b,stroke:'var(--grid)'});g.txt(sx(v),g.b+17,usd(v),{'text-anchor':'middle'})});
+ const pts=A.map((s,i)=>{const y=i*44+31;g.txt(4,y-13,s.month.slice(0,4)+'  '+s.label);g.el('line',{x1:sx(s.prior),x2:sx(s.price),y1:y,y2:y,stroke:'var(--dot)','stroke-width':2});g.el('circle',{cx:sx(s.prior),cy:y,r:5.5,fill:'var(--dot)',stroke:'var(--bg)'});g.el('circle',{cx:sx(s.price),cy:y,r:5.5,fill:'var(--a)',stroke:'var(--bg)'});g.txt(Math.max(sx(s.price),sx(s.prior))+11,y+4,sg(s.premium,0)+'%',{class:'k'});return{x:sx(s.price),y,wy:1,html:`<b>${esc(s.label)}</b>: ${usd(s.price)} against ${usd(s.prior)} in the ${s.edition} edition, ${s.months} months earlier. ${s.adj!=null?sg(s.adj,0)+'% after league growth. ':''}${s.note}`}});probe(g,pts,'r-sales','Point at or tap a price for the details.');
+ $('n-sales').textContent=`The median estimate was off by ${n1(z.medabs,0)} percent of the price, usually on the low side. Two of the prices, for the Panthers and the Commanders, include stadiums that Forbes leaves out of its figure. The adjustment for league growth uses the next edition’s estimates for other clubs, which may themselves have been lifted by the sale. Nine sales are a small group, and the clubs that sell are not a random sample.`;
+ table('tb-sales',['Deal','Month','Price or implied value','Prior estimate','Difference','Why it is separate'],M.sales.filter(s=>!s.ok).map(s=>[s.label,s.month,c(s.price,usd(s.price)),c(s.prior,usd(s.prior)+' ('+s.edition+')'),c(s.premium,sg(s.premium,0)+'%'),s.note]),{left:[0,5],name:'Excluded deals'})};
+/* ---------- section 9: one derived sample feeds everything ---------- */
+const V={ev:['Estimated value','the edition year',v=>usd(v),'$M',1],growth:['Growth since the last edition','one edition to the next',v=>n1(v)+'%','points',1],rel:['Value, league average = 100','the edition year',v=>n1(v,0),'index points',1],revenue:['Revenue','the season before the edition',usd,'$M',1],oi:['Operating income','the season before the edition',usd,'$M',1],
+ win_share:['Win share last season','the season before the edition',v=>n1(100*v,0)+'%','win share',.1],win5:['Win share, last five seasons','five seasons through the one before the edition',v=>n1(100*v,0)+'%','win share',.1],post_wins:['Postseason wins last season','the season before the edition',v=>v,'wins',1],playoffs5:['Playoff rate, last five seasons','five seasons through the one before the edition',v=>n1(100*v,0)+'%','playoff rate',.2],sb_titles:['Super Bowls won to date','through the season before the edition',v=>v,'titles',1],sb10:['Super Bowls, last ten seasons','ten seasons through the one before the edition',v=>v,'titles',1],
+ pop:['Metro population per club','the season before the edition',v=>n1(v/1e6)+'M','people',1e6],income:['Metro income per person','the season before the edition',v=>'$'+Math.round(v/1000)+'K','dollars',10000],stadium_age:['Stadium age','the season before the edition',v=>n1(v,0),'years',10],y:['Edition year','the edition year',v=>n1(v,0),'years',1]};
+const PER={win_share:'ten points of win share',win5:'ten points of win share',post_wins:'postseason win',playoffs5:'extra playoff trip in five years',sb_titles:'Super Bowl',sb10:'Super Bowl',pop:'million people per club',income:'$10,000 of income per person',stadium_age:'ten years of stadium age',y:'year',ev:'$1 billion of value',growth:'point of growth',rel:'index point',revenue:'$100M of revenue',oi:'$100M of operating income'},SC={ev:1000,revenue:100,oi:100};
+R.forEach(r=>{const p=get(r.team,r.y-1);r.growth=p?100*(r.ev/p.ev-1):null;r.rel=100*r.ev/lgMean(r.y)});
+const step=k=>SC[k]||V[k][4];
+const unit=(k,v)=>['ev','revenue','oi'].includes(k)?usd(v):['win_share','win5','playoffs5'].includes(k)?n1(100*v,1)+' points':k==='growth'?n1(v,2)+' points':k==='pop'?n1(v/1e6,2)+'M people':k==='income'?'$'+Math.round(v).toLocaleString('en-US'):k==='y'?n1(v,2)+' years':n1(v,2)+' '+V[k][3];
+function derive(){const ok=['pool',...YS.map(String)];if(!ok.includes(S.xy))S.xy='2024';if(!V[S.xx])S.xx='win_share';if(!V[S.xv])S.xv='ev';if(!['all','AFC','NFC'].includes(S.xc))S.xc='all';if(!['all','North','South','East','West'].includes(S.xd))S.xd='all';
+ const base=R.filter(r=>(S.xy==='pool'||r.y===+S.xy)&&(S.xc==='all'||T[r.team][1]===S.xc)&&(S.xd==='all'||T[r.team][2]===S.xd)&&!(S.xe&&r.team==='DAL'));return{base,pool:S.xy==='pool',fr:new Set(base.map(r=>r.team)).size}}
+const cent=(d,vals)=>{const g={};d.forEach((r,i)=>(g[r.y]??=[]).push(vals[i]));const m={};for(const y in g)m[y]=mean(g[y]);const a=mean(vals);return vals.map((v,i)=>v-m[d[i].y]+a)};
+let XP=[];
+paint.x=()=>{const D=derive(),vo=Object.entries(V).map(([k,v])=>[k,v[0]]);const wy=D.pool&&S.xw;
+ fill('xctl',sel('Edition',[['pool','All years together'],...[...YS].reverse().map(y=>[y,y])],S.xy,v=>set({xy:v},'x')),sel('Across',vo,S.xx,v=>set({xx:v},'x')),sel('Up',vo,S.xv,v=>set({xv:v},'x')),sel('Conference',[['all','Both'],['AFC','AFC'],['NFC','NFC']],S.xc,v=>set({xc:v},'x')),sel('Division',['all','North','South','East','West'].map(d=>[d,d==='all'?'All':d]),S.xd,v=>set({xd:v},'x')),chk('Without Dallas',S.xe,v=>set({xe:v},'x')),chk('Compare within each year',S.xw,v=>set({xw:v},'x'),D.pool?'':'needs all years'));
+ const d=D.base.filter(r=>r[S.xx]!=null&&r[S.xv]!=null),fr=new Set(d.map(r=>r.team)).size,X0=d.map(r=>r[S.xx]),Y0=d.map(r=>r[S.xv]),X=wy&&d.length?cent(d,X0):X0,Y=wy&&d.length?cent(d,Y0):Y0,flat=a=>!a.length||Math.max(...a)-Math.min(...a)<1e-9;
+ let msg='',f=null;const miss=D.base.length-d.length;if(!d.length)msg=S.xy==='2024'&&(S.xx==='revenue'||S.xv==='revenue')?'Forbes did not print revenue in its 2024 article, so there is nothing to plot. Pick another edition.':'No teams have both measures for this selection.';else if(flat(X)||flat(Y))msg=`${flat(X)?V[S.xx][0]:V[S.xv][0]} is the same for every point here, so there is no slope to estimate.`;else if(fr<10)msg=`Only ${fr} teams are in this selection, which is too few for a fitted line. The dots are shown on their own.`;else if(S.xx===S.xv)msg='Both axes show the same measure.';else f=line(X,Y,D.pool?d.map(r=>r.team):null);
+ const g=chart('f-x',400,`Scatterplot of ${V[S.xv][0]} against ${V[S.xx][0]}, ${d.length} points.`,{l:62,r:14,t:26,b:46});XP=d.map((r,i)=>({r,x:X[i],y:Y[i]}));let pts=[];
+ if(d.length){const[x0,x1]=pad(X),[y0,y1]=pad(Y),sx=lin(x0,x1,g.l,g.r),sy=lin(y0,y1,g.b,g.t);const tf=k=>['win_share','win5','playoffs5'].includes(k)?v=>n1(100*v,0)+'%':k==='pop'?v=>n1(v/1e6,0)+'M':k==='y'?v=>Number.isInteger(v)?v:'':V[k][2];yaxis(g,sy,flat(Y)?[Y[0]]:ticks(y0,y1),tf(S.xv));xaxis(g,sx,flat(X)?[X[0]]:ticks(x0,x1,g.W<500?4:7),tf(S.xx),V[S.xx][0]);g.txt(0,13,V[S.xv][0]);if(f)band(g,f,sx,sy,x0,x1);
+  pts=d.map((r,i)=>({x:sx(X[i]),y:sy(Y[i]),t:r.team,html:`<b>${full(r.team)}, ${r.y}</b>: ${V[S.xx][0].toLowerCase()} ${V[S.xx][2](X0[i])}, ${V[S.xv][0].toLowerCase()} ${V[S.xv][2](Y0[i])}`}));pts.slice().sort((p,q)=>(p.t===S.t||p.t===S.u)-(q.t===S.t||q.t===S.u)).forEach(p=>g.el('circle',{cx:p.x,cy:p.y,r:D.pool?3.2:5,fill:colr(p.t),stroke:'var(--bg)','stroke-width':D.pool?.6:1.4}));if(!D.pool)labels(g,pts.map(p=>({x:p.x,y:p.y,s:nick(p.t),p:p.t===S.t||p.t===S.u?2:0,avoid:pts})).filter(p=>p.p||d.length<=32))}
+ probe(g,pts,'r-x','Point at or tap a dot to read it.');const cnt=`${d.length} ${D.pool?'team-years, ':''}${D.pool?fr+' teams':'teams'}${miss?`, ${miss} left out for missing data`:''}.`;
+ if(f){const s=step(S.xx),q=f.q*f.se[1]*s,b=f.b[1]*s;msg=`Each ${PER[S.xx]} goes with ${unit(S.xv,b)} of ${V[S.xv][0].toLowerCase()}, with a 95 percent interval from ${unit(S.xv,b-q)} to ${unit(S.xv,b+q)}. R² is ${f.r2.toFixed(3)}.`+(wy?' Differences between years have been removed.':D.pool&&S.xx!=='y'?' Pooling years mixes league-wide growth into this line; compare within each year to take it out.':'')}
+ $('t-x').textContent=msg+' '+cnt+` ${V[S.xx][0]} is measured over ${V[S.xx][1]}.`;
+ const res=$('d-res');if(f&&S.xv==='ev'){res.hidden=false;const by={};d.forEach((r,i)=>(by[r.team]??=[]).push(f.e[i]));const L=Object.entries(by).map(([t,e])=>[t,mean(e)]).sort((a,b)=>b[1]-a[1]),k=Math.min(5,Math.floor(L.length/2)),tk=[...L.slice(0,k),...L.slice(-k)];table('tb-res',['Team',D.pool?'Average gap from the line':'Gap from the line'],tk.map(([t,e])=>[full(t),c(e,(e>0?'+':'')+usd(e))]),{name:'Largest gaps from the line'});const p=document.createElement('p');p.className='note';p.textContent='A gap means this one line leaves something out. It does not mean a team is a bargain or overpriced.';$('tb-res').append(p)}else res.hidden=true;
+ corr(D);multi(D)};
+function corr(D){const ks=['ev','growth','win_share','win5','post_wins','sb_titles','pop','income','stadium_age'];const d=D.base.filter(r=>ks.every(k=>r[k]!=null)),w=document.createElement('div');w.className='scroll';if(new Set(d.map(r=>r.team)).size<10){const p=document.createElement('p');p.textContent='Too few teams in this selection for correlations.';fill('tb-corr',p);return}
+ const wy=D.pool&&S.xw,col={};ks.forEach(k=>col[k]=wy?cent(d,d.map(r=>r[k])):d.map(r=>r[k]));const cr=(a,b)=>{const ma=mean(a),mb=mean(b);let x=0,y=0,z=0;a.forEach((v,i)=>{x+=(v-ma)*(b[i]-mb);y+=(v-ma)**2;z+=(b[i]-mb)**2});return y<1e-12||z<1e-12?null:x/Math.sqrt(y*z)};
+ const t=document.createElement('table');t.className='heat';const h=t.insertRow();h.insertCell();const sh={ev:'Value',growth:'Growth',win_share:'Wins',win5:'5-yr wins',post_wins:'Postseason',sb_titles:'Titles',pop:'Market',income:'Income',stadium_age:'Stadium age'};ks.forEach(k=>{const e=document.createElement('th');e.textContent=sh[k];h.append(e)});
+ ks.forEach((a,i)=>{const r=t.insertRow(),e=document.createElement('th');e.textContent=sh[a];r.append(e);ks.forEach((b,j)=>{const q=r.insertCell();if(j>=i)return;const v=cr(col[a],col[b]),B=document.createElement('button');B.type='button';B.className='cell';B.textContent=v==null?'n/a':n1(v,2);const m=v==null?0:Math.min(1,Math.abs(v));B.style.background=v==null?'#ddd':v>0?`rgb(${255-m*150},${255-m*95},255)`:`rgb(255,${255-m*110},${255-m*150})`;B.setAttribute('aria-label',`${V[a][0]} and ${V[b][0]}: ${v==null?'undefined':n1(v,2)}. Show on chart`);B.onclick=()=>{set({xx:b,xv:a},'x');$('f-x').scrollIntoView({block:'center'})};q.append(B)})});
+ w.append(t);const p=document.createElement('p');p.className='note';p.textContent=`${d.length} rows with every measure available${wy?', differences between years removed':''}.`;fill('tb-corr',w,p)}
+const MV=['win_share','win5','post_wins','playoffs5','sb_titles','sb10','pop','income','stadium_age','y'];
+function multi(D){const pick=S.mv.split(',').filter(k=>MV.includes(k));fill('mchk',...MV.map(k=>chk(V[k][0],pick.includes(k),z=>{const s=new Set(pick);z?s.add(k):s.delete(k);set({mv:MV.filter(q=>s.has(q)).join(',')||'none'},'x')})));
+ const say=s=>{const p=document.createElement('p');p.textContent=s;fill('tb-multi',p)},use=pick.filter(k=>k!==S.xv);if(!use.length)return say('Choose at least one variable.');const wy=D.pool&&S.xw,d=D.base.filter(r=>r[S.xv]!=null&&use.every(k=>r[k]!=null)),fr=[...new Set(d.map(r=>r.team))];if(fr.length<Math.max(10,use.length+6))return say(`Only ${fr.length} teams are in this selection, too few for ${use.length} variable${use.length>1?'s':''}.`);
+ const C=use.map(k=>{const a=d.map(r=>r[k]);return(wy?cent(d,a):a).map(v=>v/step(k))}),y0=d.map(r=>r[S.xv]),y=wy?cent(d,y0):y0;const flat=use.filter((k,i)=>Math.max(...C[i])-Math.min(...C[i])<1e-9);if(flat.length)return say(`${flat.map(k=>V[k][0]).join(' and ')} is the same for every row in this selection. Remove it to fit the model.`);if(Math.max(...y)-Math.min(...y)<1e-9)return say('The outcome does not vary in this selection.');
+ const X=d.map((_,i)=>[1,...C.map(c=>c[i])]),f=ols(X,y,D.pool?d.map(r=>r.team):null);if(!f)return say('Some of these variables repeat each other here, so the model cannot separate them. Remove one.');
+ let ae=0,a0=0,sse=0,ss0=0,ok=true;for(const t of fr){const tr=d.map((r,i)=>i).filter(i=>d[i].team!==t),te=d.map((r,i)=>i).filter(i=>d[i].team===t),q=qr(tr.map(i=>X[i]),tr.map(i=>y[i]));if(!q){ok=false;break}const m=mean(tr.map(i=>y[i]));te.forEach(i=>{const e=y[i]-sum(X[i].map((x,j)=>x*q.b[j])),z=y[i]-m;ae+=Math.abs(e);a0+=Math.abs(z);sse+=e*e;ss0+=z*z})}
+ fill('tb-multi',Object.assign(document.createElement('div'),{id:'tb-m1'}));table('tb-m1',['Per','Change in '+V[S.xv][0].toLowerCase(),'95% interval'],use.map((k,i)=>{const b=f.b[i+1],q=f.q*f.se[i+1];return[PER[k],c(b,unit(S.xv,b)),unit(S.xv,b-q)+' to '+unit(S.xv,b+q)]}),{left:[0],nosort:true,name:'Model coefficients'});
+ const p=document.createElement('p');p.textContent=`Outcome: ${V[S.xv][0].toLowerCase()}, ${S.xy==='pool'?'all editions':S.xy+' edition'}${wy?', differences between years removed':''}. ${d.length} rows, ${fr.length} teams, ${D.base.length-d.length} rows missing a variable, ${f.df} residual degrees of freedom. On the data it was fitted to, R² is ${f.r2.toFixed(2)} (adjusted ${f.adj.toFixed(2)}). `+(ok?`Tested on teams it had not seen, it misses by ${unit(S.xv,ae/d.length)} on average, against ${unit(S.xv,a0/d.length)} for guessing the average, and R² is ${n1(1-sse/ss0,2)}.`+(1-sse/ss0<0?' A negative figure means the model did worse than the average.':''):'It could not be tested with teams held out.');$('tb-multi').append(p)}
+$('xcsv').onclick=()=>{const cs=[['team','edition',S.xx,S.xv,'plotted_x','plotted_y'].join(',')].concat(XP.map(p=>[p.r.team,p.r.y,p.r[S.xx],p.r[S.xv],p.x,p.y].join(',')));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([cs.join('\n')+'\n'],{type:'text/csv'}));a.download=`nfl_${S.xx}_${S.xv}_${S.xy}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+paint.grid=()=>{const G=M.grid,mt=M.grid_meta,best=Math.max(...G.map(g=>g.oos));$('t-grid').textContent=`Longer records line up with value better than single seasons, but nothing here is strong. Each cell is the correlation between a team’s record and its value relative to the league, on the same ${mt.n} team-years (${mt.first} to ${mt.last} editions). With teams held out, the best cell explains ${n1(100*best,0)} percent of the variation. This table was a search across 36 combinations, so read the pattern and ignore the top score.`;
+ const w=document.createElement('div');w.className='scroll';const t=document.createElement('table'),h=t.createTHead().insertRow();['Measure','Seasons averaged','Through last season','One season later','Two seasons later'].forEach(s=>{const e=document.createElement('th');e.textContent=s;h.append(e)});const b=t.createTBody();[...new Set(G.map(g=>g.m))].forEach(m=>[1,2,3,5].forEach(n=>{const r=b.insertRow(),q=G.filter(g=>g.m===m&&g.n===n).sort((a,c)=>a.lag-c.lag);r.insertCell().textContent=q[0].label;r.insertCell().textContent=n;q.forEach(g=>r.insertCell().textContent=sg(g.r,2))}));w.append(t);fill('tb-grid',w);
+ const F=M.forecast;$('t-fc').textContent=`Not beyond the obvious. Each forecast below used only earlier editions. Adding average past growth to last year’s value helps, because the league keeps rising. Knowing who was cheap or who won last season does not improve on that.`;table('tb-fc',['Forecast for next edition','Average miss','Average miss after removing the league’s move'],F.map(f=>[f.model[0].toUpperCase()+f.model.slice(1),n1(f.mape)+'%',n1(f.rel,2)+'%']),{left:[0],nosort:true,name:'Forecast errors'})};
+/* ---------- shell ---------- */
+{const o=KEYS.map(t=>[t,full(t)]).sort((a,b)=>a[1].localeCompare(b[1]));o.forEach(([v,l])=>$('team').add(new Option(l,v)));$('team2').add(new Option('no second team',''));o.forEach(([v,l])=>$('team2').add(new Option(l,v)));
+ const sync=()=>{$('team').value=S.t;$('team2').value=S.u;[...$('team2').options].forEach(q=>q.disabled=q.value===S.t)};paint.shell=sync;$('team').onchange=e=>set({t:e.target.value,u:S.u===e.target.value?'':S.u});$('team2').onchange=e=>set({u:e.target.value});$('reset').onclick=()=>set({...DEF});$('share').onclick=async()=>{link();let ok=true;try{await navigator.clipboard.writeText(location.href)}catch(e){ok=false}$('shared').textContent=ok?'Copied':'Copy the address bar';setTimeout(()=>$('shared').textContent='',2500)};
+ $('t-cov').textContent=`All ${YS.length} editions from 1998 to 2026 are included, with 30 teams in 1998 and 1999, 31 from 2000 to 2002 and 32 since. Forbes did not print team revenue in its 2024 article, so that year is missing from the revenue charts. Postseason results start with the 1999 season and preseason betting lines cover 2003 to 2020. Editions through 2023 come from Rodney Fort’s public archive of the Forbes lists, checked against Forbes’s printed growth rates and against other published copies. Forbes gave values to the nearest $1 million in early years and has rounded more coarsely since, and it has changed its method over time.`;
+ [['team_years','Team-years, all variables'],['cohorts','Cheapest and most expensive groups'],['value_bridges','Revenue and multiple breakdowns'],['stadium_events','Stadium events'],['transactions','Sales and stakes'],['model_results','Model results'],['lag_grid','Lookback table'],['sources','Source list'],['data_dictionary','Data dictionary']].forEach(([f,l])=>{const i=document.createElement('li');i.innerHTML=`<a href="data/${f}.csv" download>${l}</a>`;$('dl').append(i)});
+ Object.values(sources).forEach(s=>{const i=document.createElement('li');i.innerHTML=`${esc(s[0])}, <a href="${s[2]}">${esc(s[1])}</a>`+(/^\d/.test(s[3])?`, ${s[3]}`:'');$('srcs').append(i)});$('built').textContent='Data last updated December 28, 2026.'}
+Object.values(paint).forEach(f=>f());let lw=innerWidth,tm;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(tm);tm=setTimeout(()=>Object.values(paint).forEach(f=>f()),120)});
+window.__nfl={S,set,ols,line,R,DEF,tq};
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+measure,seasons_averaged,extra_seasons_of_delay,correlation_with_relative_value,correlation_with_next_growth,held_out_r2,n
+Regular-season win share,1,0,0.115433,0.107159,0.00134741,669
+Regular-season win share,1,1,0.135819,0.0850177,0.00625271,669
+Regular-season win share,1,2,0.1698,0.0578737,0.0151171,669
+Regular-season win share,2,0,0.153352,0.117328,0.00618111,669
+Regular-season win share,2,1,0.186598,0.0873379,0.0166838,669
+Regular-season win share,2,2,0.208822,0.0489836,0.0245539,669
+Regular-season win share,3,0,0.189373,0.112652,0.0145615,669
+Regular-season win share,3,1,0.214963,0.0744888,0.0245239,669
+Regular-season win share,3,2,0.227426,0.0107721,0.0299279,669
+Regular-season win share,5,0,0.234368,0.067384,0.028546,669
+Regular-season win share,5,1,0.246561,0.0290848,0.03566,669
+Regular-season win share,5,2,0.250383,-0.0154681,0.0386389,669
+Playoff appearances per season,1,0,0.0965226,0.0711044,0.00184148,669
+Playoff appearances per season,1,1,0.108292,0.0583462,0.00404867,669
+Playoff appearances per season,1,2,0.131445,0.0214308,0.00917664,669
+Playoff appearances per season,2,0,0.131053,0.0828383,0.00519456,669
+Playoff appearances per season,2,1,0.153116,0.0509691,0.0113536,669
+Playoff appearances per season,2,2,0.167159,0.0313338,0.0153339,669
+Playoff appearances per season,3,0,0.163397,0.0733545,0.0116767,669
+Playoff appearances per season,3,1,0.179164,0.0521764,0.0169306,669
+Playoff appearances per season,3,2,0.180967,-0.012228,0.0168169,669
+Playoff appearances per season,5,0,0.197171,0.0360465,0.0191871,669
+Playoff appearances per season,5,1,0.193458,-0.008179,0.017911,669
+Playoff appearances per season,5,2,0.188561,-0.0352692,0.0158353,669
+Postseason wins per season,1,0,0.101168,0.091487,0.00151241,669
+Postseason wins per season,1,1,0.105336,0.0374766,0.00225061,669
+Postseason wins per season,1,2,0.122421,0.0398801,0.00526375,669
+Postseason wins per season,2,0,0.134445,0.0840998,0.00293254,669
+Postseason wins per season,2,1,0.146753,0.0498498,0.00634622,669
+Postseason wins per season,2,2,0.166877,0.0445445,0.0134462,669
+Postseason wins per season,3,0,0.162413,0.0835755,0.00649606,669
+Postseason wins per season,3,1,0.178235,0.0522123,0.013105,669
+Postseason wins per season,3,2,0.194442,0.023558,0.0198018,669
+Postseason wins per season,5,0,0.20603,0.0612688,0.0175426,669
+Postseason wins per season,5,1,0.214084,0.021365,0.0219331,669
+Postseason wins per season,5,2,0.225073,0.0033267,0.026324,669

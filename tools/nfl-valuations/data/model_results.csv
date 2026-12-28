@@ -1,0 +1,27 @@
+model,term,unit,estimate,ci_low,ci_high,n,franchises,first_edition,last_edition,notes
+wins,"Same team, level of value",percent of value per 10 points of win share,0.487351,-0.273403,1.25391,921,32,1998,2026,"year effects, standard errors clustered by franchise"
+wins,"One-year growth, all teams",percent of value per 10 points of win share,0.463277,0.289626,0.637228,889,32,1999,2026,"year effects, standard errors clustered by franchise"
+wins,"One-year growth, without Dallas",percent of value per 10 points of win share,0.44188,0.27383,0.610212,861,31,1999,2026,"year effects, standard errors clustered by franchise"
+wins,One-year growth on change in win share,percent of value per 10 points of win share,0.169958,-0.0201505,0.360427,889,32,1999,2026,"year effects, standard errors clustered by franchise"
+success,Made the playoffs,percent of value,1.25813,0.556393,1.96476,859,32,2000,2026,"year effects, standard errors clustered by franchise"
+success,Each postseason win,percent of value,0.808071,0.236541,1.38286,859,32,2000,2026,"year effects, standard errors clustered by franchise"
+success,Reached the Super Bowl,percent of value,2.58727,0.559702,4.65571,859,32,2000,2026,"year effects, standard errors clustered by franchise"
+success,Won the Super Bowl,percent of value,1.52266,-0.744207,3.8413,859,32,2000,2026,"year effects, standard errors clustered by franchise"
+surprise,Each win above the preseason line,percent of value,0.187125,0.0376615,0.336811,576,32,2004,2021,"year effects, standard errors clustered by franchise"
+surprise,Each win expected before the season,percent of value,0.438717,0.189508,0.688545,576,32,2004,2021,"year effects, standard errors clustered by franchise"
+championship half-life,none,"held-out mean absolute error, percent",12.4541,,,192,32,2021,2026,final test years; validation error 12.500
+championship half-life,5,"held-out mean absolute error, percent",11.861,,,192,32,2021,2026,final test years; validation error 12.288
+championship half-life,10,"held-out mean absolute error, percent",11.401,,,192,32,2021,2026,final test years; validation error 12.247
+championship half-life,20,"held-out mean absolute error, percent",11.0607,,,192,32,2021,2026,final test years; validation error 11.914
+championship half-life,30,"held-out mean absolute error, percent",10.9061,,,192,32,2021,2026,final test years; validation error 11.729
+championship half-life,perm,"held-out mean absolute error, percent",10.7643,,,192,32,2021,2026,final test years; validation error 11.542
+one-year forecast,last value,"mean absolute error, percent",13.5577,,,672,32,2006,2026,trained on earlier editions only
+one-year forecast,plus average league growth,"mean absolute error, percent",9.54073,,,672,32,2006,2026,trained on earlier editions only
+one-year forecast,plus catch-up,"mean absolute error, percent",9.55572,,,672,32,2006,2026,trained on earlier editions only
+one-year forecast,plus last season’s wins,"mean absolute error, percent",9.55997,,,672,32,2006,2026,trained on earlier editions only
+local revenue,No market information,"held-out mean absolute error, percent",27.4961,,,32,32,2023,2026,held out by market
+local revenue,Population,"held-out mean absolute error, percent",23.4895,,,32,32,2023,2026,held out by market
+local revenue,Population and income,"held-out mean absolute error, percent",23.2497,,,32,32,2023,2026,held out by market
+local revenue,"Population, income, stadium age","held-out mean absolute error, percent",24.4878,,,32,32,2023,2026,held out by market
+local revenue,High-income households,"held-out mean absolute error, percent",23.6507,,,32,32,2023,2026,held out by market
+local revenue,Large workplaces,"held-out mean absolute error, percent",23.7683,,,32,32,2023,2026,held out by market
