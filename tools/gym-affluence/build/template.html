@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do expensive gyms attract wealthier members?</title>
+<meta name="description" content="What 23,000 households spend on health clubs, and who lives near 12,000 American gyms.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17232b;--mute:#55656f;--line:#cfd8dc;--room:#e4eaec;--c0:#cfdbe0;--c1:#96b3be;--c2:#4f7f91;--c3:#0f4256;--pin:#d3263a;--iron:#2a3238;--p0:#f7d9d2;--p1:#eca99c;--p2:#d97263;--p3:#b03a3a;--p4:#6d1522;--gold:#f0b400}
+*{box-sizing:border-box}
+html{color-scheme:light;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 18px/1.58 Archivo,"Helvetica Neue",Arial,sans-serif}
+main{max-width:1060px;margin:0 auto;padding:56px 24px 40px}
+h1{font-size:clamp(38px,6.4vw,76px);line-height:.98;font-weight:750;font-stretch:78%;letter-spacing:-.015em;margin:0 0 24px;max-width:14em;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;font-weight:700;font-stretch:82%;margin:84px 0 14px;max-width:24em;text-wrap:balance}
+p{margin:0 0 18px;max-width:38em}
+a{color:#0b5a78;text-underline-offset:3px}
+figure{margin:28px 0 0}
+figcaption{font-weight:650;font-size:17px;line-height:1.35;margin:0 0 14px;max-width:44em}
+.note{font-size:14px;line-height:1.5;color:var(--mute);margin:14px 0 0;max-width:56em}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pin);outline-offset:2px}
+
+/* weight stack */
+.machine{background:var(--room);margin:34px 0 0;padding:28px;display:grid;grid-template-columns:320px 1fr;gap:40px;align-items:start}
+.heads{display:flex;justify-content:space-between;font-size:14px;line-height:1.25;color:var(--mute);padding:0 14px 30px 30px}
+.stack{position:relative;padding-left:16px}
+.stack:before,.stack:after{content:"";position:absolute;top:-24px;bottom:-6px;width:6px;background:#aebbc1;left:calc(50% - 46px)}
+.stack:after{left:calc(50% + 52px)}
+.plate{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;width:100%;height:46px;margin:0 0 3px;padding:0 14px;border:0;border-radius:3px;background:var(--iron);color:#fff;font-weight:650;font-stretch:80%;font-size:20px;cursor:pointer;text-align:left;transition:transform .32s cubic-bezier(.3,1.3,.5,1)}
+.plate span:last-child{font-variant-numeric:tabular-nums}
+.plate:before{content:"";position:absolute;left:50%;top:50%;width:11px;height:11px;margin:-5px 0 0 -3px;border-radius:50%;background:#0d1215}
+.plate.up{transform:translateY(-12px)}
+.plate:hover{background:#3b464d}
+.plate[aria-checked=true]:after{content:"";position:absolute;left:-16px;top:50%;width:calc(50% + 19px);height:8px;margin-top:-4px;border-radius:4px;background:linear-gradient(90deg,var(--pin) 0 22px,#c9d3d7 22px)}
+.plate[aria-checked=true] span:first-child{position:relative;z-index:2;background:var(--iron);padding:0 6px;margin-left:-6px}
+.lockers{display:grid;grid-template-rows:repeat(5,64px);grid-auto-flow:column;grid-auto-columns:1fr;gap:3px}
+.lk{border-radius:2px;position:relative;transition:background .25s;background:var(--c0)}
+.lk:before{content:"";position:absolute;left:24%;right:24%;top:9px;height:9px;background:repeating-linear-gradient(currentColor 0 1.5px,transparent 1.5px 4px);opacity:.45}
+.lk:after{content:"";position:absolute;right:16%;top:46%;width:3px;height:10px;background:currentColor;opacity:.5}
+.lk.k0,.lk.k1{color:#17232b}.lk.k2,.lk.k3{color:#fff}
+.k0{background:var(--c0)}.k1{background:var(--c1)}.k2{background:var(--c2)}.k3{background:var(--c3)}
+.say{font-size:20px;line-height:1.4;margin:0 0 20px;min-height:2.8em;max-width:30em}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:16px 0 0;font-size:15px;line-height:1.4}
+.key i{display:inline-block;width:14px;height:14px;border-radius:2px;margin-right:7px;vertical-align:-2px}
+.key b{font-weight:650;font-variant-numeric:tabular-nums}
+
+/* bars */
+.rows{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;align-items:center;font-size:16px}
+.rows>span{white-space:nowrap}
+.bar100{display:flex;gap:2px;height:36px}
+.bar100 div{display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;min-width:0;overflow:hidden}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:28px}
+.two figure{margin:0}
+.trk{position:relative;height:32px}
+.trk .b{position:absolute;left:0;top:0;bottom:0;background:var(--c2)}
+.trk .w{position:absolute;top:50%;height:0;border-top:2px solid var(--ink)}
+.trk em{position:absolute;top:0;line-height:32px;font-style:normal;font-weight:650;padding-left:8px;font-variant-numeric:tabular-nums}
+
+/* zoom */
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--iron);border-radius:4px;overflow:hidden;margin:0 0 20px}
+.seg button{border:0;background:#fff;padding:8px 16px;font-weight:600;font-size:16px;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border:0}
+.seg button[aria-pressed=true]{background:var(--iron);color:#fff}
+.seg button:focus-visible{outline-offset:-4px}
+#zoom{display:grid;grid-template-columns:max-content 1fr;gap:0 16px;font-size:16px;line-height:29px;position:relative}
+#zoom .cmp{color:var(--mute)}
+.lane{position:relative;height:29px}
+.lane:before{content:"";position:absolute;left:0;right:0;top:14px;border-top:1px solid #e6ecee}
+.lane .nat{position:absolute;top:0;bottom:0;border-left:2px solid var(--ink)}
+.lane .stem{position:absolute;top:11px;height:7px;background:var(--c2);transition:left .5s,width .5s}
+.lane .dot{position:absolute;top:6px;width:17px;height:17px;margin-left:-8.5px;border-radius:50%;background:var(--c3);transition:left .5s;box-shadow:0 0 0 2px #fff}
+.lane .gh{position:absolute;top:8.5px;width:12px;height:12px;margin-left:-6px;border-radius:50%;border:2px solid var(--mute);background:#fff}
+.lane .val{position:absolute;top:0;font-weight:650;font-variant-numeric:tabular-nums;transition:left .5s}
+.cmpl .stem{background:#b9c5ca}.cmpl .dot{background:#7d8d96}.cmpl .val{color:var(--mute)}
+.natl{height:24px;line-height:20px;font-size:14px;position:relative}
+.natl span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+
+/* map */
+.mapctl{display:flex;flex-wrap:wrap;gap:12px 22px;margin:0 0 16px;font-size:16px;align-items:end}
+.mapctl label{display:grid;gap:3px;font-size:14px;color:var(--mute)}
+select{font-size:17px;font-weight:600;color:var(--ink);padding:8px 10px;border:2px solid var(--iron);border-radius:4px;background:#fff}
+.mapbox{position:relative;background:var(--room)}
+canvas{display:block;width:100%;height:auto;touch-action:pan-y}
+.tip{position:absolute;pointer-events:none;background:var(--iron);color:#fff;font-size:14px;line-height:1.35;padding:7px 10px;border-radius:3px;max-width:230px;display:none;z-index:3}
+.mapsay{min-height:3.2em;margin-top:16px}
+.pinA,.pinB{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--pin)}
+.pinB{background:var(--gold);box-shadow:inset 0 0 0 2px var(--ink)}
+svg text{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;fill:var(--ink)}
+.scat{width:100%;height:auto;display:block}
+ul{max-width:38em;padding-left:1.1em;margin:0 0 18px}li{margin:0 0 12px}li b{font-weight:650}
+details{border-top:1px solid var(--line);padding:14px 0;max-width:56em}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{font-weight:650;cursor:pointer}details p,details ul{font-size:16px;max-width:46em;margin-top:12px}
+details table{border-collapse:collapse;font-size:15px;margin-top:12px;font-variant-numeric:tabular-nums}
+details .sc{overflow-x:auto}th,td{padding:5px 14px 5px 0;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}
+.site-footer{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:64px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.site-footer a{color:inherit}
+@media(max-width:820px){.machine{grid-template-columns:1fr;gap:26px;padding:22px 16px;margin-left:-24px;margin-right:-24px}.two{grid-template-columns:1fr;gap:36px}.lockers{grid-template-rows:repeat(10,38px)}.lk:after{top:52%;height:7px}.lk:before{top:6px}.bar100 div{font-size:12px}main{padding-top:36px}body{font-size:17px}h2{margin-top:64px}#zoom,.rows{font-size:14px;column-gap:10px}.say{min-height:4.2em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Do expensive gyms attract wealthier members?</h1>
+<p>Yes, with two qualifications. Of the American households that spend $250 or more a month on health clubs, 58 percent earn at least $200,000 a year. Of those that spend $20 to $34, only 14 percent do, which is about the same as the share of all households (13 percent). But most gym-going households in that income group spend much less than $250, and the widest gap between rich and poor is in whether they pay for a gym at all.</p>
+
+<div class="machine">
+  <div>
+    <div class="heads"><span>Household pays<br>per month</span><span style="text-align:right">Earns $200,000<br>or more</span></div>
+    <div class="stack" id="stack" role="radiogroup" aria-label="Monthly health club spending"></div>
+  </div>
+  <div>
+    <p class="say" id="say" aria-live="polite"></p>
+    <div class="lockers" id="lockers" role="img"></div>
+    <div class="key" id="key"></div>
+  </div>
+</div>
+<p class="note">Consumer Expenditure Survey interviews, April 2023 to March 2026; 23,210 households, weighted. Monthly spending covers all of a household’s recurring memberships at health clubs, fitness centers, pools and weight-loss centers. Percentages in the lockers are rounded.</p>
+
+<h2>Most rich households with a gym don’t pay premium prices</h2>
+<p>Among gym-paying households that earn $200,000 or more, 38 percent spend less than $60 a month, and 15 percent spend $250 or more. A household with twice the income of another spends about a third more on average, though income accounts for only a tenth of the variation in what people pay.</p>
+<figure><figcaption>What households with a recurring gym payment spend per month, by household income (percent)</figcaption>
+<div class="rows" id="pay"></div><div class="key" id="paykey"></div></figure>
+
+<h2>The bigger difference is who joins</h2>
+<p>Households that earn $300,000 or more are about six times as likely to pay for a gym as households that earn less than $30,000. When both groups pay, the median payment is about three times as large ($95 against $30). A separate federal survey, in which people account for a full day hour by hour, has the same slope: people in the highest income group are about three times as likely as those in the lowest to have been at a gym on the day they were asked about.</p>
+<div class="two">
+<figure><figcaption>Households that paid for a health club in the past three months (percent)</figcaption><div class="rows" id="join"></div></figure>
+<figure><figcaption>People who were at a gym on the day surveyed (percent)</figcaption><div class="rows" id="diary"></div></figure>
+</div>
+<p class="note">Black lines are 95 percent confidence intervals. Payments are from the Consumer Expenditure Survey, 2023 to 2026. Gym visits are from the American Time Use Survey, 2022 to 2025 (30,499 people aged 15 and older), in which the top income group starts at $150,000.</p>
+
+<h2>Premium chains choose rich neighborhoods, which state averages miss</h2>
+<p>The first version of this page compared chains by the median income of the states they operate in, and that was the wrong unit. Life Time’s states are ordinary: 14.0 percent of their households earn $200,000 or more, against 13.4 percent nationally. Within three miles of a Life Time club the share is 25.6 percent, a little higher than it is around a Whole Foods.</p>
+<p>24 Hour Fitness is the reverse case. Its surroundings look nearly as affluent as Life Time’s, but its metro areas do too, because most of its clubs are in California. Compared with the rest of their own metro areas, its neighborhoods are about average.</p>
+<figure><figcaption>Average share of households earning $200,000 or more around each chain’s locations (percent)</figcaption>
+<div class="seg" id="seg" role="group" aria-label="Area measured"></div>
+<div id="zoom"></div>
+<p class="note">Solid dots are the area selected above; hollow dots are the state average. Gray rows are other retailers, for comparison. The vertical line is the national share, 13.4 percent.</p></figure>
+
+<h2>See it on a map</h2>
+<figure>
+<div class="mapctl"><label>Metro area<select id="mM"></select></label><label><span><i class="pinA"></i>Chain</span><select id="mA"></select></label><label><span><i class="pinB"></i>Compared with</span><select id="mB"></select></label></div>
+<div class="mapbox"><canvas id="map" role="img"></canvas><div class="tip" id="tip"></div></div>
+<div class="key" id="mapkey"></div>
+<p class="mapsay" id="mapsay" aria-live="polite"></p>
+</figure>
+
+<h2>Price and neighborhood rise together</h2>
+<p>Across the 11 chains with a usable price range, more expensive chains have richer surroundings, and 24 Hour Fitness is the one clear exception. A studio such as F45 or Pure Barre charges as much as a full-size club for a single kind of class, and its neighborhoods are almost as affluent as Life Time’s.</p>
+<figure><figcaption>Advertised monthly price range, and the share of households within three miles earning $200,000 or more</figcaption><svg class="scat" id="scat" role="img" aria-label="Price range against neighborhood affluence for 11 chains"></svg>
+<p class="note">Prices are from Gymdesk’s December 2026 comparison, on a logarithmic scale. Those for Equinox, Anytime Fitness, Orangetheory and F45 are its estimates, because the chains don’t publish national prices.</p></figure>
+
+<h2>What this can’t tell you yet</h2>
+<p>“Attract” is a claim about cause. A premium club could draw rich members because of its price, its amenities or its address, and chains choose all three together. The neighborhood around a club is also a rough guide to its members, especially in Manhattan, where many people join a gym near work. Four kinds of data would help:</p>
+<ul>
+<li><b>Prices club by club.</b> Life Time sets its rates club by club. If its more expensive clubs are in richer places even within one metro area, the company is pricing to the neighborhood.</li>
+<li><b>Visitors’ home neighborhoods.</b> Anonymized phone-location panels estimate where a club’s visitors live. If premium members are richer than the neighbors who don’t join, then price is sorting people as well as location.</li>
+<li><b>A price change.</b> In the summer of 2024 Planet Fitness raised its basic membership for new members from $10 to $15. If price does the sorting, new members’ home neighborhoods should have become slightly richer afterward, compared with those of nearby Crunch clubs.</li>
+<li><b>Openings.</b> When a premium club opens near a cheap one, the change in who visits the cheap one would show how many of its richer members were there only for lack of an alternative.</li>
+</ul>
+
+<h2>Sources and method</h2>
+<details><summary>Data sources</summary><ul>
+<li><a href="https://www.bls.gov/cex/pumd_data.htm">Consumer Expenditure Survey</a> interview microdata, 2023 to 2025 files. Memberships are item code 830 in the subscriptions file, for the household’s own use, where the respondent reported the same amount every month. Income is before taxes, with BLS imputations. Confidence intervals come from resampling households.</li>
+<li><a href="https://www.bls.gov/tus/data.htm">American Time Use Survey</a>, 2003 to 2025 file, using diary entries located at a “gym/health club.”</li>
+<li><a href="https://www.census.gov/programs-surveys/acs">American Community Survey</a>, 2020 to 2024 five-year estimates, table B19001, by census tract.</li>
+<li>Club locations from <a href="https://alltheplaces.xyz">All the Places</a> (chains’ own store locators, December 2026), except for Planet Fitness, which comes from <a href="https://overturemaps.org">Overture Maps</a>. Equinox addresses were placed with the Census geocoder.</li>
+<li><a href="https://gymdesk.com/blog/best-gyms-in-the-usa">Gymdesk</a> for prices.</li></ul></details>
+<details><summary>Method and limits</summary><ul>
+<li>A club’s surroundings are all census tracts whose center is within the given distance, weighted by households. When none is, the nearest tract is used.</li>
+<li>Chain averages count every location once, so a chain’s figure is dominated by the places where it has the most clubs.</li>
+<li>Overture lists about 2,990 Planet Fitness clubs in the United States, somewhat more than the company reports, so a few are probably closed or duplicated. Store locators can also include clubs that haven’t opened yet.</li>
+<li>Larger households spend more and earn more. Among people living alone, the gradient is similar: 4 percent of those who spend less than $35 a month earn $200,000 or more, against 25 percent of those who spend $250 or more (80 people).</li></ul></details>
+<details><summary>What changed from the February 2026 version</summary><ul>
+<li>State averages were replaced with neighborhood measures. The state income figures for chains had been labeled weighted averages but gave each state equal weight.</li>
+<li>Google Trends charts were dropped. The Crunch and Planet Fitness series measured share of searches among four chains, while the Equinox and Life Time series measured interest across states, so they couldn’t be compared. People also search for gyms that exist nearby, so the charts partly measured where the clubs were.</li>
+<li>The spending section used “fees and admissions,” which also includes movies, concerts and sporting events. It now uses health club payments alone.</li></ul></details>
+<details><summary>Chain table</summary><div class="sc" id="tbl"></div><p><a href="data/clubs.csv" download>Download all club locations (CSV)</a></p></details>
+
+<footer class="site-footer"><span>Adam Braff</span><a href="https://braff.co/advice">Blog</a><a href="https://adambraff.github.io/">More tools</a></footer>
+</main>
+<script>
+const D=/*DATA*/;const ap=s=>s.replace("'",'’');
+const $=i=>document.getElementById(i),E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const CL=['Under $50,000','$50,000–99,999','$100,000–199,999','$200,000 or more'];
+// weight stack + lockers
+const lk=[...Array(100)].map(()=>$('lockers').appendChild(E('div','lk')));
+const alloc=v=>{const f=v.map(Math.floor);let r=100-f.reduce((a,b)=>a+b);v.map((x,i)=>[x-f[i],i]).sort((a,b)=>b[0]-a[0]).forEach(([,i])=>{if(r-->0)f[i]++});return f};
+const plates=D.stack.map((s,i)=>{const b=E('button','plate',`<span>${s.l}</span><span>${Math.round(s.cls[3])}%</span>`);b.type='button';b.setAttribute('role','radio');b.onclick=()=>pick(i);
+ b.onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();const j=(i+d+plates.length)%plates.length;pick(j);plates[j].focus()}};$('stack').append(b);return b});
+function pick(i){const s=D.stack[i];plates.forEach((p,j)=>{p.classList.toggle('up',j<=i);p.setAttribute('aria-checked',j===i);p.tabIndex=j===i?0:-1});
+ const a=alloc(s.cls);let k=0;a.forEach((n,c)=>{for(let z=0;z<n;z++)lk[k++].className='lk k'+c});
+ const who=i?`Of every 100 households that spend ${s.l.replace('Under','under').replace('–',' to $')} a month`:'Of every 100 households with no gym spending';
+ $('say').textContent=`${who}, about ${a[3]} earn $200,000 or more and ${a[0]} earn under $50,000.`;
+ $('lockers').setAttribute('aria-label',CL.map((l,c)=>`${l}: ${a[c]}`).join(', '));
+ $('key').innerHTML=CL.map((l,c)=>`<span><i class="k${c}"></i>${l} <b>${a[c]}</b></span>`).join('')}
+pick(7);
+// payments
+const PC=['p0','p1','p2','p3','p4'],PL=['Under $35','$35–59','$60–99','$100–249','$250 or more'];
+D.pay.forEach(r=>{$('pay').append(E('span','',r.l));const b=E('div','bar100');r.seg.forEach((v,i)=>{const d=E('div','',v>=6?Math.round(v):'');d.style.cssText=`flex:${v} 0 0;background:var(--${PC[i]});color:${i<2?'#17232b':i==2?'#17232b':'#fff'}`;d.title=`${r.l}: ${v}% spend ${PL[i].replace('Under','under')} a month`;b.append(d)});$('pay').append(b)});
+$('paykey').innerHTML=PL.map((l,i)=>`<span><i style="background:var(--${PC[i]})"></i>${l}</span>`).join('');
+const bars=(id,rows,max)=>rows.forEach(r=>{$(id).append(E('span','',r.l));const t=E('div','trk',`<div class="b" style="width:${r.v/max*100}%"></div><div class="w" style="left:${r.ci[0]/max*100}%;width:${(r.ci[1]-r.ci[0])/max*100}%"></div><em style="left:${r.ci[1]/max*100}%">${id=='join'?Math.round(r.v):r.v.toFixed(1)}</em>`);t.title=`${r.l}: ${r.v}% (${r.ci[0]} to ${r.ci[1]}), n = ${r.n.toLocaleString()}`;$(id).append(t)});
+bars('join',D.join,41);bars('diary',D.diary,9.8);
+// zoom
+const ZL=['Their states','Their metro areas','Within 3 miles','Within 1 mile'],X=v=>(v-4)/(innerWidth<700?36:33)*100;let lanes=[];
+$('zoom').append(E('span'),E('div','natl',`<span style="left:${X(D.nat)}%">National</span>`));
+D.chains.forEach(c=>{const n=E('span',c.b?'cmp':'',ap(c.c)),l=E('div','lane'+(c.b?' cmpl':''),`<i class="stem"></i><i class="nat" style="left:${X(D.nat)}%"></i><i class="gh" style="left:${X(c.v[0])}%"></i><i class="dot"></i><span class="val"></span>`);l.title=`${c.c}: ${c.n.toLocaleString()} locations in ${c.st} states`;$('zoom').append(n,l);lanes.push([c,l])});
+function zoom(k){[...$('seg').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k));lanes.forEach(([c,l])=>{const v=c.v[k],a=Math.min(v,D.nat),s=l.querySelector('.stem').style;s.left=X(a)+'%';s.width=X(Math.max(v,D.nat))-X(a)+'%';l.querySelector('.dot').style.left=X(v)+'%';const e=l.querySelector('.val');e.textContent=v.toFixed(1);const m=Math.max(v,c.v[0],v<D.nat?D.nat:0);e.style.left=`calc(${X(m)}% + 14px)`})}
+ZL.forEach((l,i)=>{const b=E('button','',l);b.type='button';b.onclick=()=>zoom(i);$('seg').append(b)});zoom(2);
+// map
+const col=['#cfdbe0','#96b3be','#4f7f91','#0f4256'],cut=[10,20,35],bin=s=>s<cut[0]?0:s<cut[1]?1:s<cut[2]?2:3;
+$('mapkey').innerHTML=['Under 10%','10–19%','20–34%','35% or more'].map((l,i)=>`<span><i class="k${i}"></i>${l}</span>`).join('')+'<span>of the tract’s households earn $200,000 or more; dot area is number of households</span>';
+Object.keys(D.metros).forEach(m=>$('mM').add(new Option(m)));$('mM').value='Chicago';let pts=[];
+function chains(){const m=D.metros[$('mM').value];[['mA',['Life Time','Equinox']],['mB',['Planet Fitness']]].forEach(([id,def])=>{const s=$(id),old=s.value;s.innerHTML='';D.mc.filter(c=>m.m[c]).forEach(c=>s.add(new Option(c)));s.value=m.m[old]?old:def.find(c=>m.m[c])})}
+const q=(a,p)=>{const s=[...a].sort((x,y)=>x-y);return s[Math.floor(p*(s.length-1))]};
+function draw(){const m=D.metros[$('mM').value],A=$('mA').value,B=$('mB').value,cv=$('map'),W=cv.parentNode.clientWidth,mob=W<600,H=Math.round(mob?W*1.05:W*.66),R=window.devicePixelRatio||1;cv.width=W*R;cv.height=H*R;const g=cv.getContext('2d');g.scale(R,R);g.fillStyle='#fff';g.fillRect(0,0,W,H);g.strokeStyle='#cfd8dc';g.strokeRect(.5,.5,W-1,H-1);
+ const la=m.t.map(t=>t[0]),lo=m.t.map(t=>t[1]),y0=q(la,.02),y1=q(la,.98),x0=q(lo,.02),x1=q(lo,.98),k=Math.cos((y0+y1)/2*Math.PI/180),s=Math.min((W-36)/((x1-x0)*k),(H-36)/(y1-y0)),cx=(x0+x1)/2,cy=(y0+y1)/2,P=(a,b)=>[W/2+(b-cx)*k*s,H/2-(a-cy)*s];
+ const dens=Math.sqrt(W*H/m.t.length)*.40,mh=q(m.t.map(t=>t[2]),.5);pts=[];
+ m.t.forEach(t=>{const[x,y]=P(t[0],t[1]);if(x<0||y<0||x>W||y>H)return;const r=Math.max(1.1,dens*.62*Math.sqrt(t[2]/mh));g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=col[bin(t[3])];g.fill();pts.push([x,y,`${t[3]}% of ${t[2].toLocaleString()} households here earn $200,000 or more`,0])});
+ [[B,'#f0b400','#17232b'],[A,'#d3263a','#fff']].forEach(([c,f,e])=>m.c.filter(z=>D.mc[z[2]]===c).forEach(z=>{const[x,y]=P(z[0],z[1]);if(x<0||y<0||x>W||y>H)return;g.beginPath();g.arc(x,y,mob?4.5:6.5,0,7);g.fillStyle=f;g.fill();g.lineWidth=1.8;g.strokeStyle=e;g.stroke();pts.push([x,y,`<b>${c}</b>${z[4]&&z[4]!=='nan'&&z[4]!==c?', '+z[4]:''}<br>${z[3]}% within 3 miles`,1])}));
+ const d=c=>`${m.m[c][0]} ${c} club${m.m[c][0]>1?'s average':' has'} ${m.m[c][1].toFixed(1)} percent`;
+ $('mapsay').textContent=`In the ${$('mM').value} metro area, ${m.s.toFixed(1)} percent of households earn $200,000 or more. Within three miles, the ${d(A)}${A===B?'':`; the ${d(B)}`}.`;
+ cv.setAttribute('aria-label',$('mapsay').textContent)}
+['mM','mA','mB'].forEach(i=>$(i).onchange=()=>{if(i==='mM')chains();draw()});chains();draw();
+let rz,lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rz);rz=setTimeout(()=>{draw();scat()},120)});
+const tip=$('tip');function hov(e){const b=$('map').getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let best=null,bd=1e9;pts.forEach(p=>{const d=Math.hypot(p[0]-x,p[1]-y)-(p[3]?8:0);if(d<bd){bd=d;best=p}});if(best&&bd<12){tip.innerHTML=best[2];tip.style.display='block';tip.style.left=Math.min(best[0]+12,b.width-tip.offsetWidth-4)+'px';tip.style.top=Math.max(4,best[1]-tip.offsetHeight-10)+'px'}else tip.style.display='none'}
+$('map').onpointermove=hov;$('map').onpointerdown=hov;$('map').onpointerleave=()=>tip.style.display='none';
+// price scatter
+function scat(){const s=$('scat'),W=s.parentNode.clientWidth,mob=W<600,H=mob?440:480,L=52,B=52,x=v=>L+14+(v-10)/(33-10)*(W-L-24),y=p=>H-B-(Math.log(p)-Math.log(9))/(Math.log(450)-Math.log(9))*(H-B-16);s.setAttribute('viewBox',`0 0 ${W} ${H}`);let h='';
+ [10,20,50,100,200,400].forEach(p=>h+=`<line x1="${L}" x2="${W}" y1="${y(p)}" y2="${y(p)}" stroke="#e1e8ea"/><text x="${L-8}" y="${y(p)+5}" text-anchor="end" font-size="14">$${p}</text>`);
+ [10,15,20,25,30].forEach(v=>h+=`<text x="${x(v)}" y="${H-B+24}" text-anchor="middle" font-size="14">${v}%</text>`);
+ h+=`<text x="${W}" y="${H-4}" text-anchor="end" font-size="14" fill="#55656f">of households within 3 miles earn $200,000 or more</text>`;
+ const pos={'Planet Fitness':['b','middle'],'Crunch Fitness':['r','start'],'Anytime Fitness':['t','middle'],'LA Fitness':['r','start'],"Gold's Gym":['t','middle'],'24 Hour Fitness':['b','middle'],'Orangetheory':['l','end'],'Pure Barre':['t','middle'],'F45':['r','start'],'Life Time':['t','middle'],'Equinox':['t','middle']};
+ if(mob){pos['Orangetheory']=['t','end'];pos['Pure Barre']=['t','end']}
+ const short={'Planet Fitness':'Planet','Crunch Fitness':'Crunch','Anytime Fitness':'Anytime','LA Fitness':'LA','24 Hour Fitness':'24 Hour'};
+ D.price.forEach(p=>{const X0=x(p.x),a=y(p.lo),b=y(p.hi),[w,an]=pos[p.c],m=(a+b)/2,lx=w=='r'?X0+10:w=='l'?X0-10:an=='end'?X0+4:X0,ly=w=='t'?b-12:w=='b'?a+22:m+5;h+=`<g><title>${p.c}: $${p.lo} to $${p.hi} a month; ${p.x}% within 3 miles</title><line x1="${X0}" x2="${X0}" y1="${a}" y2="${b}" stroke="#0f4256" stroke-width="7" stroke-linecap="round"/><text x="${lx}" y="${ly}" text-anchor="${an}" font-size="${mob?13:16}" font-weight="600" stroke="#fff" stroke-width="4" paint-order="stroke">${ap(mob&&short[p.c]||p.c)}</text></g>`});s.innerHTML=h}
+scat();
+$('tbl').innerHTML='<table><thead><tr><th>Chain</th><th>Locations</th><th>States</th><th>Within 1 mile</th><th>Within 3 miles</th><th>Metro areas</th><th>States’ share</th></tr></thead><tbody>'+D.chains.map(c=>`<tr><td>${ap(c.c)}</td><td>${c.n.toLocaleString()}</td><td>${c.st}</td><td>${c.v[3].toFixed(1)}%</td><td>${c.v[2].toFixed(1)}%</td><td>${c.v[1].toFixed(1)}%</td><td>${c.v[0].toFixed(1)}%</td></tr>`).join('')+'</tbody></table>';
+</script>
+</body>
+</html>
