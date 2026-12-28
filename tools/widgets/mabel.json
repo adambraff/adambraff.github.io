@@ -1,20 +1,19 @@
 {
- "at": "2026-12-26T16:53:05Z",
- "asof": "2026-12-26T10:45:46Z",
+ "at": "2026-12-28T21:33:38Z",
+ "asof": "2026-12-28T18:59:38Z",
  "paper": {
-  "pnl": 2296.31,
+  "pnl": 2356.22,
   "staked": 19413.95,
   "open": 52,
   "resolved": 51
  },
  "real": {
-  "pnl": 12.83,
-  "staked": 199.99,
-  "open": 14,
+  "pnl": 6.51,
+  "staked": 298.09,
+  "open": 20,
   "resolved": 5
  },
  "history": [
-  703.23,
   2260.21,
   1861.54,
   1297.74,
@@ -43,12 +42,13 @@
   2389.91,
   2416.12,
   2278.87,
-  2296.31
+  2296.31,
+  2356.22
  ],
  "books": [
   {
    "name": "Washington",
-   "pnl": 1819.3,
+   "pnl": 1667.29,
    "staked": 3070.05,
    "open": 3,
    "resolved": 11
@@ -62,42 +62,42 @@
   },
   {
    "name": "Foreign politics",
-   "pnl": 189.85,
+   "pnl": 239.26,
    "staked": 1794.41,
    "open": 8,
    "resolved": 6
   },
   {
    "name": "Culture",
-   "pnl": 105.41,
+   "pnl": 220.25,
    "staked": 3802.31,
    "open": 10,
    "resolved": 7
   },
   {
    "name": "Courts",
-   "pnl": -109.87,
+   "pnl": -79.08,
    "staked": 1439.64,
    "open": 8,
    "resolved": 0
   },
   {
    "name": "US elections",
-   "pnl": -113.1,
+   "pnl": -111.54,
    "staked": 307.07,
    "open": 9,
    "resolved": 0
   },
   {
    "name": "Central banks",
-   "pnl": -314.75,
+   "pnl": -289.4,
    "staked": 4636.02,
    "open": 4,
    "resolved": 17
   },
   {
    "name": "Business",
-   "pnl": -358.55,
+   "pnl": -368.55,
    "staked": 2921.75,
    "open": 4,
    "resolved": 8
