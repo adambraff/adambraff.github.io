@@ -9,7 +9,7 @@ with sync_playwright() as p:
     def page(w=1360,h=860,x=''):
         c=b.new_context(viewport=dict(width=w,height=h),reduced_motion='reduce');g=c.new_page();g.on('pageerror',lambda e:L.append(str(e)));g.on('request',lambda q:R.append(q.url) if q.url.startswith('http') else 0);g.goto(U+x);g.wait_for_function('window.ASK');return g
     shot=lambda g,n:SH and g.screenshot(path=f'{SH}/{n}.png')
-    g=page();S='JSON.stringify(st)';ids=g.evaluate('ASK.CANNED.map(k=>k.id)');ok('25 questions',len(ids)==25,len(ids));n=g.evaluate("Object.fromEntries(['measure','delay','replace','momentum','what','why','uncertainty','survey','next','best'].map(s=>[s,ASK.CANNED.filter(k=>k.sec.includes(s)).length]))");ok('every step has at least two questions',min(n.values())>1,n)
+    g=page();S='JSON.stringify(st)';ids=g.evaluate('ASK.CANNED.map(k=>k.id)');ok('26 questions',len(ids)==26,len(ids));n=g.evaluate("Object.fromEntries(['measure','delay','replace','momentum','what','why','uncertainty','survey','next','best'].map(s=>[s,ASK.CANNED.filter(k=>k.sec.includes(s)).length]))");ok('every step has at least two questions',min(n.values())>1,n)
     w=g.evaluate("""(()=>{const o=[],keep=st;for(const c of Object.keys(D.C)){st={...DEF,c,t:nowT(c)};for(const k of ASK.CANNED){if(!k.sec.length||(k.has&&!k.has()))continue;const A=k.a(k.facts());if(/can.t (give|answer|say)|no clear link|95% range/i.test(A.join(' '))||A[0].length>330)o.push(c+' '+k.id+': '+A[0])}}st=keep;return o})()""");ok('no suggested question leads to a refusal or a statistics lesson',not w,w[:5])
     ok('a button in all 10 steps',g.locator('.askb').count()==10,g.locator('.askb').count())
     g.locator('#what .askb').click();shot(g,'open')
