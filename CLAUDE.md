@@ -16,4 +16,4 @@ Adam Braff's GitHub Pages site. Tools live in `tools/<tool-name>/` with a self-c
 
   Style it small and muted to match the page (see `tools/ai-labor-market/index.html` for a reference implementation).
 - Add a homepage tile for each new tool: title, one-sentence description, and `(Month Year)` date.
-- Client-side only: HTML, CSS, vanilla JS. No backend.
+- Client-side only: HTML, CSS, vanilla JS. No backend unless the tool needs a secret key or shared data, and Adam approves it.
