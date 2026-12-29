@@ -7,7 +7,7 @@
   "preview_urls": false,
   "observability": { "enabled": false },
   "vars": {
-    "ENABLED": "off", // "on" lets it answer. Anything else turns it off.
+    "ENABLED": "on", // "on" lets it answer. Anything else turns it off.
     "MODEL": "anthropic/claude-sonnet-5.6",
     "ALLOWED_ORIGINS": "https://adambraff.github.io"
   },
