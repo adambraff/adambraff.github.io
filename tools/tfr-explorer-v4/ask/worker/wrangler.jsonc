@@ -1,0 +1,19 @@
+{
+  // The server behind "Ask about this chart". The API key is a secret set in the Cloudflare dashboard, never in this file.
+  "name": "braff-ask",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "vars": {
+    "ENABLED": "off", // "on" lets it answer. Anything else turns it off.
+    "MODEL": "anthropic/claude-sonnet-5.6",
+    "ALLOWED_ORIGINS": "https://adambraff.github.io"
+  },
+  // Rough limits, counted separately in each Cloudflare location. The real spending cap is on the OpenRouter key.
+  "ratelimits": [
+    { "name": "PER_VISITOR", "namespace_id": "7101", "simple": { "limit": 5, "period": 60 } },
+    { "name": "EVERYONE", "namespace_id": "7102", "simple": { "limit": 40, "period": 60 } }
+  ]
+}
