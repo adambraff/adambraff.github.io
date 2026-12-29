@@ -9,6 +9,7 @@
   "vars": {
     "ENABLED": "on", // "on" lets it answer. Anything else turns it off.
     "MODEL": "anthropic/claude-sonnet-5.6",
+    "TRIAL_MODEL": "anthropic/claude-haiku-5.5", // temporary, for the comparison
     "ALLOWED_ORIGINS": "https://adambraff.github.io"
   },
   // Rough limits, counted separately in each Cloudflare location. The real spending cap is on the OpenRouter key.

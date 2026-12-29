@@ -53,12 +53,14 @@ export default {
     const q = b && typeof b.question === 'string' ? b.question.trim() : '';
     if (!q || q.length > MAX_QUESTION || !Object.hasOwn(APPS, b.app) || !b.data || typeof b.data !== 'object' || Array.isArray(b.data)) return fail(400, 'bad_request');
 
+    // Temporary, for comparing models: "trial" picks one of two models named in wrangler.jsonc and adds the cost to the reply.
+    const trial = b.trial === 'new' || b.trial === 'current', model = b.trial === 'new' && env.TRIAL_MODEL || env.MODEL;
     const data = JSON.stringify(b.data), stop = AbortSignal.timeout(TIMEOUT); let r, j;
     try {
       r = await fetch(env.OPENROUTER_URL || 'https://openrouter.ai/api/v1/chat/completions', {
         method: 'POST', signal: stop, headers: { 'Authorization': 'Bearer ' + env.OPENROUTER_API_KEY, 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          model: env.MODEL, max_tokens: MAX_TOKENS, reasoning: { effort: 'low' },
+          model, max_tokens: MAX_TOKENS, reasoning: { effort: 'low' },
           provider: { require_parameters: true, data_collection: 'deny', max_price: { prompt: 3, completion: 15 } },
           response_format: { type: 'json_schema', json_schema: { name: 'answer', strict: true, schema: SCHEMA } },
           messages: [{ role: 'system', content: APPS[b.app] }, { role: 'user', content: `DATA\n${data}\n\nQUESTION\n${q}` }]
@@ -73,6 +75,6 @@ export default {
     const c = j?.choices?.[0];
     if (!r.ok || j.error || !c || c.error || c.finish_reason !== 'stop') return fail(502, 'no_answer');
     const a = readAnswer(c.message?.content); if (!a) return fail(502, 'no_answer');
-    return say(200, { ...a, unmatched: strayNumbers(a.answer.join(' ') + ' ' + a.limit, APPS[b.app] + data + q) });
+    return say(200, { ...a, unmatched: strayNumbers(a.answer.join(' ') + ' ' + a.limit, APPS[b.app] + data + q), ...(trial && { model: j.model, usage: j.usage }) });
   }
 };
