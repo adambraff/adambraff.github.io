@@ -72,6 +72,9 @@ const CANNED=[
 /* ---- what a typed question sends ---- */
 const as=(c,f)=>{const keep=st;st={...DEF,c,t:nowT(c)};try{return f()}finally{st=keep}};
 const ALIAS={USA:/\b(US|USA|U\.S\.|America|Americans?)\b/,GBR:/\b(UK|U\.K\.|Britain|British)\b/,KOR:/\bKorea(ns?)?\b/i,TUR:/\b(Turkey|T[uü]rkiye)\b/i};
+// Names for people, as in "Why are Swedes having fewer babies?"
+for(const x of 'SWE Swedes?|Swedish,NOR Norwegians?,DNK Danes?|Danish,FIN Finns?|Finnish,FRA French,DEU Germans?,ITA Italians?,ESP Spaniards?|Spanish,PRT Portuguese,NLD Dutch|Holland,BEL Belgians?,CHE Swiss,AUT Austrians?,IRL Irish,GRC Greeks?,POL Polish|Poles,CZE Czechs?,HUN Hungarians?,ROU Romanians?,BGR Bulgarians?,UKR Ukrainians?,RUS Russians?,JPN Japanese,CHN Chinese,IND Indians?,PAK Pakistanis?,BGD Bangladeshis?,IDN Indonesians?,PHL Filipin[oa]s?,VNM Vietnamese,THA Thais?,IRN Iranians?,IRQ Iraqis?,ISR Israelis?,SAU Saudis?,EGY Egyptians?,NGA Nigerians?,NER Nigeriens?,ETH Ethiopians?,KEN Kenyans?,ZAF South Africans?,MEX Mexicans?,BRA Brazilians?,ARG Argentin(?:es?|ians?),CHL Chileans?,COL Colombians?,CAN Canadians?,AUS Australians?,NZL New Zealanders?'.split(',')){const i=x.indexOf(' ');ALIAS[x.slice(0,i)]=new RegExp('\\b(?:'+x.slice(i+1)+')\\b')}
+ALIAS.TUR=/\b(Turkey|T[uü]rkiye|Turks?|Turkish)\b/;ALIAS.GBR=/\b(UK|U\.K\.|Britain|British|Britons?|England)\b/;
 // The countries a question names, longest name first so that "South Sudan" is not also "Sudan".
 function named(q){const L=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();let t=' '+L(q).replace(/[^a-z0-9]+/g,' ')+' ';const o=[];
   for(const[k,c]of Object.entries(D.C).sort((a,b)=>b[1].n.length-a[1].n.length)){if(k=='WLD')continue;const n=' '+L(c.n).replace(/[^a-z0-9]+/g,' ').trim()+' ';if(t.includes(n)){o.push(k);t=t.split(n).join(' | ')}}
@@ -128,5 +131,5 @@ addEventListener('keydown',e=>{if(e.key=='Escape'){if(!box.hidden)close();else b
 for(const s of Object.keys(NAMES)){const at=s=='hero'?null:document.querySelector(`#${s} .two .stack, #${s} .stack`);if(!at)continue;const b=el('button','askb','Ask about this chart');b.type='button';b.onclick=()=>open(s,b);at.append(b)}
 // A new country means new questions, unless the reader is in the middle of an answer.
 $$('.csel').forEach(e=>e.addEventListener('change',()=>{if(!box.hidden&&!last)start()}));
-window.ASK={CANNED,ask,open,pack,named};
+window.ASK={CANNED,ask,open,pack,named,ALIAS};
 })();
