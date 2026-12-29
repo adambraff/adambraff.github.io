@@ -2,7 +2,7 @@
 
 A question box for the fertility explorer, live in `../index.html` since December 2026. After changing `ask.js` or `ask.css`, or rebuilding the page, run `python3 ask/build_demo.py --live`.
 
-- **Suggested questions** have prepared wording and never leave the browser. The page calculates every number from its own data.
+- **Suggested questions** have prepared wording and never leave the browser. The page calculates every number from its own data. Suggest only questions that the page answers well: the finding first in plain words, the caveat last. `test_demo.py` fails if one opens with a refusal or a statistical range.
 - **Typed questions** go to a small Cloudflare Worker (`worker/`), which holds the API key and makes one AI call through OpenRouter. The page sends its numbers for the countries named in the question. The AI writes the wording and may point to one of the prepared charts.
 - The chart changes only when the reader selects "Show it on the chart". Undo and Back reverse it.
 - A number in an AI answer that matches nothing on the page is flagged to the reader.

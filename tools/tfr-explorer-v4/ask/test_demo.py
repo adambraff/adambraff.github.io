@@ -9,7 +9,8 @@ with sync_playwright() as p:
     def page(w=1360,h=860,x=''):
         c=b.new_context(viewport=dict(width=w,height=h),reduced_motion='reduce');g=c.new_page();g.on('pageerror',lambda e:L.append(str(e)));g.on('request',lambda q:R.append(q.url) if q.url.startswith('http') else 0);g.goto(U+x);g.wait_for_function('window.ASK');return g
     shot=lambda g,n:SH and g.screenshot(path=f'{SH}/{n}.png')
-    g=page();S='JSON.stringify(st)';ids=g.evaluate('ASK.CANNED.map(k=>k.id)');ok('12 questions',len(ids)==12)
+    g=page();S='JSON.stringify(st)';ids=g.evaluate('ASK.CANNED.map(k=>k.id)');ok('25 questions',len(ids)==25,len(ids));n=g.evaluate("Object.fromEntries(['measure','delay','replace','momentum','what','why','uncertainty','survey','next','best'].map(s=>[s,ASK.CANNED.filter(k=>k.sec.includes(s)).length]))");ok('every step has at least two questions',min(n.values())>1,n)
+    w=g.evaluate("""(()=>{const o=[],keep=st;for(const c of Object.keys(D.C)){st={...DEF,c,t:nowT(c)};for(const k of ASK.CANNED){if(!k.sec.length||(k.has&&!k.has()))continue;const A=k.a(k.facts());if(/can.t (give|answer|say)|no clear link|95% range/i.test(A.join(' '))||A[0].length>330)o.push(c+' '+k.id+': '+A[0])}}st=keep;return o})()""");ok('no suggested question leads to a refusal or a statistics lesson',not w,w[:5])
     ok('a button in all 10 steps',g.locator('.askb').count()==10,g.locator('.askb').count())
     g.locator('#what .askb').click();shot(g,'open')
     for i in ids:
@@ -30,7 +31,7 @@ with sync_playwright() as p:
         print('\n=====',c);g.evaluate("c=>{Object.assign(st,{...DEF,c,t:nowT(c)});renderAll(0)}",c)
         for t in g.evaluate("ASK.CANNED.filter(k=>k.own&&(!k.has||k.has())).map(k=>k.q()+'\\n   '+k.a(k.facts()).join('\\n   '))"):print(t)
     g=page();g.locator('#what .askb').click();g.evaluate("(()=>{const e=$$('#what .csel')[0];e.value='ZAF';e.dispatchEvent(new Event('change'))})()");ok('changing country with the box open changes the questions','South Africa' in g.inner_text('#askB') and 'South Korea' not in g.inner_text('#askB'));g.click('#askB summary');shot(g,'zaf')
-    g=page();g.locator('#why .askb').click();h=g.evaluate('location.hash');g.fill('#askQ','how much of the decline did smartphones cause');g.keyboard.press('Enter');g.wait_for_selector('#askGo');g.click('#askGo');g.wait_for_timeout(200);g.go_back();g.wait_for_timeout(300);ok('Back undoes the chart change',g.evaluate('st.l')==0)
+    g=page();g.locator('#why .askb').click();h=g.evaluate('location.hash');g.fill('#askQ','did smartphones cause the baby bust');g.keyboard.press('Enter');g.wait_for_selector('#askGo');g.click('#askGo');g.wait_for_timeout(200);g.go_back();g.wait_for_timeout(300);ok('Back undoes the chart change',g.evaluate('st.l')==0)
     g.locator('#why .askb').click();g.fill('#askQ','<img src=x onerror=alert(1)>');g.keyboard.press('Enter');g.wait_for_timeout(200);ok('an unknown question says so, and typed HTML stays text','no canned answer' in g.inner_text('#askB') and g.locator('#askB img').count()==0)
     g.keyboard.press('Escape');ok('Escape closes and returns focus',g.evaluate("$('ask').hidden&&document.activeElement.className=='askb'"))
     for w_ in(390,360):
