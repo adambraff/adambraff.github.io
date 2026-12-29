@@ -1,6 +1,6 @@
 # Ask about this chart
 
-A question box for the fertility explorer. Not on the live page yet.
+A question box for the fertility explorer. Not on the live page yet. `../ask-preview.html` is an unlinked test page connected to the server; rebuild it after changing `ask.js`, `ask.css` or `index.html`.
 
 - **Suggested questions** have prepared wording and never leave the browser. The page calculates every number from its own data.
 - **Typed questions** go to a small Cloudflare Worker (`worker/`), which holds the API key and makes one AI call through OpenRouter. The page sends its numbers for the countries named in the question. The AI writes the wording and may point to one of the prepared charts.
