@@ -60,7 +60,7 @@ export default {
       r = await fetch(env.OPENROUTER_URL || 'https://openrouter.ai/api/v1/chat/completions', {
         method: 'POST', signal: stop, headers: { 'Authorization': 'Bearer ' + env.OPENROUTER_API_KEY, 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          model, max_tokens: MAX_TOKENS, reasoning: { effort: 'low' },
+          model, max_tokens: b.trial === 'new' ? 3000 : MAX_TOKENS, reasoning: { effort: b.trial === 'new' ? 'high' : 'low' },
           provider: { require_parameters: true, data_collection: 'deny', max_price: { prompt: 3, completion: 15 } },
           response_format: { type: 'json_schema', json_schema: { name: 'answer', strict: true, schema: SCHEMA } },
           messages: [{ role: 'system', content: APPS[b.app] }, { role: 'user', content: `DATA\n${data}\n\nQUESTION\n${q}` }]
