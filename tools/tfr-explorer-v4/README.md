@@ -1,6 +1,6 @@
 # Fewer babies: a fertility rate explorer, version 4
 
-A scrolling essay in three acts: what changed, why, and what comes next. `index.html` (about 655 KB) holds the page, fonts and results, and makes no outside requests. Versions 2 and 3 are unchanged.
+A scrolling essay in three acts: what changed, why, and what comes next. `index.html` (about 800 KB) holds the page, fonts and results. It makes no outside requests unless a reader types a question in the question box; see `ask/README.md`. Versions 2 and 3 are unchanged.
 
 - **Findings:** `FINDINGS.md`
 - **Tests declared before fitting, and departures from them:** `src/DECLARED_TESTS.md`
