@@ -1,13 +1,13 @@
 {
- "at": "2026-12-29T18:54:47Z",
+ "at": "2026-12-30T03:31:01Z",
  "days": 7,
- "within1": 14,
+ "within1": 8,
  "within025": 0,
  "high": 2,
  "bands": [
   0,
-  3,
-  11
+  2,
+  6
  ],
  "newest": "2026-12-29",
  "top": [
@@ -40,48 +40,48 @@
   },
   {
    "offense": "Larceny, Motor",
-   "place": "George M Cohan",
-   "dist": 0.56,
-   "date": "2026-12-22",
-   "high": false,
-   "dx": -0.1,
-   "dy": -0.55
-  },
-  {
-   "offense": "Assault, Simple",
-   "place": "300 Hope St",
-   "dist": 0.69,
-   "date": "2026-12-22",
-   "high": false,
-   "dx": -0.32,
-   "dy": 0.59
-  },
-  {
-   "offense": "Larceny, Other",
-   "place": "100 Transit St",
-   "dist": 0.44,
-   "date": "2026-12-22",
-   "high": false,
-   "dx": -0.05,
-   "dy": -0.41
-  },
-  {
-   "offense": "Larceny, Other",
-   "place": "S Angell St",
-   "dist": 0.53,
-   "date": "2026-12-22",
-   "high": false,
-   "dx": 0.48,
-   "dy": 0.21
-  },
-  {
-   "offense": "Larceny, Motor",
    "place": "Bridge St",
    "dist": 0.71,
    "date": "2026-12-27",
    "high": false,
    "dx": -0.32,
    "dy": -0.64
+  },
+  {
+   "offense": "Assault, Simple",
+   "place": "Eddy St",
+   "dist": 0.93,
+   "date": "2026-12-27",
+   "high": false,
+   "dx": -0.91,
+   "dy": -0.2
+  },
+  {
+   "offense": "Assault, Simple",
+   "place": "100 Pine St",
+   "dist": 0.97,
+   "date": "2026-12-27",
+   "high": false,
+   "dx": -0.86,
+   "dy": -0.43
+  },
+  {
+   "offense": "Assault, Simple",
+   "place": "500 Eddy St",
+   "dist": 0.98,
+   "date": "2026-12-24",
+   "high": false,
+   "dx": -0.58,
+   "dy": -0.8
+  },
+  {
+   "offense": "Fraud, Credit Card",
+   "place": "400 Benefit St",
+   "dist": 0.56,
+   "date": "2026-12-27",
+   "high": false,
+   "dx": -0.3,
+   "dy": -0.47
   }
  ],
  "url": "https://adambraff.github.io/tools/crime-map/?days=7"
