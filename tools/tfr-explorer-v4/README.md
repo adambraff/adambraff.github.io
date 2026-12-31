@@ -18,12 +18,13 @@ Set `DATA=/some/folder` to keep downloads outside the repository. Inputs are nev
 ## Test
 ```
 node tests/test_engine.js && node tests/test_stats.js && python3 tests/test_page.py
+python3 tests/test_curve.py
 python3 tests/audit_legacy.py ../fertility-explorer/gss_children_demographics.csv
 ```
-The engine tests check that zero migration means zero flows for every country and step, that population change equals births minus deaths plus migration, and the match to the UN. The statistics tests compare the browser's regressions with Python on 70 fits. The page tests cover links, reload, Back, keyboard use, three screen sizes and every chart.
+The engine tests check that zero migration means zero flows for every country and step, that population change equals births minus deaths plus migration, and the match to the UN. The statistics tests compare the browser's regressions with Python on 70 fits. The page tests cover links, reload, Back, keyboard use, three screen sizes and every chart. `test_curve.py` clicks every dot in the specification curve and checks the estimate, range, scatterplot slope and highlighted dot against Python. It needs none of the raw data.
 
 ## Files
 `countries.py` UN inputs; `panel.py`, `models.py` country comparisons; `best.py`, `best2.py` forecasting models, births, ranges and the archived-edition test; `predict.py` the first five-year test (no longer on the page); `natality.sh`, `natcount.c`, `monthly.py`, `checks.py` US births; `survey.py` General Social Survey; `unfc.py` UN forecasts; `pack.py`, `manifest.py`, `build.py` assembly. Page code is `page.html`, `engine.js`, `stats.js`, `panel.js`, `base.js`, `act1.js`, `act2.js`, `act2b.js`, `act3.js`, `main.js`.
 
 ## Address format
-`#v4&c=USA&t=2.10&m=rate&g=0&y=2060`. `m=un` is the UN's migration and `m=rate` sets `g` net migrants per 1,000 residents a year. Version 3 links such as `#KOR-2.10` still work and use the UN's migration.
+`#v4&c=USA&t=2.10&m=rate&g=0&y=2060`. `m=un` is the UN's migration and `m=rate` sets `g` net migrants per 1,000 residents a year. Version 3 links such as `#KOR-2.10` still work and use the UN's migration. In the country comparisons, `l` is the step, `k` the factors held fixed and `fe=c` leaves the year out of step `l=4`.
